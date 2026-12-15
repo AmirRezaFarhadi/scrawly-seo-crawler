@@ -40,22 +40,6 @@ def check_D01(ctx: CrawlContext) -> Optional[Finding]:
 
 @register(
     CheckSpec(
-        check_id="D02",
-        domain="Titles, meta and headings",
-        title="Duplicate titles (across URLs)",
-        description="Detects: Duplicate titles (across URLs)",
-        why_it_matters="Cannibalization, unclear target",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_D02(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-@register(
-    CheckSpec(
         check_id="D03",
         domain="Titles, meta and headings",
         title="Title too long (>~60 chars / ~575px)",
@@ -142,22 +126,6 @@ def check_D05(ctx: CrawlContext) -> Optional[Finding]:
 
 @register(
     CheckSpec(
-        check_id="D06",
-        domain="Titles, meta and headings",
-        title="Title same as H1 (exact) on all pages",
-        description="Detects: Title same as H1 (exact) on all pages",
-        why_it_matters="Missed keyword coverage",
-        default_severity="Low",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_D06(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-@register(
-    CheckSpec(
         check_id="D07",
         domain="Titles, meta and headings",
         title="Missing meta description",
@@ -184,22 +152,6 @@ def check_D07(ctx: CrawlContext) -> Optional[Finding]:
                             "services and topics, so search engines and AI assistants "
                             "understand it."
         )
-    return None
-
-@register(
-    CheckSpec(
-        check_id="D08",
-        domain="Titles, meta and headings",
-        title="Duplicate meta descriptions",
-        description="Detects: Duplicate meta descriptions",
-        why_it_matters="Weak differentiation",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_D08(ctx: CrawlContext) -> Optional[Finding]:
     return None
 
 @register(
@@ -338,22 +290,6 @@ def check_D13(ctx: CrawlContext) -> Optional[Finding]:
             why_it_matters="Diluted primary topic (context-dependent)",
             recommended_fix="Prefer a single H1 (context-dependent)."
         )
-    return None
-
-@register(
-    CheckSpec(
-        check_id="D14",
-        domain="Titles, meta and headings",
-        title="Duplicate H1 across URLs",
-        description="Detects: Duplicate H1 across URLs",
-        why_it_matters="Cannibalization",
-        default_severity="Low",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_D14(ctx: CrawlContext) -> Optional[Finding]:
     return None
 
 @register(

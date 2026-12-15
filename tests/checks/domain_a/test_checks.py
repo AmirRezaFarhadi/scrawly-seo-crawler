@@ -1,9 +1,6 @@
 from typing import Any
 
 from sentinelseo.checks.domain_a.checks import (
-    check_A01,
-    check_A02,
-    check_A03,
     check_A04,
     check_A05,
     check_A06,
@@ -12,10 +9,8 @@ from sentinelseo.checks.domain_a.checks import (
     check_A09,
     check_A10,
     check_A11,
-    check_A12,
     check_A13,
     check_A14,
-    check_A15,
 )
 from sentinelseo.checks.registry import CrawlContext
 from sentinelseo.crawl.models import UrlRenderDiffRow, URLRow
@@ -54,18 +49,6 @@ def _mock_url_row(**kwargs: Any) -> URLRow:
 
 
 # A01, A02, A03, A12, A15 are deferred, they should return None
-def test_check_A01() -> None:
-    assert check_A01(CrawlContext(url="http://localhost/")) is None
-
-
-def test_check_A02() -> None:
-    assert check_A02(CrawlContext(url="http://localhost/")) is None
-
-
-def test_check_A03() -> None:
-    assert check_A03(CrawlContext(url="http://localhost/")) is None
-
-
 # A04
 def test_check_A04_positive() -> None:
     ctx = CrawlContext(
@@ -260,11 +243,6 @@ def test_check_A11_boundary() -> None:
     assert check_A11(ctx) is None
 
 
-# A12
-def test_check_A12() -> None:
-    assert check_A12(CrawlContext(url="http://localhost/")) is None
-
-
 # A13
 def test_check_A13_positive() -> None:
     html = '<html><body><a href="/important" rel="nofollow">Link</a></body></html>'
@@ -307,11 +285,6 @@ def test_check_A14_boundary() -> None:
         url_row=_mock_url_row(meta_robots="nosnippet", indexable=False),
     )
     assert check_A14(ctx) is None
-
-
-# A15
-def test_check_A15() -> None:
-    assert check_A15(CrawlContext(url="http://localhost/")) is None
 
 
 def test_check_A07_no_fp_when_header_absent() -> None:

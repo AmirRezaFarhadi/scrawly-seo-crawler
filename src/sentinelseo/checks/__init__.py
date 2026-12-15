@@ -34,7 +34,11 @@ def load_all_checks(force: bool = False) -> int:
         return 0
     imported = 0
     for _finder, name, _is_pkg in pkgutil.walk_packages(__path__, __name__ + "."):
-        if not name.endswith(".checks"):
+        if _is_pkg or name.endswith(".registry") or name.endswith(".__init__"):
+            continue
+        is_per_page = name.endswith(".checks") and ".site_level." not in name
+        is_site_level = ".site_level." in name
+        if not (is_per_page or is_site_level):
             continue
         try:
             importlib.import_module(name)

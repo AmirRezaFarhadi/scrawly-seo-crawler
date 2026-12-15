@@ -7,12 +7,7 @@ textstat_mock: Any = sys.modules['textstat']
 textstat_mock.flesch_reading_ease = MagicMock(return_value=20)
 
 from sentinelseo.checks.domain_e.checks import (  # noqa: E402
-    check_E01,
-    check_E02,
-    check_E03,
     check_E04,
-    check_E05,
-    check_E06,
     check_E07,
     check_E08,
     check_E09,
@@ -50,15 +45,6 @@ def get_base_url_row() -> URLRow:
         indexable=True,
         indexability_reason=None,
     )
-
-
-def test_deferred_checks() -> None:
-    ctx = CrawlContext(url="https://example.com", url_row=get_base_url_row())
-    assert check_E01(ctx) is None
-    assert check_E02(ctx) is None
-    assert check_E03(ctx) is None
-    assert check_E05(ctx) is None
-    assert check_E06(ctx) is None
 
 
 # E04: Thin content

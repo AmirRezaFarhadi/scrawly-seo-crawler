@@ -3,19 +3,15 @@ from typing import Optional
 
 from sentinelseo.checks.domain_d.checks import (
     check_D01,
-    check_D02,
     check_D03,
     check_D04,
     check_D05,
-    check_D06,
     check_D07,
-    check_D08,
     check_D09,
     check_D10,
     check_D11,
     check_D12,
     check_D13,
-    check_D14,
     check_D15,
     check_D16,
     check_D17,
@@ -83,9 +79,6 @@ def test_check_D01_boundary() -> None:
     assert check_D01(ctx) is not None
 
 # D02 is deferred
-def test_check_D02_returns_none() -> None:
-    assert check_D02(CrawlContext(url="http://test.com")) is None
-
 # D03: Title too long (>~60 chars / ~575px)
 def test_check_D03_positive() -> None:
     ctx = CrawlContext(url="http://test.com", title="W" * 34, url_row=make_url_row()) # 34 * 17 = 578px
@@ -128,14 +121,6 @@ def test_check_D05_boundary() -> None:
     assert check_D05(ctx) is None
 
 # D06: Title same as H1
-def test_check_D06_positive() -> None:
-    ctx = CrawlContext(url="http://test.com")
-    assert check_D06(ctx) is None
-
-def test_check_D06_negative() -> None:
-    ctx = CrawlContext(url="http://test.com")
-    assert check_D06(ctx) is None
-
 # D07: Missing meta description
 def test_check_D07_positive() -> None:
     ctx = CrawlContext(url="http://test.com", url_row=make_url_row(meta_desc=None))
@@ -150,9 +135,6 @@ def test_check_D07_boundary() -> None:
     assert check_D07(ctx) is None # Not indexable -> no finding
 
 # D08 is deferred
-def test_check_D08_returns_none() -> None:
-    assert check_D08(CrawlContext(url="http://test.com")) is None
-
 # D09: Meta description too thin for AI (present but < 120 chars). Length is no
 # longer penalised, so a long, detailed description is fine.
 def test_check_D09_positive_thin() -> None:
@@ -221,9 +203,6 @@ def test_check_D13_boundary() -> None:
     assert check_D13(ctx) is None
 
 # D14 is deferred
-def test_check_D14_returns_none() -> None:
-    assert check_D14(CrawlContext(url="http://test.com")) is None
-
 # D15: Broken heading order
 def test_check_D15_positive() -> None:
     ctx = CrawlContext(url="http://test.com", raw_html="<h2>H2</h2><h4>H4</h4>")

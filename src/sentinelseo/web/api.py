@@ -676,14 +676,71 @@ def _compute_link_graph(urls: list[Any]) -> None:
         u.inlink_count = inlinks.get(u.address, 0)
 
 
+def _parse_sitemap_xml(text: str, sitemap_url: str) -> dict[str, Any]:
+    """Parse one sitemap document into page URLs, child sitemaps, lastmods,
+    image-sitemap pages and xhtml:link hreflang alternates. Raises ValueError
+    when the document is not well-formed XML."""
+    import xml.etree.ElementTree as ET
+    from urllib.parse import urljoin
+
+    root = ET.fromstring(text.encode("utf-8"))
+
+    def local(tag: str) -> str:
+        return tag.rsplit("}", 1)[-1].lower()
+
+    pages: list[str] = []
+    children: list[str] = []
+    lastmods: dict[str, str] = {}
+    image_pages: set[str] = set()
+    hreflang: dict[str, list[tuple[str, str]]] = {}
+
+    for entry in list(root):
+        kind = local(entry.tag)
+        loc = ""
+        lastmod = ""
+        has_image = False
+        alternates: list[tuple[str, str]] = []
+        for child in list(entry):
+            name = local(child.tag)
+            text_val = (child.text or "").strip()
+            if name == "loc" and not loc:
+                loc = text_val
+            elif name == "lastmod" and not lastmod:
+                lastmod = text_val
+            elif name == "image":
+                has_image = True
+            elif name == "link":
+                rel = (child.attrib.get("rel") or "").lower()
+                hl = (child.attrib.get("hreflang") or "").strip().lower()
+                href = (child.attrib.get("href") or "").strip()
+                if rel == "alternate" and hl and href:
+                    alternates.append((hl, urljoin(sitemap_url, href)))
+        if not loc:
+            continue
+        if kind == "sitemap" or loc.lower().endswith(".xml"):
+            children.append(loc)
+            continue
+        pages.append(loc)
+        if lastmod:
+            lastmods[loc] = lastmod
+        if has_image:
+            image_pages.add(loc)
+        if alternates:
+            hreflang[loc] = alternates
+    return {
+        "pages": pages, "children": children, "lastmods": lastmods,
+        "image_pages": image_pages, "hreflang": hreflang,
+    }
+
+
 async def _enrich_site(
     target_url: str, urls: list[Any], crawler: Crawler
-) -> tuple[str, dict[str, Any], dict[str, tuple[int, int]], dict[str, Any]]:
+) -> tuple[str, dict[str, Any], dict[str, tuple[int, int]], dict[str, Any], dict[str, Any]]:
     """Fetch robots.txt + sitemaps + llms.txt and derive the site probes.
 
     Populates SiteContext inputs the audit needs (robots_txt, probe,
-    sitemap_files, llms_txt_*) and marks `in_sitemap` on each row — none of which
-    the old path wired, so R/S/K/M/W checks could never fire correctly.
+    sitemap_files, sitemap metadata, llms_txt_*) and marks `in_sitemap` on each
+    row.
     """
     import re as _re
     from urllib.parse import urlparse
@@ -693,6 +750,9 @@ async def _enrich_site(
     robots_txt = ""
     sitemap_files: dict[str, tuple[int, int]] = {}
     locs: set[str] = set()
+    sitemap_meta: dict[str, Any] = {
+        "errors": [], "lastmods": {}, "image_pages": set(), "hreflang": {},
+    }
 
     robots_status = 404
     robots_content_type = "text/plain"
@@ -724,12 +784,23 @@ async def _enrich_site(
                 continue
             if r.status_code != 200:
                 continue
-            found = _re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r.text)
-            children = [x for x in found if x.lower().endswith(".xml")]
-            page_locs = [x for x in found if not x.lower().endswith(".xml")]
-            locs.update(page_locs)
-            sitemap_files[sm] = (len(page_locs), len(r.text.encode("utf-8")))
-            queue.extend(children)
+            try:
+                parsed = _parse_sitemap_xml(r.text, sm)
+            except Exception as exc:  # noqa: BLE001 - malformed XML is a finding (K07)
+                sitemap_meta["errors"].append({"url": sm, "error": str(exc)[:300]})
+                found = _re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", r.text)
+                children = [x for x in found if x.lower().endswith(".xml")]
+                page_locs = [x for x in found if not x.lower().endswith(".xml")]
+                locs.update(page_locs)
+                sitemap_files[sm] = (len(page_locs), len(r.text.encode("utf-8")))
+                queue.extend(children)
+                continue
+            locs.update(parsed["pages"])
+            sitemap_files[sm] = (len(parsed["pages"]), len(r.text.encode("utf-8")))
+            sitemap_meta["lastmods"].update(parsed["lastmods"])
+            sitemap_meta["image_pages"].update(parsed["image_pages"])
+            sitemap_meta["hreflang"].update(parsed["hreflang"])
+            queue.extend(parsed["children"])
 
         # llms.txt (curated AI index) + optional llms-full.txt
         llms: dict[str, Any] = {"status": 404, "content": "", "links": [], "has_h1": False}
@@ -815,7 +886,7 @@ async def _enrich_site(
         probe["waf_blocks_ai_silently"] = any(
             m[b]["robots_allowed"] and not m[b]["live_ok"] for b in m
         )
-    return robots_txt, probe, sitemap_files, llms
+    return robots_txt, probe, sitemap_files, llms, sitemap_meta
 
 
 def _cookie_names(set_cookie: Any) -> list[str]:
@@ -1269,9 +1340,14 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
 
         active_tasks[crawl_id].update(status="Running Audit Engine...", progress=80, phase="audit")
 
-        robots_txt, probe, sitemap_files, llms = await _enrich_site(
+        robots_txt, probe, sitemap_files, llms, sitemap_meta = await _enrich_site(
             target_url, urls, crawler
         )
+        spam_domains = {
+            str(d).strip().lower()
+            for d in (config.get("spam_domains") or [])
+            if str(d).strip()
+        }
 
         pages: dict[str, CrawlContext] = {}
         for u in urls:
@@ -1284,6 +1360,8 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
                 structured_data=u.jsonld,
                 raw_html=u.html_response or "",
                 rendered_html=u.html_render,
+                external_status=dict(crawler.external_cache),
+                spam_domains=spam_domains,
             )
 
         site = SiteContext(
@@ -1300,6 +1378,11 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
             llms_txt_links=llms["links"],
             has_h1_in_llms_txt=llms["has_h1"],
             external_status=dict(crawler.external_cache),
+            external_redirects=dict(crawler.external_redirects),
+            sitemap_errors=list(sitemap_meta.get("errors") or []),
+            sitemap_lastmods=dict(sitemap_meta.get("lastmods") or {}),
+            sitemap_image_pages=set(sitemap_meta.get("image_pages") or set()),
+            sitemap_hreflang=dict(sitemap_meta.get("hreflang") or {}),
             config=config,
         )
 

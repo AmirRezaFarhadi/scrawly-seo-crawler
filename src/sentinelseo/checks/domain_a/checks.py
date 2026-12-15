@@ -7,57 +7,6 @@ _PARAM_JUNK = re.compile(r'[?&](utm_|sessionid|sid|replytocom|orderby|filter|fbc
 
 @register(
     CheckSpec(
-        check_id="A01",
-        domain="Crawlability & Indexability",
-        title="Blocked by robots.txt",
-        description="Detects: Blocked by robots.txt",
-        why_it_matters="Important URL disallowed; content never crawled/indexed",
-        default_severity="Critical",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_A01(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="A02",
-        domain="Crawlability & Indexability",
-        title="Robots.txt disallows CSS/JS",
-        description="Detects: Robots.txt disallows CSS/JS",
-        why_it_matters="Blocks rendering resources → Google can't render page",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_A02(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="A03",
-        domain="Crawlability & Indexability",
-        title="Robots.txt missing / returns 5xx",
-        description="Detects: Robots.txt missing / returns 5xx",
-        why_it_matters="Crawlers may treat whole site as disallowed on 5xx",
-        default_severity="Critical",
-        fix_tier="FLAG",
-        data_source="Hd",
-        fix_template=None,
-    )
-)
-def check_A03(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
         check_id="A04",
         domain="Crawlability & Indexability",
         title="Meta robots `noindex` on key page",
@@ -310,40 +259,6 @@ def check_A11(ctx: CrawlContext) -> Optional[Finding]:
 
 @register(
     CheckSpec(
-        check_id="A12",
-        domain="Crawlability & Indexability",
-        title="Non-indexable page receiving internal links",
-        description="Detects: Non-indexable page receiving internal links",
-        why_it_matters="Link equity leaking to dead ends",
-        default_severity="Low",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_A12(ctx: CrawlContext) -> Optional[Finding]:
-    if (
-        ctx.url_row
-        and ctx.url_row.status == 200
-        and not getattr(ctx.url_row, "indexable", True)
-        and getattr(ctx.url_row, "inlink_count", 0) > 0
-    ):
-        return Finding(
-            check_id="A12",
-            severity="Low",
-            tier="REVIEW",
-            affected_urls=[ctx.url],
-            wp_object_map={},
-            evidence={"inlinks": ctx.url_row.inlink_count,
-                      "reason": ctx.url_row.indexability_reason},
-            why_it_matters="Link equity leaking to dead ends",
-            recommended_fix="Remove internal links to non-indexable pages, or make the page indexable.",  # noqa: E501
-        )
-    return None
-
-
-@register(
-    CheckSpec(
         check_id="A13",
         domain="Crawlability & Indexability",
         title="Nofollowed internal links to important pages",
@@ -407,18 +322,3 @@ def check_A14(ctx: CrawlContext) -> Optional[Finding]:
     return None
 
 
-@register(
-    CheckSpec(
-        check_id="A15",
-        domain="Crawlability & Indexability",
-        title="Disallowed URL still internally linked",
-        description="Detects: Disallowed URL still internally linked",
-        why_it_matters="Confusing signals; wasted links",
-        default_severity="Low",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_A15(ctx: CrawlContext) -> Optional[Finding]:
-    return None

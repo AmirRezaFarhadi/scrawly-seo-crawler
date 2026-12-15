@@ -39,6 +39,10 @@ class CrawlContext:
     structured_data: list[Any] = field(default_factory=list)
     raw_html: str = ""
     rendered_html: Optional[str] = None
+    # External URL -> final HTTP status from the crawler's outbound-link probe (G01).
+    external_status: dict[str, int] = field(default_factory=dict)
+    # Optional spam/malware domain blocklist for G05 (off unless configured).
+    spam_domains: set[str] = field(default_factory=set)
     # Lazily-parsed, cached selectolax trees so DOM-level checks parse the page
     # once each (single-parse contract D07) instead of re-parsing per check.
     _dom_cache: dict[str, Any] = field(

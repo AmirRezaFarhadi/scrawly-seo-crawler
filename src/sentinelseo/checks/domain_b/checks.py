@@ -111,38 +111,6 @@ def check_B03(ctx: CrawlContext) -> Optional[Finding]:
 
 @register(
     CheckSpec(
-        check_id="B04",
-        domain="Response codes & redirects",
-        title="Broken internal links (→4xx/5xx)",
-        description="Detects: Broken internal links (→4xx/5xx)",
-        why_it_matters="Equity loss + UX; list inlink sources",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-    )
-)
-def check_B04(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="B05",
-        domain="Response codes & redirects",
-        title="Broken external (outbound) links",
-        description="Detects: Broken external (outbound) links",
-        why_it_matters="UX + trust signal degradation",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-    )
-)
-def check_B05(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
         check_id="B06",
         domain="Response codes & redirects",
         title="Redirect chains (A→B→C…)",
@@ -229,38 +197,6 @@ def check_B08(ctx: CrawlContext) -> Optional[Finding]:
             why_it_matters="Equity may not fully pass",
             recommended_fix="Use 301/308 for permanent moves to pass equity.",
         )
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="B09",
-        domain="Response codes & redirects",
-        title="Internal links pointing to redirects",
-        description="Detects: Internal links pointing to redirects",
-        why_it_matters="Should link final URL directly",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-    )
-)
-def check_B09(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="B10",
-        domain="Response codes & redirects",
-        title="Canonical → redirected URL",
-        description="Detects: Canonical → redirected URL",
-        why_it_matters="Canonical target itself redirects",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-    )
-)
-def check_B10(ctx: CrawlContext) -> Optional[Finding]:
     return None
 
 

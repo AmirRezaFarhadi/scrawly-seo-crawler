@@ -6,59 +6,6 @@ from sentinelseo.checks.registry import CheckSpec, CrawlContext, Finding, regist
 
 @register(
     CheckSpec(
-        check_id="E01",
-        domain="Content quality",
-        title="Exact duplicate content (MD5 body hash)",
-        description="Detects: Exact duplicate content (MD5 body hash)",
-        why_it_matters="Panda-class quality risk; index dilution",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_E01(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="E02",
-        domain="Content quality",
-        title="Near-duplicate content (similarity threshold)",
-        description="Detects: Near-duplicate content (similarity threshold)",
-        why_it_matters="Product variants, boilerplate pages",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_E02(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="E03",
-        domain="Content quality",
-        title="Technically duplicate URLs (same path+query, dup content)",
-        description=(
-            "Detects: Technically duplicate URLs (same path+query, dup content)"
-        ),
-        why_it_matters="Parameter/case duplication",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_E03(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
         check_id="E04",
         domain="Content quality",
         title="Thin content (low word count / low main-content ratio)",
@@ -83,40 +30,6 @@ def check_E04(ctx: CrawlContext) -> Optional[Finding]:
             why_it_matters="Weak page, may not rank/be cited",
             recommended_fix="Expand with useful, unique content or consolidate.",
         )
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="E05",
-        domain="Content quality",
-        title="Duplicate title + meta description pair",
-        description="Detects: Duplicate title + meta description pair",
-        why_it_matters="Strong duplication signal",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_E05(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="E06",
-        domain="Content quality",
-        title="Keyword cannibalization (same H1/title competing)",
-        description="Detects: Keyword cannibalization (same H1/title competing)",
-        why_it_matters="Pages compete for same query",
-        default_severity="Medium",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_E06(ctx: CrawlContext) -> Optional[Finding]:
     return None
 
 

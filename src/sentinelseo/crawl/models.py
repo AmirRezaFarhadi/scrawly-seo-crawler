@@ -23,6 +23,9 @@ class ImageRef:
     loading: Optional[str]
     is_background: bool = False
     srcset: Optional[str] = None
+    # HTTP status and natural pixel size from the image probe (H04, H06, H10).
+    status: Optional[int] = None
+    content_type: Optional[str] = None
 
 
 @dataclass

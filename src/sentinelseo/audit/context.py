@@ -30,6 +30,16 @@ class SiteContext:
     has_h1_in_llms_txt: bool = False
     # External URL -> HTTP status (from the crawler's HEAD probe of outbound links).
     external_status: dict[str, int] = field(default_factory=dict)
+    # External URL -> redirect destination, for outbound links that redirect (G02).
+    external_redirects: dict[str, str] = field(default_factory=dict)
+    # Sitemap parse failures: [{"url": ..., "error": ...}] (K07).
+    sitemap_errors: list[dict[str, Any]] = field(default_factory=list)
+    # Sitemap <url> -> <lastmod> value, as written in the sitemap (K08, K10).
+    sitemap_lastmods: dict[str, str] = field(default_factory=dict)
+    # Page URLs whose sitemap <url> entry carries <image:image> data (H11).
+    sitemap_image_pages: set[str] = field(default_factory=set)
+    # Sitemap URL -> [(hreflang, href)] from <xhtml:link> alternates (I07).
+    sitemap_hreflang: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     # The crawl profile's config dict, so site-level checks can honor tunables
     # like near-duplicate threshold and paginated-dupe handling (SF Pattern H).
     config: dict[str, Any] = field(default_factory=dict)

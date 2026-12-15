@@ -66,57 +66,6 @@ def check_C01(ctx: CrawlContext) -> Optional[Finding]:
 
 @register(
     CheckSpec(
-        check_id="C02",
-        domain="Canonicalization",
-        title="Non-self-referential canonical (unintended)",
-        description="Detects: Non-self-referential canonical (unintended)",
-        why_it_matters="Page canonicalizes away, drops from index",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_C02(ctx: CrawlContext) -> Optional[Finding]:
-    r = ctx.url_row
-    if not r or r.status != 200 or not r.canonical:
-        return None
-    page = urlunsplit(urlsplit(ctx.url)._replace(fragment=""))
-    canon = urljoin(ctx.url, r.canonical)
-    same_host = urlparse(page).netloc == urlparse(canon).netloc
-    if same_host and canon.rstrip("/") != page.rstrip("/"):
-        return Finding(
-            check_id="C02",
-            severity="High",
-            tier="REVIEW",
-            affected_urls=[ctx.url],
-            wp_object_map={},
-            evidence={"canonical": r.canonical, "page": ctx.url},
-            why_it_matters="Page canonicalizes away, may drop from index",
-            recommended_fix="Point the canonical at this URL unless consolidation is intended.",  # noqa: E501
-        )
-    return None
-
-
-@register(
-    CheckSpec(
-        check_id="C03",
-        domain="Canonicalization",
-        title="Canonical to non-indexable (noindex) URL",
-        description="Detects: Canonical to non-indexable (noindex) URL",
-        why_it_matters="Contradictory signals",
-        default_severity="High",
-        fix_tier="REVIEW",
-        data_source="C",
-        fix_template=None,
-    )
-)
-def check_C03(ctx: CrawlContext) -> Optional[Finding]:
-    return None
-
-
-@register(
-    CheckSpec(
         check_id="C04",
         domain="Canonicalization",
         title="Canonical to 4xx/5xx/redirect",

@@ -324,6 +324,8 @@ class Crawler:
 
         # New globals for site aggregation
         self.external_cache: Dict[str, int] = {}
+        # External URL -> redirect destination for outbound links that redirect (G02).
+        self.external_redirects: Dict[str, str] = {}
         self.ai_access: Optional[AIAccessMatrix] = None
 
         # Live crawl telemetry sink. do_audit points this at active_tasks[crawl_id]
@@ -603,9 +605,84 @@ class Crawler:
         # never stall the crawl on slow/dead external hosts.
         try:
             response = await client.head(url, timeout=4.0, follow_redirects=True)
+            if response.history:
+                self.external_redirects[url] = str(response.url)
             return int(response.status_code)
         except Exception:
             return 0
+
+    async def fetch_image_meta(
+        self, client: httpx.AsyncClient, url: str
+    ) -> tuple[int, Optional[int], Optional[int], Optional[int], Optional[str]]:
+        """Probe one image: (status, bytes, natural_w, natural_h, content_type).
+        Uses a ranged GET (first 64 KB) so the header bytes yield dimensions
+        and Content-Range yields the full file size without downloading it all."""
+        from sentinelseo.crawl.image_probe import (
+            image_dimensions,
+            parse_content_range_total,
+        )
+
+        try:
+            r = await client.get(
+                url, timeout=6.0, follow_redirects=True,
+                headers={"Range": "bytes=0-65535"},
+            )
+            status = int(r.status_code)
+            if status >= 400:
+                return status, None, None, None, None
+            body = r.content or b""
+            ct = str(r.headers.get("content-type", "")).split(";")[0].strip() or None
+            total: Optional[int] = None
+            cr = r.headers.get("content-range")
+            if cr:
+                total = parse_content_range_total(cr)
+            if total is None:
+                cl = r.headers.get("content-length")
+                if cl and cl.isdigit() and status == 200:
+                    total = int(cl)
+            dims = image_dimensions(body)
+            w, h = (dims if dims else (None, None))
+            return status, total, w, h, ct
+        except Exception:
+            return 0, None, None, None, None
+
+    async def _sweep_images(self, client: httpx.AsyncClient, all_urls: List[Any]) -> None:
+        """Probe every unique <img> src across the crawled pages for status, byte
+        size and natural dimensions (H04 heavy, H06 broken, H10 oversized)."""
+        if not self.crawl_images:
+            return
+        refs_by_src: Dict[str, List[Any]] = {}
+        for row in all_urls:
+            for img in getattr(row, "images", []) or []:
+                src = getattr(img, "src", None)
+                if src:
+                    refs_by_src.setdefault(src, []).append(img)
+        unique = list(refs_by_src.keys())[:200]  # bound the sweep
+        if not unique:
+            return
+        sem = asyncio.Semaphore(15)
+
+        async def _one(src: str) -> tuple[str, tuple[int, Optional[int], Optional[int], Optional[int], Optional[str]]]:
+            async with sem:
+                return src, await self.fetch_image_meta(client, src)
+
+        try:
+            results = await asyncio.wait_for(
+                asyncio.gather(*[_one(s) for s in unique], return_exceptions=True),
+                timeout=60.0,
+            )
+        except asyncio.TimeoutError:
+            return
+        for res in results:
+            if isinstance(res, BaseException):
+                continue
+            src, (status, size, w, h, ct) = res
+            for img in refs_by_src.get(src, []):
+                img.status = status
+                img.bytes = size
+                img.natural_w = w
+                img.natural_h = h
+                img.content_type = ct
 
     async def fetch_resource_head(
         self, client: httpx.AsyncClient, url: str
@@ -1325,6 +1402,8 @@ class Crawler:
                 # Resource sweep (SF Pattern A): HEAD every unique CSS/JS/media a
                 # page pulls in, for status/type/size. Gated by crawl_css/js/media.
                 await self._sweep_resources(client, all_urls)
+                # Image probe: status, size and natural dimensions per unique image.
+                await self._sweep_images(client, all_urls)
 
         finally:
             if browser:

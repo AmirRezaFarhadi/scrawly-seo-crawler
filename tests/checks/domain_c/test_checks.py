@@ -2,8 +2,6 @@ from typing import Any
 
 from sentinelseo.checks.domain_c.checks import (
     check_C01,
-    check_C02,
-    check_C03,
     check_C04,
     check_C05,
     check_C06,
@@ -67,16 +65,7 @@ def test_check_C01_boundary() -> None:
 
 
 # C02 (Deferred)
-def test_check_C02_deferred() -> None:
-    ctx = CrawlContext(url="https://example.com/page", url_row=get_base_url_row())
-    assert check_C02(ctx) is None
-
 # C03 (Deferred)
-def test_check_C03_deferred() -> None:
-    ctx = CrawlContext(url="https://example.com/page", url_row=get_base_url_row())
-    assert check_C03(ctx) is None
-
-
 # C04
 def test_check_C04_positive() -> None:
     row = get_base_url_row(status=404, canonical="https://example.com/page")

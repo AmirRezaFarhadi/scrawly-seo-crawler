@@ -5,13 +5,9 @@ from sentinelseo.checks.domain_b.checks import (
     check_B01,
     check_B02,
     check_B03,
-    check_B04,
-    check_B05,
     check_B06,
     check_B07,
     check_B08,
-    check_B09,
-    check_B10,
     check_B11,
     check_B12,
     check_B13,
@@ -139,19 +135,7 @@ def test_check_B03_boundary() -> None:
 
 
 # --- B04 ---
-def test_check_B04_negative() -> None:
-    ctx = CrawlContext(url="http://example.com", url_row=make_url_row(status=200))
-    res = check_B04(ctx)
-    assert res is None
-
-
 # --- B05 ---
-def test_check_B05_negative() -> None:
-    ctx = CrawlContext(url="http://example.com", url_row=make_url_row(status=200))
-    res = check_B05(ctx)
-    assert res is None
-
-
 # --- B06 ---
 def test_check_B06_positive() -> None:
     ctx = CrawlContext(
@@ -227,19 +211,7 @@ def test_check_B08_boundary() -> None:
 
 
 # --- B09 ---
-def test_check_B09_negative() -> None:
-    ctx = CrawlContext(url="http://example.com", url_row=make_url_row(status=200))
-    res = check_B09(ctx)
-    assert res is None
-
-
 # --- B10 ---
-def test_check_B10_negative() -> None:
-    ctx = CrawlContext(url="http://example.com", url_row=make_url_row(status=200))
-    res = check_B10(ctx)
-    assert res is None
-
-
 # --- B11 ---
 def test_check_B11_positive() -> None:
     ctx = CrawlContext(
