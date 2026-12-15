@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -154,7 +155,7 @@ def test_persian_report_html_and_pdf(monkeypatch: pytest.MonkeyPatch) -> None:
         html = ReportGenerator().generate_html(cid, language="fa")
         assert '<html lang="fa" dir="rtl">' in html
         assert "گزارش بررسی فنی سئو" in html
-        assert "Vazirmatn" in html
+        assert "Estedad" in html and "Vazirmatn" in html
         assert "Technical SEO Audit" not in html
         from sentinelseo.report.pdf import html_to_pdf_sync
 
@@ -196,3 +197,58 @@ def test_ui_has_rtl_scaffolding() -> None:
     assert "fa:" in i18n and "settings.language" in i18n
     package = (ROOT / "ui" / "package.json").read_text(encoding="utf-8")
     assert "@fontsource-variable/vazirmatn" in package
+
+
+def test_rtl_does_not_double_reverse_flex_rows() -> None:
+    """`direction: rtl` already reverses a flex row.
+
+    Adding `flex-direction: row-reverse` on top of it reverses the order a
+    second time, which cancels out and leaves the icon rail on the left in a
+    Persian build. The RTL sheet must therefore keep `row` for the horizontal
+    rows it mirrors, and must not reintroduce `row-reverse`.
+    """
+    rtl = (ROOT / "ui" / "styles" / "rtl.css").read_text(encoding="utf-8")
+    # Strip block comments first, so the explanatory text is not matched.
+    body = re.sub(r"/\*.*?\*/", "", rtl, flags=re.DOTALL)
+    assert "row-reverse" not in body, (
+        "rtl.css reintroduced flex-direction: row-reverse; the inherited "
+        "direction: rtl already reverses these rows"
+    )
+    assert "[dir=\"rtl\"] .app-container" in rtl
+
+
+def test_persian_font_is_estedad_first() -> None:
+    """Estedad leads the Persian stack; Vazirmatn stays as the fallback."""
+    tokens = (ROOT / "ui" / "styles" / "tokens.css").read_text(encoding="utf-8")
+    assert "--font-fa:" in tokens
+    fa_stack = tokens.split("--font-fa:")[1].split(";")[0]
+    assert fa_stack.index("Estedad") < fa_stack.index("Vazirmatn")
+
+    rtl = (ROOT / "ui" / "styles" / "rtl.css").read_text(encoding="utf-8")
+    assert "--font-sans: var(--font-fa)" in rtl
+
+    package = (ROOT / "ui" / "package.json").read_text(encoding="utf-8")
+    assert "@fontsource-variable/estedad" in package
+
+    main_js = (ROOT / "ui" / "main.js").read_text(encoding="utf-8")
+    assert "@fontsource-variable/estedad" in main_js
+
+
+def test_language_toggle_is_visible_in_the_nav_rail() -> None:
+    """Persian must be reachable in one click, not only through Settings."""
+    i18n = (ROOT / "ui" / "src" / "i18n.js").read_text(encoding="utf-8")
+    assert "export function createLanguageToggle" in i18n
+
+    main_js = (ROOT / "ui" / "main.js").read_text(encoding="utf-8")
+    assert "createLanguageToggle" in main_js
+    assert ".global-nav" in main_js
+
+
+def test_persian_catalogue_covers_the_settings_screens() -> None:
+    """The settings screens used to render long English paragraphs in Persian."""
+    i18n = (ROOT / "ui" / "src" / "i18n.js").read_text(encoding="utf-8")
+    for key in ("settings.sub", "settings.ai.hint", "settings.branding.hint",
+                "settings.wordpress.hint"):
+        assert key in i18n, f"missing Persian catalogue key: {key}"
+        # The key must exist in both the English and the Persian catalogue.
+        assert i18n.count(f"'{key}'") >= 2, f"{key} is not translated in both catalogues"

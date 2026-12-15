@@ -329,8 +329,8 @@
           <section id="view-settings" class="view-section">
             <div class="settings-page">
               <header class="settings-head">
-                <h1>Settings</h1>
-                <p class="settings-sub">App-wide connections, keys and report branding. Crawl behavior - depth, rendering, URL rules, extraction - lives in <a href="#" id="settings-link-config">Configuration profiles</a>.</p>
+                <h1 data-i18n="settings.title">Settings</h1>
+                <p class="settings-sub"><span data-i18n="settings.sub">App-wide connections, keys and report branding. Crawl behavior - depth, rendering, URL rules, extraction - lives in</span> <a href="#" id="settings-link-config" data-i18n="settings.config_profiles">Configuration profiles</a>.</p>
               </header>
 
               <!-- Language and display (WS9) -->
@@ -373,8 +373,8 @@
               <!-- AI provider -->
               <div class="card settings-card">
                 <div class="settings-card-head">
-                  <h3>AI provider</h3>
-                  <span class="settings-card-desc">Powers AI fix suggestions and the floating audit analyst. Bring your own key - any Anthropic or OpenAI-compatible endpoint (OpenAI, DeepSeek, OpenRouter, GLM, Nara, custom…). Your key is stored on this computer and never shown here.</span>
+                  <h3 data-i18n="settings.ai">AI provider</h3>
+                  <span class="settings-card-desc" data-i18n="settings.ai.hint">Powers AI fix suggestions and the floating audit analyst. Bring your own key - any Anthropic or OpenAI-compatible endpoint (OpenAI, DeepSeek, OpenRouter, GLM, Nara, custom…). Your key is stored on this computer and never shown here.</span>
                 </div>
                 <div class="settings-grid">
                   <label class="field">
@@ -414,8 +414,8 @@
                     <input type="text" id="set-ai-model" class="field-ctl mono" placeholder="model name">
                   </label>
                   <label class="field">
-                    <span class="field-label">API key <span id="set-ai-key-hint" class="settings-card-desc"></span>
-                      <button type="button" class="help" aria-label="Help">?<span class="help-tip">Stored on this computer. Leave blank to keep the saved key when re-saving other fields.</span></button>
+                    <span class="field-label"><span data-i18n="settings.api_key">API key</span> <span id="set-ai-key-hint" class="settings-card-desc"></span>
+                      <button type="button" class="help" aria-label="Help">?<span class="help-tip" data-i18n="settings.api_key.help">Stored on this computer. Leave blank to keep the saved key when re-saving other fields.</span></button>
                     </span>
                     <input type="password" id="set-ai-key" class="field-ctl mono" placeholder="sk-… (leave blank to keep saved)">
                   </label>
@@ -430,8 +430,8 @@
               <!-- Report branding (white-label) -->
               <div class="card settings-card">
                 <div class="settings-card-head">
-                  <h3>Report branding</h3>
-                  <span class="settings-card-desc">White-label the exported Technical SEO Audit report with your own identity. Applied to every report you generate.</span>
+                  <h3 data-i18n="settings.branding">Report branding</h3>
+                  <span class="settings-card-desc" data-i18n="settings.branding.hint">White-label the exported Technical SEO Audit report with your own identity. Applied to every report you generate.</span>
                 </div>
                 <div class="settings-grid">
                   <label class="field">
@@ -475,8 +475,8 @@
               <!-- WordPress -->
               <div class="card settings-card">
                 <div class="settings-card-head">
-                  <h3>WordPress connections</h3>
-                  <span class="settings-card-desc">Each client connects its own WordPress site through the setup wizard, enabling guarded auto-fixes.</span>
+                  <h3 data-i18n="settings.wordpress">WordPress connections</h3>
+                  <span class="settings-card-desc" data-i18n="settings.wordpress.hint">Each client connects its own WordPress site through the setup wizard, enabling guarded auto-fixes.</span>
                 </div>
                 <button class="btn btn-secondary" id="settings-link-clients">Manage clients</button>
               </div>

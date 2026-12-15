@@ -1,11 +1,14 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
-// WS9: Persian font for RTL reports and interface. Loaded alongside Inter so
-// mixed Latin/Persian text renders correctly in both directions.
+// WS9: Persian fonts for RTL reports and interface. Estedad leads (best
+// legibility for Persian), Vazirmatn is the fallback. Both are bundled locally
+// so Persian renders identically offline. Loaded alongside Inter so mixed
+// Latin/Persian text renders correctly in both directions.
+import '@fontsource-variable/estedad';
 import '@fontsource-variable/vazirmatn';
 import * as d3 from 'd3';
 import { createThemeToggle, initTheme } from './theme.js';
-import { initI18n, saveI18n, t } from './src/i18n.js';
+import { initI18n, saveI18n, t, createLanguageToggle } from './src/i18n.js';
 import { startApp, ownerKey, onCrawlFinished } from './edition.js';
 import { routeExternalLinks, openExternal, saveDownload } from './components/external.js';
 import { PROJECT } from './components/help-rail.js';
@@ -252,6 +255,21 @@ initTheme();
     settingsBtn.style.marginTop = '0';
     toggle.style.marginTop = 'auto';
     rail.insertBefore(toggle, settingsBtn);
+  } else {
+    document.getElementById('topbar-actions')?.appendChild(toggle);
+  }
+})();
+// Language switch sits in the same rail, above the theme toggle: switching to
+// Persian (with RTL) must be one click away, not buried in Settings.
+(() => {
+  const rail = document.querySelector('.global-nav');
+  const settingsBtn = document.getElementById('nav-btn-settings');
+  const toggle = createLanguageToggle();
+  toggle.classList.add('rail-toggle');
+  if (rail && settingsBtn) {
+    const themeToggle = rail.querySelector('.theme-toggle');
+    if (themeToggle) rail.insertBefore(toggle, themeToggle);
+    else rail.insertBefore(toggle, settingsBtn);
   } else {
     document.getElementById('topbar-actions')?.appendChild(toggle);
   }

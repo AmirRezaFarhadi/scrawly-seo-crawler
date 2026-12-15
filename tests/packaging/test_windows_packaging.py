@@ -35,7 +35,7 @@ def test_inno_setup_installs_and_uninstalls_cleanly() -> None:
     assert "recursesubdirs" in iss
 
 
-def test_windows_workflow_builds_smokes_and_releases() -> None:
+def test_windows_workflow_builds_smokes_and_uploads() -> None:
     workflow = yaml.safe_load(_read(".github/workflows/windows.yml"))
     assert "windows-latest" in str(workflow["jobs"]["build"]["runs-on"])
     steps = workflow["jobs"]["build"]["steps"]
@@ -44,10 +44,44 @@ def test_windows_workflow_builds_smokes_and_releases() -> None:
     assert "--smoke" in commands
     assert "packaging-windows" in commands
     assert any("upload-artifact" in str(s.get("uses", "")) for s in steps)
-    assert any("action-gh-release" in str(s.get("uses", "")) for s in steps)
     assert any("signtool" in str(s.get("run", "")) for s in steps)
     on = workflow[True] if True in workflow else workflow.get("on")
+    # windows.yml builds on every push to main; the tag trigger and the
+    # Release itself belong to release.yml.
+    assert "main" in on["push"]["branches"]
+
+
+def test_release_workflow_publishes_installer_portable_and_apk() -> None:
+    """The GitHub Release is published by release.yml, not by windows.yml.
+
+    windows.yml only builds and uploads artifacts; release.yml waits for the
+    Windows and Android jobs, renames the files, writes SHA256SUMS.txt and
+    creates the Release.
+    """
+    workflow = yaml.safe_load(_read(".github/workflows/release.yml"))
+    on = workflow[True] if True in workflow else workflow.get("on")
     assert "v*" in on["push"]["tags"]
+
+    jobs = workflow["jobs"]
+    assert {"windows", "android", "publish"} <= set(jobs)
+
+    publish_steps = jobs["publish"]["steps"]
+    assert any("download-artifact" in str(s.get("uses", "")) for s in publish_steps)
+    assert any("action-gh-release" in str(s.get("uses", "")) for s in publish_steps)
+
+    rename = " ".join(str(s.get("run", "")) for s in publish_steps)
+    assert "Scrawly-Personal-Setup-" in rename
+    assert "Scrawly-Personal-" in rename and "-windows-portable.zip" in rename
+    assert "Scrawly-Personal-" in rename and ".apk" in rename
+    assert "SHA256SUMS.txt" in rename
+    assert "sha256sum" in rename
+
+    # The publish job must depend on both build jobs.
+    needs = jobs["publish"]["needs"]
+    assert "windows" in needs and "android" in needs
+
+    # The release job needs write access to create the Release.
+    assert workflow["permissions"]["contents"] == "write"
 
 
 def test_build_command_plan(monkeypatch: pytest.MonkeyPatch) -> None:

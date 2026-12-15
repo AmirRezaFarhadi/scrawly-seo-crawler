@@ -8,10 +8,14 @@
     "build:android": "node src/build.js"
   },
   "dependencies": {
-    "@capacitor/core": "^7.0.0"
+    "@capacitor/core": "^7.0.0",
+    "@fontsource/estedad": "^5.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.0.0",
-    "@capacitor/android": "^7.0.0"
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "overrides": {
+    "tar": "^8.1.9"
   }
 }

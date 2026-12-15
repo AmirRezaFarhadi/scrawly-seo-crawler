@@ -33,7 +33,13 @@ A full feature pass on the fork. Every item below is covered by tests where it c
 - **WS11:** Windows one-folder build and Inno installer with two browser modes, plus
   a Capacitor Android client that talks to a secured server (never runs the engine).
 - **WS12 / WS-UI:** warm flat design tokens, no gradients/glow/emoji/hard-coded hex,
-  Figtree + Vazirmatn fonts, WCAG contrast guard, security scan and dependency audit.
+  Figtree + Estedad (Vazirmatn fallback) fonts, WCAG contrast guard, security scan and
+  dependency audit.
+- **Bilingual interface:** globe button in the navigation rail switches English and
+  Persian in one click; the whole interface (dashboard, issues, explorer, reports,
+  settings, Android client) is translated, RTL puts the navigation rail on the right,
+  and Persian renders with the bundled Estedad typeface. `scripts/check_ui_design.py`
+  guards the font and the RTL rules.
 - **Release packaging:** Windows installer, Windows portable archive and Android APK;
   bilingual documentation and interface screenshots; `SHA256SUMS.txt` with every Release.
 

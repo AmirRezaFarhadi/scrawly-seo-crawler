@@ -63,8 +63,8 @@ def _localize_persian_report(html: str) -> str:
     for i, block in enumerate(styles):
         html = html.replace(f"@@SCRAWLY_STYLE_{i}@@", block, 1)
     font_css = (
-        "<style>body,table,h1,h2,h3,.section-title,.viz-h{font-family:'Vazirmatn Variable',"
-        "'Vazirmatn','Noto Sans Persian',Tahoma,sans-serif!important}"
+        "<style>body,table,h1,h2,h3,.section-title,.viz-h{font-family:'Estedad Variable',"
+        "'Estedad','Vazirmatn Variable','Vazirmatn','Noto Sans Persian',Tahoma,sans-serif!important}"
         "bdi,.mono,pre,code,a[href^='http']{direction:ltr;unicode-bidi:isolate}</style>"
     )
     return html.replace("</head>", font_css + "</head>", 1)

@@ -96,11 +96,14 @@ The full catalogue, with severity and fix tier for every check, is in
 
 ## Languages and themes
 
-The interface is bilingual. Choose English or Persian in Settings, Language and display.
-Persian switches the whole layout to right-to-left, uses Persian digits and Jalali dates
-where enabled, and normalizes Persian text (Arabic yeh and kaf, three digit sets,
-half-space, tatweel) so duplicate pages are detected correctly. The same screens in both
-languages and both themes are in `docs/screenshots/<language>/<theme>/`.
+The interface is bilingual. The globe button in the navigation rail switches between
+English and Persian in one click; Settings, Language and display keeps the same switch
+next to the digits and Jalali date options. Persian switches the whole layout to
+right-to-left, renders with the bundled Estedad typeface (Vazirmatn as fallback, both
+shipped inside the app so it works offline), uses Persian digits and Jalali dates where
+enabled, and normalizes Persian text (Arabic yeh and kaf, three digit sets, half-space,
+tatweel) so duplicate pages are detected correctly. The same screens in both languages
+and both themes are in `docs/screenshots/<language>/<theme>/`.
 
 ## Screenshots
 

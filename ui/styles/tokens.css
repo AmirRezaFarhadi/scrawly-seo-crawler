@@ -121,7 +121,12 @@
   /* =========================================================================
      TYPOGRAPHY
      ========================================================================= */
-  --font-sans: 'Figtree Variable', 'Figtree', 'Vazirmatn Variable', 'Vazirmatn', sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', 'Estedad Variable', 'Estedad',
+               'Vazirmatn Variable', 'Vazirmatn', sans-serif;
+  /* Persian-first stack: Estedad leads for Persian, Vazirmatn is the fallback.
+     Both are bundled locally, so the app renders Persian identically offline. */
+  --font-fa: 'Estedad Variable', 'Estedad', 'Vazirmatn Variable', 'Vazirmatn',
+             'Noto Sans Persian', Tahoma, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
                Consolas, 'Liberation Mono', 'Courier New', monospace;
 

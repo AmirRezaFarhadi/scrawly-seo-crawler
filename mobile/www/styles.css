@@ -1,4 +1,28 @@
 :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+
+/* Estedad — the Persian face, bundled with the app so Persian renders
+   correctly offline. Vazirmatn is the fallback. */
+@font-face {
+  font-family: 'Estedad';
+  src: url('fonts/estedad-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Estedad';
+  src: url('fonts/estedad-arabic-500-normal.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Estedad';
+  src: url('fonts/estedad-arabic-600-normal.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Estedad';
+  src: url('fonts/estedad-arabic-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; background: #14161b; color: #eef1f5; }
 .app { max-width: 520px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-left)); }
@@ -20,3 +44,29 @@ button:disabled { opacity: 0.6; }
 ul { padding-inline-start: 20px; }
 li { margin-bottom: 6px; font-size: 0.9rem; }
 [hidden] { display: none !important; }
+
+/* Header row: title on one side, language switch on the other. */
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lang-toggle {
+  width: auto; flex: none; padding: 6px 12px; font-size: 0.85rem;
+  background: transparent; border: 1px solid #3b4350; color: #eef1f5;
+}
+
+/* --- Persian / RTL -------------------------------------------------------
+   Estedad leads the Persian stack (best legibility), Vazirmatn is the
+   fallback. Both are bundled with the app, so Persian renders offline. */
+[dir="rtl"] {
+  font-family: 'Estedad', 'Vazirmatn', system-ui, sans-serif;
+  line-height: 1.8;
+}
+[dir="rtl"] body { font-size: 1rem; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { line-height: 1.6; }
+[dir="rtl"] label { text-align: right; }
+[dir="rtl"] .health { flex-direction: row-reverse; justify-content: flex-end; }
+[dir="rtl"] input { text-align: right; }
+[dir="rtl"] input[dir="ltr"] { text-align: left; }
+[dir="rtl"] ul { padding-inline-start: 20px; padding-inline-end: 0; }
+[dir="rtl"] li { text-align: right; }
+/* Latin-only fragments (URLs, tokens, chat ids) keep their own direction. */
+[dir="rtl"] [dir="ltr"] { direction: ltr; unicode-bidi: isolate; text-align: left; }
+
