@@ -131,7 +131,7 @@ Real screenshots of the running app, captured with Playwright in light and dark 
 
 | داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
 |---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/issues.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
+| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
 
 ## What is included
 
