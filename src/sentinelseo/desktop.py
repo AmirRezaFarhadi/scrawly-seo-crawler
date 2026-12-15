@@ -1,4 +1,4 @@
-"""Scrawly desktop launcher: a real GUI app, cross-platform (macOS/Windows/Linux).
+"""Scrawly Personal desktop launcher: a real GUI app, cross-platform.
 
 Runs the Scrawly engine locally (so audits use THIS machine's resources) and
 opens it in a native window via pywebview. Everything runs on this computer.
@@ -6,7 +6,9 @@ opens it in a native window via pywebview. Everything runs on this computer.
 Run:  scrawly           (console entry, after install)
   or: python -m sentinelseo.desktop
 
-On launch it self-updates from the git checkout unless SCRAWLY_AUTO_UPDATE=0.
+On launch it checks GitHub Releases for a newer version when
+SCRAWLY_AUTO_UPDATE=1. The check is off by default and never downloads
+anything without the user confirming it.
 """
 from __future__ import annotations
 
@@ -247,8 +249,8 @@ def main() -> None:
     load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     edition.apply_desktop_defaults()
 
-    # 1) Self-update from the git checkout (best effort) so installs stay current.
-    if os.environ.get("SCRAWLY_AUTO_UPDATE", "1").lower() not in ("0", "false", "off", "no"):
+    # 1) Optional release check (off by default) so installs can learn about updates.
+    if os.environ.get("SCRAWLY_AUTO_UPDATE", "0").lower() not in ("0", "false", "off", "no", ""):
         try:
             from sentinelseo.updater import self_update
             self_update()
@@ -293,7 +295,7 @@ def main() -> None:
                  "  Linux: also install a webview backend (see docs/DESKTOP.md)")
     api = _DesktopApi(port)
     api._window = webview.create_window(
-        "Scrawly", url, width=1360, height=900, min_size=(1024, 700), js_api=api)
+        "Scrawly Personal", url, width=1360, height=900, min_size=(1024, 700), js_api=api)
     # Persist storage (not private/ephemeral) so UI preferences (and the managed
     # edition's signed-in session) survive across launches.
     webview.start(private_mode=False, storage_path=str(data_dir / "webview"))

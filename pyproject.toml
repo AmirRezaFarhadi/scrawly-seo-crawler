@@ -1,16 +1,19 @@
 [project]
 name = "sentinelseo"
-version = "1.0.0"
-description = "Scrawly: free, open-source technical SEO and GEO crawler and site audit tool (a free alternative to paid desktop SEO crawlers), with safe, reversible WordPress fixes."
+version = "1.1.0"
+description = "Scrawly Personal: local technical SEO and GEO crawler and site audit tool, with safe, reversible WordPress fixes."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Ilias Sami", email = "me@iliassami.com" }]
-maintainers = [{ name = "Ilias Sami", email = "me@iliassami.com" }]
+authors = [
+  { name = "Amir Reza Farhadi" },
+  { name = "Ilias Sami" },
+]
+maintainers = [{ name = "Amir Reza Farhadi" }]
 keywords = ["seo", "technical-seo", "seo-crawler", "seo-audit", "site-audit", "geo", "generative-engine-optimization", "aeo", "llms-txt", "core-web-vitals", "wordpress", "screaming-frog-alternative", "sitebulb-alternative"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 4 - Beta",
   "Environment :: MacOS X",
   "Environment :: Win32 (MS Windows)",
   "Environment :: X11 Applications",
@@ -28,7 +31,27 @@ classifiers = [
   "Topic :: Internet :: WWW/HTTP :: Site Management",
   "Topic :: Internet :: WWW/HTTP :: Site Management :: Link Checking",
 ]
-dependencies = [ "fastapi>=0.110", "httpx>=0.27.0", "playwright>=1.42.0", "sqlalchemy>=2.0.28", "structlog>=24.1.0", "pydantic>=2.6.3", "fastmcp>=0.1.0", "tenacity>=8.2.3", "datasketch>=1.6.4", "sqlalchemy", "fastmcp", "cryptography", "python-dotenv", "google-api-python-client", "jinja2", "requests", "selectolax", "protego", "lxml>=5.0.0", "pypdf>=4.0.0", "argon2-cffi>=23.1.0"]
+dependencies = [
+  "fastapi>=0.110",
+  "httpx>=0.27.0",
+  "playwright>=1.42.0",
+  "sqlalchemy>=2.0.28",
+  "structlog>=24.1.0",
+  "pydantic>=2.6.3",
+  "fastmcp>=2.0",
+  "tenacity>=8.2.3",
+  "datasketch>=1.6.4",
+  "cryptography>=42.0",
+  "python-dotenv>=1.0",
+  "google-api-python-client>=2.100",
+  "jinja2>=3.1",
+  "requests>=2.31",
+  "selectolax>=0.3.21",
+  "protego>=0.3.1",
+  "lxml>=5.0.0",
+  "pypdf>=4.0.0",
+  "argon2-cffi>=23.1.0",
+]
 
 [build-system]
 requires = [ "hatchling",]
@@ -45,12 +68,12 @@ dev = [ "pytest>=8.1.1", "pytest-asyncio>=0.23.5", "respx>=0.21.1", "mypy==2.4.0
 desktop = [ "pywebview>=5.0", "uvicorn>=0.29.0",]
 
 [project.urls]
-Homepage = "https://iliassami.github.io/scrawly-seo-crawler/"
-Repository = "https://github.com/IliasSami/scrawly-seo-crawler"
-Documentation = "https://github.com/IliasSami/scrawly-seo-crawler#readme"
-Issues = "https://github.com/IliasSami/scrawly-seo-crawler/issues"
-Changelog = "https://github.com/IliasSami/scrawly-seo-crawler/blob/main/CHANGELOG.md"
-Author = "https://iliassami.com/"
+Homepage = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler#readme"
+Repository = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler"
+Documentation = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/tree/main/docs"
+Issues = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/issues"
+Changelog = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/blob/main/CHANGELOG.md"
+Upstream = "https://github.com/IliasSami/scrawly-seo-crawler"
 
 [tool.mypy]
 python_version = "3.13"

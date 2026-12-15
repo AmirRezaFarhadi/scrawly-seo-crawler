@@ -12,13 +12,13 @@ computer, there's no account to create, and the app keeps itself up to date.
 **macOS or Linux** (open Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/IliasSami/scrawly-seo-crawler/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AmirRezaFarhadi/scrawly-seo-crawler/main/install.sh | bash
 ```
 
 **Windows** (open PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/IliasSami/scrawly-seo-crawler/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/AmirRezaFarhadi/scrawly-seo-crawler/main/install.ps1 | iex
 ```
 
 The installer:
@@ -40,7 +40,7 @@ You need **Python 3.11 or newer** and **git**. Release copies include the interf
 prebuilt, so **Node.js is not needed**.
 
 ```bash
-git clone https://github.com/IliasSami/scrawly-seo-crawler.git Scrawly
+git clone https://github.com/AmirRezaFarhadi/scrawly-seo-crawler.git Scrawly
 cd Scrawly
 python3 scripts/install.py        # Windows: py scripts\install.py
 ```
@@ -125,7 +125,7 @@ sudo apt install libxkbcommon-x11-0 libxcb-cursor0 libnss3 libgbm1
 | An update didn't apply | You may have local changes in the folder: run `git status`, then `git pull`. |
 
 Still stuck? Send a note from the app (speech-bubble icon in the left bar) or
-[open an issue](https://github.com/IliasSami/scrawly-seo-crawler/issues) with your
+[open an issue](https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/issues) with your
 operating system and `scrawly.log`.
 
 ## 8. Remove Scrawly

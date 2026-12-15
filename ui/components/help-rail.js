@@ -1,16 +1,15 @@
 // ui/components/help-rail.js
-// "Send feedback" and "About Scrawly" at the bottom of the icon rail. Scrawly is
-// free and built for the SEO community, so a note to the maintainer is always
-// one click away, in every edition.
+// "Send feedback" and "About Scrawly Personal" at the bottom of the icon rail.
+// This fork keeps the feedback button, but notes go to your own endpoint only
+// when SCRAWLY_FEEDBACK_URL is set; otherwise the GitHub issues page is offered.
 
 import { openExternal } from './external.js';
 
 export const PROJECT = {
-  name: 'Scrawly',
-  author: 'Ilias Sami',
-  site: 'https://iliassami.com/',
-  email: 'me@iliassami.com',
-  repo: 'https://github.com/IliasSami/scrawly-seo-crawler',
+  name: 'Scrawly Personal',
+  author: 'Amir Reza Farhadi',
+  basedOn: 'Scrawly by Ilias Sami',
+  repo: 'https://github.com/AmirRezaFarhadi/scrawly-seo-crawler',
   license: 'MIT License',
 };
 
@@ -46,17 +45,16 @@ export function openAbout() {
   ov.className = 'fb-overlay about-overlay';
   ov.innerHTML = `
     <div class="fb-card about-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
-      <h2 class="fb-title" id="about-title">Scrawly</h2>
+      <h2 class="fb-title" id="about-title">${esc(PROJECT.name)}</h2>
       <p class="about-version" aria-live="polite">&nbsp;</p>
       <p class="fb-sub">A free, open-source technical SEO and GEO crawler. Audit any
         website for search and AI-search readiness, see what to fix, and fix
         WordPress sites safely. No account, no limits, free forever.</p>
       <dl class="about-meta">
-        <dt>Created by</dt>
-        <dd><a href="${esc(PROJECT.site)}" data-ext>${esc(PROJECT.author)}</a>
-          (<a href="${esc(PROJECT.site)}" data-ext>iliassami.com</a>)</dd>
-        <dt>Contact</dt>
-        <dd><a href="mailto:${esc(PROJECT.email)}" data-ext>${esc(PROJECT.email)}</a></dd>
+        <dt>Maintained by</dt>
+        <dd><a href="${esc(PROJECT.repo)}" data-ext>${esc(PROJECT.author)}</a></dd>
+        <dt>Based on</dt>
+        <dd>${esc(PROJECT.basedOn)}</dd>
         <dt>Source code</dt>
         <dd><a href="${esc(PROJECT.repo)}" data-ext>GitHub</a></dd>
         <dt>License</dt>
@@ -95,5 +93,5 @@ export function mountHelpRail() {
   if (!rail || document.getElementById('nav-btn-feedback')) return;
   rail.appendChild(railButton('nav-btn-feedback', 'Send feedback', ICON_FEEDBACK,
     () => { if (typeof window.openFeedback === 'function') window.openFeedback(); }));
-  rail.appendChild(railButton('nav-btn-about', 'About Scrawly', ICON_ABOUT, openAbout));
+  rail.appendChild(railButton('nav-btn-about', 'About Scrawly Personal', ICON_ABOUT, openAbout));
 }

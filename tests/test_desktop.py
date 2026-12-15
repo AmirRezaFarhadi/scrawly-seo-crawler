@@ -108,7 +108,11 @@ class TestBridge:
         monkeypatch.setattr(api, "_fetch", lambda path, owner, timeout=0: b"<html>report</html>")
         assert api.open_report(5, "") is True
         assert opened and opened[0].startswith("file://")
-        path = Path(opened[0][len("file://"):])
+        # Path.as_uri() gives file:///C:/... on Windows and file:///home/... on POSIX;
+        # url2pathname turns either into a native path the OS can open.
+        from urllib.parse import urlparse
+        from urllib.request import url2pathname
+        path = Path(url2pathname(urlparse(opened[0]).path))
         assert path.read_bytes() == b"<html>report</html>"
         path.unlink()
 

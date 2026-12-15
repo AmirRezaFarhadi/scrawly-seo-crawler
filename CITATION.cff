@@ -1,22 +1,25 @@
 cff-version: 1.2.0
-message: "If you use Scrawly, please cite it as below."
+message: "If you use Scrawly Personal, please cite it as below."
 type: software
-title: "Scrawly: free, open-source SEO crawler and site audit tool"
+title: "Scrawly Personal: technical SEO and GEO crawler and site audit tool"
 abstract: >-
-  Scrawly is a free, open-source desktop SEO crawler and technical site audit tool for
-  macOS, Windows and Linux. It crawls a website, runs 250 technical SEO, GEO (Generative
-  Engine Optimization) and agentic-web checks on every page, maps the site architecture,
-  produces HTML and PDF reports, and can apply safe, reversible fixes to WordPress sites.
+  Scrawly Personal is a free, open-source desktop SEO crawler and technical site audit
+  tool for macOS, Windows and Linux, forked from Scrawly by Ilias Sami. It crawls a
+  website, runs technical SEO, GEO (Generative Engine Optimization) and agentic-web
+  checks on every page, maps the site architecture, produces HTML and PDF reports, and
+  can apply safe, reversible fixes to WordPress sites.
 authors:
+  - given-names: Amir Reza
+    family-names: Farhadi
+    website: "https://github.com/AmirRezaFarhadi"
   - given-names: Ilias
     family-names: Sami
-    email: me@iliassami.com
     website: "https://iliassami.com/"
-version: 1.0.0
-date-released: "2026-10-06"
+version: 1.1.0
+date-released: "2026-12-15"
 license: MIT
-repository-code: "https://github.com/IliasSami/scrawly-seo-crawler"
-url: "https://iliassami.github.io/scrawly-seo-crawler/"
+repository-code: "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler"
+url: "https://amirrezafarhadi.github.io/scrawly-seo-crawler/"
 keywords:
   - SEO
   - technical SEO

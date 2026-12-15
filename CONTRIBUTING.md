@@ -12,7 +12,7 @@ Notes go straight to the maintainer.
 
 ## Report a bug or request a feature
 
-[Open an issue](https://github.com/IliasSami/scrawly-seo-crawler/issues/new/choose). Helpful details:
+[Open an issue](https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/issues/new/choose). Helpful details:
 
 - what you did, what you expected, and what happened;
 - the kind of site (WordPress, Shopify, Next.js and so on) if it matters;

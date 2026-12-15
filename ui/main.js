@@ -1278,8 +1278,8 @@ function openFeedback(prefillEmail = '') {
   ov.innerHTML = `
     <div class="fb-card" role="dialog" aria-modal="true" aria-label="Send feedback">
       <h2 class="fb-title">Send feedback</h2>
-      <p class="fb-sub">Scrawly is free and built for the SEO community. Tell us what to
-        improve, what broke, or what you'd love to see next.</p>
+      <p class="fb-sub">Scrawly Personal is free and open source. Tell us what to
+        improve, what broke, or what you'd like to see next.</p>
       <textarea class="fb-text" rows="6" placeholder="Your note, idea, or bug report…"></textarea>
       <label class="fb-field"><span>Your email (optional, so we can reply)</span>
         <input class="fb-email" type="email" value="${e2(prefillEmail)}" placeholder="you@example.com"></label>
@@ -1307,12 +1307,13 @@ function openFeedback(prefillEmail = '') {
     box.className = 'fb-msg fb-err';
     box.innerHTML = `${(msg || 'Could not send right now.').replace(/[<>]/g, '')}
       <div class="fb-fallback">
-        <button type="button" data-fb="mail">Email it instead</button>
+        ${PROJECT.email ? '<button type="button" data-fb="mail">Email it instead</button>' : ''}
         <button type="button" data-fb="issue">Open a GitHub issue</button>
       </div>`;
     const note = ta.value.trim();
-    box.querySelector('[data-fb="mail"]').addEventListener('click', () => openExternal(
-      `mailto:${PROJECT.email}?subject=${encodeURIComponent('Scrawly feedback')}&body=${encodeURIComponent(note)}`));
+    const mailBtn = box.querySelector('[data-fb="mail"]');
+    if (mailBtn) mailBtn.addEventListener('click', () => openExternal(
+      `mailto:${PROJECT.email}?subject=${encodeURIComponent('Scrawly Personal feedback')}&body=${encodeURIComponent(note)}`));
     box.querySelector('[data-fb="issue"]').addEventListener('click', () => openExternal(
       `${PROJECT.repo}/issues/new?title=${encodeURIComponent('Feedback')}&body=${encodeURIComponent(note)}`));
   };

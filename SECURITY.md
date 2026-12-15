@@ -2,17 +2,18 @@
 
 ## Reporting a vulnerability
 
-Please report security problems privately by email to **me@iliassami.com** with
-"Scrawly security" in the subject. Include what you found, how to reproduce it, and the
-version (shown under **About** in the app). You'll get a reply as soon as possible, and
-credit in the release notes if you'd like.
+Please report security problems privately through GitHub's private vulnerability
+reporting on this repository:
+https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/security/advisories/new
 
-Please don't open a public GitHub issue for a vulnerability until a fix is released.
+Include what you found, how to reproduce it, and the version (shown under **About**
+in the app). Please don't open a public GitHub issue for a vulnerability until a fix
+is released.
 
 ## Supported versions
 
-Scrawly updates itself, so only the latest release is supported. Security fixes ship as a
-new release that installed copies pick up automatically.
+Scrawly Personal is a personal fork. Security fixes land on the `main` branch and in
+new GitHub Releases. Only the latest release is supported.
 
 ## How Scrawly is designed to stay safe
 

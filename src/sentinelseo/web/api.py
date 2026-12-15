@@ -3,6 +3,8 @@ import html
 import json
 import os
 import re
+import tempfile
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -3712,6 +3714,48 @@ def get_edition() -> dict[str, Any]:
     return {"edition": edition.current(), "version": _app_version()}
 
 
+@app.get("/api/update/check")
+def check_for_update() -> dict[str, Any]:
+    """Ask GitHub Releases whether a newer version exists. Read-only: nothing
+    is downloaded until the user confirms through /api/update/download."""
+    from sentinelseo import updater
+
+    info = updater.check_for_update()
+    if info:
+        updater.remember_available(info)
+    return {
+        "current": updater.current_version(),
+        "auto_update": updater.auto_update_enabled(),
+        "repo": updater.update_repo(),
+        "update": info,
+        "pending": updater.available_update() if not info else None,
+    }
+
+
+@app.post("/api/update/download")
+def download_update(data: dict[str, Any]) -> dict[str, Any]:
+    """Download the release asset for the pending update after explicit confirmation."""
+    from sentinelseo import updater
+
+    if not data.get("confirm"):
+        raise HTTPException(status_code=400, detail={
+            "code": "confirm_required",
+            "message": "Confirm the download before fetching an update."})
+    info = updater.available_update() or updater.check_for_update()
+    if not info:
+        raise HTTPException(status_code=404, detail={
+            "code": "up_to_date", "message": "You are already on the latest version."})
+    try:
+        path = updater.download_release_asset(
+            info, Path(tempfile.gettempdir()) / "scrawly-updates",
+            str(data.get("asset") or "") or None,
+        )
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail={
+            "code": "download_failed", "message": str(exc)}) from None
+    return {"ok": True, "path": str(path), "version": info.get("version")}
+
+
 @app.post("/api/feedback")
 async def send_feedback(data: dict[str, Any]) -> dict[str, Any]:
     """Forward an in-app improvement note to the maintainer. Relayed server-side so
@@ -3724,6 +3768,11 @@ async def send_feedback(data: dict[str, Any]) -> dict[str, Any]:
             "code": "empty", "message": "Please write a note first."})
     payload = {"message": message, "email": email,
                "edition": edition.current(), "version": _app_version()}
+    endpoint = edition.feedback_url()
+    if not endpoint:
+        raise HTTPException(status_code=503, detail={
+            "code": "disabled",
+            "message": "Feedback is turned off in this build. Set SCRAWLY_FEEDBACK_URL to send notes to your own endpoint."})
     unreachable = HTTPException(status_code=503, detail={
         "code": "unreachable",
         "message": "Could not reach the feedback service. You can email your note instead."})
@@ -3731,9 +3780,9 @@ async def send_feedback(data: dict[str, Any]) -> dict[str, Any]:
         # Long enough for the receiving service to wake from idle, short enough
         # that people get the email / GitHub fallback quickly if it's down.
         async with httpx.AsyncClient(timeout=httpx.Timeout(45.0, connect=15.0)) as client:
-            resp = await client.post(edition.feedback_url(), json=payload)
+            resp = await client.post(endpoint, json=payload)
     except httpx.HTTPError:
-        log.warning("feedback.unreachable", url=edition.feedback_url())
+        log.warning("feedback.unreachable", url=endpoint)
         raise unreachable from None
     if resp.status_code == 429:
         raise HTTPException(status_code=429, detail={
