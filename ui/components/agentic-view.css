@@ -63,11 +63,11 @@
 .ag-probe-ms { font-size: var(--text-xs); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 
 .ag-badge { display: inline-block; text-align: center; font-size: 10px; font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: .04em; padding: 3px 6px; border-radius: var(--radius-sm); }
-.ag-pass { background: var(--passed-soft, #16a34a22); color: var(--color-passed); }
-.ag-fail { background: var(--critical-soft, #dc262622); color: var(--color-critical); }
+.ag-pass { background: var(--passed-soft, color-mix(in srgb, var(--color-passed) 13%, transparent)); color: var(--color-passed); }
+.ag-fail { background: var(--critical-soft, color-mix(in srgb, var(--color-critical) 13%, transparent)); color: var(--color-critical); }
 .ag-info { background: var(--bg-surface-hover); color: var(--text-secondary); }
 .ag-na   { background: var(--bg-surface-hover); color: var(--text-tertiary); }
-.ag-err  { background: var(--warning-soft, #f59e0b22); color: var(--color-warning); }
+.ag-err  { background: var(--warning-soft, color-mix(in srgb, var(--color-warning) 13%, transparent)); color: var(--color-warning); }
 
 .ag-probe-body { padding: 0 var(--space-2) var(--space-2); border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: var(--space-2); }
 .ag-goal, .ag-remedy { font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-2); }

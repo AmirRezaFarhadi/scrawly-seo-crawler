@@ -1,7 +1,7 @@
 # Scrawly (formerly SentinelSEO) — Agent Knowledge Base
 
 ## Project Purpose
-Scrawly is a free, open-source desktop SEO crawler (Python engine + web UI in a native window) that crawls any website, runs 250 technical SEO, GEO, and agentic-web checks, and generates client-readable reports. It serves as an MCP-orchestrated auditor and auto-fixer, bridging classic desktop crawler capabilities with modern AI-crawler access and agentic-web readiness checks. For a guarded, tiered subset of issues, it safely applies fixes to live WordPress sites via the REST API with a strict rollback mechanism.
+Scrawly is a free, open-source desktop SEO crawler (Python engine + web UI in a native window) that crawls any website, runs 264 technical SEO, GEO, and agentic-web checks, and generates client-readable reports. It serves as an MCP-orchestrated auditor and auto-fixer, bridging classic desktop crawler capabilities with modern AI-crawler access and agentic-web readiness checks. For a guarded, tiered subset of issues, it safely applies fixes to live WordPress sites via the REST API with a strict rollback mechanism.
 
 ## INVARIANTS (Do Not List)
 These are absolute, non-negotiable rules. Any agent working on this repository MUST abide by them:
@@ -41,6 +41,19 @@ The architecture is divided into the following isolated modules. Contracts and d
 5. **MCP Server**: FastMCP implementation defining the tool surface. Enforces tier gates in code.
 6. **Data Storage Layer**: SQLAlchemy models mapping to Postgres/SQLite. Owned by the DB session manager.
 7. **Report/Dashboard**: Reads data to produce the final client deliverables (PDF/HTML).
+8. **Input sources** (`input_sources/`): static folder, WordPress REST and URL/sitemap
+   modes. Static-folder mode must never touch the network unless explicitly asked.
+9. **i18n** (`i18n/`, `ui/src/i18n.js`): language catalogue, Persian normalization and
+   RTL helpers. Components read `t()`/`data-i18n`; no user-facing literals in JS.
+10. **Server mode** (`server/`, `web/routers/server.py`): queued jobs, token auth,
+    rate limits and the SSRF guard. Every outgoing fetch in server mode must use
+    `server.security` validation; desktop-local targets are an explicit opt-in.
+11. **CI/CLI** (`ci/`, `cli.py`, `action.yml`): result formats, baselines, exit codes
+    and the composite GitHub Action.
+12. **SEO capabilities** (`seo/`, `checks/domain_x/`): GSC depth, migrations, schema,
+    links, alerts, llms.txt and e-commerce checks. Pure helpers, tested in isolation.
+
+The quality gate is: `ruff check src tests scripts`, `mypy src tests --exclude '\.venv' --follow-imports=skip`, `pytest tests/ -q`, `npm --prefix ui run build`, `python scripts/check_ui_design.py` and `python scripts/security_scan.py`.
 
 ## Coding Standards
 - **Python Version**: Python 3.11+

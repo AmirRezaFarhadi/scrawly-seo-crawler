@@ -22,7 +22,7 @@
   margin: 0 0 var(--space-2);
 }
 .pa-accent {
-  background: linear-gradient(90deg, var(--color-notice), #a855f7);
+  background: var(--accent);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .pa-sub {
@@ -128,7 +128,7 @@
 .pa-actions { display: flex; align-items: center; gap: 14px; margin-top: var(--space-4); flex-wrap: wrap; }
 .pa-start {
   height: 46px; padding: 0 24px; border: none; border-radius: 10px;
-  background: linear-gradient(90deg, var(--color-notice), #7c3aed); color: #fff;
+  background: var(--accent); color: #fff;
   font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .12s, filter .15s;
 }
 .pa-start:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }

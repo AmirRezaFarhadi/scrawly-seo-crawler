@@ -1,14 +1,14 @@
 // ui/components/client-wizard.js
 // Per-client onboarding: Details → auto-detect stack → choose a connection
 // method → Done. Any website connects (URL-only works for every stack); the
-// WordPress Connector additionally unlocks guarded fixes + agentic features.
+// WordPress Connector additionally open ups guarded fixes + agentic features.
 import { toast } from './toast.js';
 import { saveDownload } from './external.js';
 
 const METHODS = [
-  { m: 'url_only', icon: '🌐', label: 'URL only', hint: 'Read-only audit · any site' },
-  { m: 'wp_connector', icon: '🔌', label: 'WordPress Connector', hint: 'Safe fixes and AI tools' },
-  { m: 'connector_file', icon: '📄', label: 'Verify by file', hint: 'Prove ownership' },
+  { m: 'url_only', icon: 'Web', label: 'URL only', hint: 'Read-only audit · any site' },
+  { m: 'wp_connector', icon: 'Connect', label: 'WordPress Connector', hint: 'Safe fixes and AI tools' },
+  { m: 'connector_file', icon: 'Report', label: 'Verify by file', hint: 'Prove ownership' },
 ];
 
 const STACK_LABEL = {
@@ -151,7 +151,7 @@ export class ClientWizard {
           250+ technical-SEO, GEO &amp; crawlability checks on every page. Works on <em>any</em> tech
           stack - nothing is installed and nothing is written to the site.</p>
           <p class="cw-note">Guarded fixes &amp; the agentic layer need write access - add the WordPress
-          Connector (or another write method) any time to unlock them.</p>
+          Connector (or another write method) any time to open up them.</p>
           <div class="cw-status cw-status-ok">✓ Ready to audit</div>
         </div>`,
       wp_connector: () => `

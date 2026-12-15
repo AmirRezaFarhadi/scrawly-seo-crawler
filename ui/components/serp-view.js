@@ -129,7 +129,7 @@ export class SerpView {
       this._recount();
       this._render();
     } catch (e) {
-      if (btn) { btn.disabled = false; btn.textContent = '✨ Write with AI'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'Suggest a title'; }
       if (errEl) errEl.textContent = e.message;
     }
   }
@@ -167,7 +167,7 @@ export class SerpView {
       <div class="srp-card${r.ai_generated ? ' srp-ai-done' : ''}" data-i="${i}">
         <div class="srp-card-top">
           <div class="srp-url mono">${esc(pathOf(r.url))}</div>
-          ${r.ai_generated ? '<span class="srp-ai-tag">✨ AI draft</span>' : ''}
+          ${r.ai_generated ? '<span class="srp-ai-tag">AI draft</span>' : ''}
         </div>
         <div class="srp-field">
           <label>Title <span class="srp-chars">${r.title_chars} characters</span></label>
@@ -185,7 +185,7 @@ export class SerpView {
             : 'Good detail for AI. Google shows the first part; the full text still helps AI understand the page.'}</div>
         </div>
         <div class="srp-actions">
-          <button class="srp-ai" type="button">✨ Write with AI</button>
+          <button class="srp-ai" type="button">Suggest a title</button>
           <span class="srp-ai-err"></span>
         </div>
       </div>`).join('')

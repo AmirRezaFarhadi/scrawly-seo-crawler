@@ -77,3 +77,16 @@
   [dir="rtl"] .settings-grid > .field { text-align: right; }
   .data-grid { overflow-x: auto; }
 }
+
+/* Persian script must keep joined letters: no tracking, slightly looser lines. */
+:lang(fa), [dir="rtl"] :lang(fa) { letter-spacing: 0 !important; line-height: 1.75; }
+
+/* Motion is a hint, never a requirement. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

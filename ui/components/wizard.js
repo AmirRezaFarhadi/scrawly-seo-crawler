@@ -111,7 +111,7 @@ export class Wizard {
       footer.classList.remove('hidden');
       const btnNext = footer.querySelector('#btn-wiz-next');
       if (stepNum === 3) {
-        btnNext.textContent = 'Start Crawl 🚀';
+        btnNext.textContent = 'Start Crawl ';
         
         // update review text
         const clientOpt = this.container.querySelector('#wiz-client-select option:checked');

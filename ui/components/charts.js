@@ -251,7 +251,7 @@ export function stackedBar(container, { segments } = {}) {
   const items = (segments || []).filter((d) => d.value > 0);
   reset(container);
   const total = d3.sum(items, (d) => d.value);
-  if (!total) return emptyState(container, 'No issues 🎉');
+  if (!total) return emptyState(container, 'No issues ');
 
   const track = document.createElement('div');
   track.className = 'stacked-bar-track';

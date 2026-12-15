@@ -18,7 +18,7 @@
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-500), var(--violet-500));
+  background: var(--accent);
   box-shadow: var(--elev-3);
   transition: transform var(--dur-fast) var(--ease-standard),
               box-shadow var(--dur-fast) var(--ease-standard);
@@ -52,7 +52,7 @@
 .ai-dock-icon {
   width: 22px; height: 22px; flex: none; display: grid; place-items: center;
   border-radius: var(--radius-sm); color: #fff;
-  background: linear-gradient(135deg, var(--brand-500), var(--violet-500));
+  background: var(--accent);
 }
 .ai-dock-icon svg { width: 14px; height: 14px; }
 .ai-dock-name { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
@@ -95,7 +95,7 @@
   display: grid; place-items: center;
   border-radius: var(--radius-md);
   color: #fff;
-  background: linear-gradient(135deg, var(--brand-500), var(--violet-500));
+  background: var(--accent);
 }
 .ai-head-icon svg { width: 17px; height: 17px; }
 .ai-head-meta { min-width: 0; }

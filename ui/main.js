@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter';
+import '@fontsource-variable/figtree';
 // WS9: Persian font for RTL reports and interface. Loaded alongside Inter so
 // mixed Latin/Persian text renders correctly in both directions.
 import '@fontsource-variable/vazirmatn';
@@ -169,7 +170,7 @@ async function loadReports(crawlId) {
   preview.innerHTML = '<div class="rpt-empty">Building preview…</div>';
   const [d, s] = await Promise.all([fetchJson(`/dashboard/${crawlId}`), fetchJson('/settings')]);
   const brandName = (s && s.report_brand_name) || 'Scrawly';
-  const brandColor = (s && s.report_brand_color) || '#6366f1';
+  const brandColor = (s && s.report_brand_color) || 'var(--accent)';
   if (brandStatus) {
     brandStatus.innerHTML = (s && s.report_brand_name)
       ? `White-labelled as <strong>${esc(brandName)}</strong>${s.report_brand_logo ? ' with your logo' : ''}.`
@@ -180,7 +181,7 @@ async function loadReports(crawlId) {
   const site = (c && c.base_url) || d.target_url || '';
   const health = d.health_score ?? 0;
   const t = d.totals || {};
-  const grad = `linear-gradient(135deg, ${esc(brandColor)}, color-mix(in srgb, ${esc(brandColor)} 55%, #a855f7))`;
+  const grad = `var(--accent)}, color-mix(in srgb, ${esc(brandColor)} 55%, var(--accent)))`;
   preview.innerHTML = `
     <div class="rpt-cover" style="background:${grad}">
       <div style="min-width:0;">
@@ -445,7 +446,7 @@ async function loadClients() {
     list.innerHTML = '';
     if (!clients.length) {
       list.innerHTML = `<div class="card" style="text-align:center; padding: var(--space-4);">
-        <p style="margin-bottom: var(--space-2);">No clients yet.</p>
+        <p style="margin-bottom: var(--space-2);">No sites here yet. Add your first one.</p>
         <button class="btn btn-primary" id="clients-empty-add">+ Add your first client</button>
       </div>`;
       document.getElementById('clients-empty-add')?.addEventListener('click', () => launchClientWizard(null));
@@ -497,7 +498,7 @@ async function loadHome() {
     list.innerHTML = '';
 
     if (crawls.length === 0) {
-      list.innerHTML = `<div class="card" style="text-align: center; padding: var(--space-5);">No crawls yet. Start a new one!</div>`;
+      list.innerHTML = `<div class="card" style="text-align: center; padding: var(--space-5);">You have not run an audit yet. Add a site address to start.</div>`;
       return;
     }
     
@@ -653,8 +654,8 @@ const STATUS_COLORS = {
   other: 'var(--text-tertiary)',
 };
 function healthGrade(score) {
-  if (score >= 90) return 'Excellent';
-  if (score >= 75) return 'Good';
+  if (score >= 90) return 'Healthy';
+  if (score >= 75) return 'Needs attention';
   if (score >= 50) return 'Needs work';
   if (score >= 25) return 'Poor';
   return 'Critical';
@@ -1066,7 +1067,7 @@ async function loadSettings() {
     if (hint) hint.textContent = s.ai_api_key_set ? '· a key is saved' : '· not set';
     // Report branding (white-label)
     set('set-brand-name', s.report_brand_name);
-    set('set-brand-color', s.report_brand_color || '#6366f1');
+    set('set-brand-color', s.report_brand_color || 'var(--accent)');
     set('set-brand-logo', s.report_brand_logo);
     set('set-brand-contact', s.report_brand_contact);
   } catch (e) { console.error(e); }
@@ -1131,7 +1132,7 @@ document.getElementById('settings-btn-brand-save')?.addEventListener('click', as
   const val = (id) => document.getElementById(id)?.value.trim() || '';
   const payload = {
     report_brand_name: val('set-brand-name'),
-    report_brand_color: val('set-brand-color') || '#6366f1',
+    report_brand_color: val('set-brand-color') || 'var(--accent)',
     report_brand_logo: val('set-brand-logo'),
     report_brand_contact: val('set-brand-contact'),
   };

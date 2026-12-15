@@ -250,6 +250,8 @@ this repository. Server mode must be finished and secured before distributing it
 
 ## Documentation
 
+- [docs/INSTALL.md](docs/INSTALL.md): install, first audit and build from source
+- [docs/fa/README.md](docs/fa/README.md): راهنمای فارسی
 - [UPSTREAM.md](UPSTREAM.md): origin of this fork and how to pull upstream changes
 - [docs/DESKTOP.md](docs/DESKTOP.md): install, update, Linux notes and troubleshooting
 - [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md): the WordPress fix plugin

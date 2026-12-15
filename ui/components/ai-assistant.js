@@ -281,7 +281,7 @@ export class AiAssistant {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ crawl_id: crawlId, messages }),
     });
-    if (!res.ok || !res.body) throw new Error(`Request failed (${res.status})`);
+    if (!res.ok || !res.body) throw new Error(`We could not reach that address. Check that it is spelled right and that the site is online. (${res.status})`);
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();

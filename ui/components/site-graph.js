@@ -22,8 +22,8 @@ import * as d3 from 'd3';
 // 3d-force-graph (three.js) is heavy — lazy-loaded in _force3d() so it only
 // downloads when the user actually opens the 3D layout.
 
-const SEV_COLOR = { Critical: '#dc2626', High: '#f59e0b', Medium: '#eab308', Low: '#3b82f6', Info: '#94a3b8' };
-const OK = '#22c55e', RED = '#ef4444', ORANGE = '#f59e0b', PURPLE = '#8b5cf6', GRAY = '#64748b';
+const SEV_COLOR = { Critical: '#dc2626', High: 'var(--color-warning)', Medium: '#eab308', Low: '#3b82f6', Info: '#94a3b8' };
+const OK = '#22c55e', RED = '#ef4444', ORANGE = 'var(--color-warning)', PURPLE = '#8b5cf6', GRAY = '#64748b';
 const pathOf = (u) => { try { const x = new URL(u); return (x.pathname + x.search) || '/'; } catch { return u; } };
 const seg0 = (u) => { try { const p = new URL(u).pathname.split('/').filter(Boolean); return p[0] || '(root)'; } catch { return '(root)'; } };
 
@@ -414,7 +414,7 @@ export class SiteGraph {
       .dagLevelDistance(64)
       .nodeRelSize(5)
       .nodeVal(d => d.node ? Math.max(1, this._sizeVal(d.node) / 3) : (d.id === rootId ? 6 : 2))
-      .nodeColor(d => d.node ? this._color(d.node) : (d.id === rootId ? '#2563eb' : FOLDER))
+      .nodeColor(d => d.node ? this._color(d.node) : (d.id === rootId ? 'var(--color-notice)' : FOLDER))
       .nodeOpacity(0.95)
       .nodeLabel(d => {
         const p = pathOf(d.id);
@@ -456,7 +456,7 @@ export class SiteGraph {
     const nb = this._adj[d.id] || new Set();
     node.attr('opacity', o => (o.id === d.id || nb.has(o.id)) ? 1 : 0.1);
     link.attr('stroke-opacity', l => (l.source.id === d.id || l.target.id === d.id) ? 0.95 : 0.03)
-        .attr('stroke', l => (l.source.id === d.id || l.target.id === d.id) ? (l.broken ? RED : '#2563eb') : '#94a3b8');
+        .attr('stroke', l => (l.source.id === d.id || l.target.id === d.id) ? (l.broken ? RED : 'var(--color-notice)') : '#94a3b8');
   }
   _unhover(node, link) { node.attr('opacity', 1); link.attr('stroke-opacity', this._baseLinkOp ?? 0.4).attr('stroke', l => l.broken ? RED : '#94a3b8'); this._applySearch(); }
   _recolor() { if (this._node) this._node.attr('fill', d => d.isDir ? 'var(--bg-surface)' : this._color(d)); }
@@ -467,7 +467,7 @@ export class SiteGraph {
     sel.attr('opacity', d => { const id = idOf(d); return !q ? 1 : (id && id.toLowerCase().includes(q) ? 1 : 0.1); });
     if (this.layout === 'force' || this.layout === 'arch') {
       const hit = d => q && idOf(d).toLowerCase().includes(q);
-      sel.attr('stroke', d => d.id === this._rootId ? 'var(--accent)' : (hit(d) ? '#2563eb' : (d.isDir ? '#94a3b8' : this._stroke(d))))
+      sel.attr('stroke', d => d.id === this._rootId ? 'var(--accent)' : (hit(d) ? 'var(--color-notice)' : (d.isDir ? '#94a3b8' : this._stroke(d))))
         .attr('stroke-width', d => d.id === this._rootId ? 3 : (hit(d) ? 3 : (d.isDir ? 2 : ((d.canonicalized || d.orphan) ? 2 : 1.2))));
     }
   }
@@ -639,7 +639,7 @@ export class SiteGraph {
 
   _redirects() {
     const chains = this.data.nodes.filter(n => n.redirect);
-    if (!chains.length) return this._msg('No redirects found in this crawl. 🎉');
+    if (!chains.length) return this._msg('No redirects found in this crawl. ');
     this.stage.innerHTML = `<div class="sg-redir">${chains.map(n =>
       `<div class="sg-redir-row" role="button" tabindex="0" data-id="${esc(n.id)}"><span class="badge badge-warning">${esc(n.status)}</span><span class="mono">${esc(pathOf(n.id))}</span></div>`).join('')}</div>`;
     this.stage.querySelectorAll('.sg-redir-row').forEach(r => {

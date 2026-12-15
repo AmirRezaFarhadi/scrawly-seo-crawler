@@ -126,7 +126,7 @@ export class FixAgent {
       const label = `✓ Fixed ${ev.applied}${ev.failed ? ` · ${ev.failed} failed` : ''}`;
       this._state(btn, 'done', label);
       this.assistant.say(
-        `✅ Done. I fixed the **${plan.label}** on **${ev.applied} page${ev.applied !== 1 ? 's' : ''}**` +
+        `OK Done. I fixed the **${plan.label}** on **${ev.applied} page${ev.applied !== 1 ? 's' : ''}**` +
         `${ev.failed ? ` (${ev.failed} couldn’t be written)` : ''} and wrote each change to WordPress. ` +
         `A rollback snapshot was saved for every page: click the **Fixed** button to undo.`);
     } else {

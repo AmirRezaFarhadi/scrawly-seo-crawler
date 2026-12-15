@@ -49,13 +49,13 @@
 .scrawly-wordmark .scrawly-mark { width: 34px; height: 34px; }
 .scrawly-wordmark .wm-text {
   font-size: 26px; position: relative;
-  background: linear-gradient(90deg, var(--text-primary) 0%, var(--text-primary) 100%);
+  background: var(--text-primary);
   -webkit-background-clip: text; background-clip: text;
 }
 /* Animated "scan" sheen sweeping across the wordmark, like a crawler passing. */
 .scrawly-wordmark .wm-text::after {
   content: 'Scrawly'; position: absolute; inset: 0; color: transparent;
-  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-notice) 90%, #fff) 50%, transparent 100%);
+  background: none;
   -webkit-background-clip: text; background-clip: text;
   background-size: 220% 100%; background-repeat: no-repeat;
   animation: wm-scan 3.4s ease-in-out infinite;

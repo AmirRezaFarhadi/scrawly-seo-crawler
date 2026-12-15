@@ -52,7 +52,7 @@
   display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
   font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer;
   color: #fff; border: none; border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, #6366f1, #a855f7);
+  background: var(--accent);
 }
 .srp-ai:hover { filter: brightness(1.06); }
 .srp-ai:disabled { opacity: .65; cursor: default; }

@@ -77,7 +77,7 @@
 .cc-bar { height: 6px; background: var(--bg-body); margin: 0 14px; border-radius: 999px; overflow: hidden; }
 .cc-bar-fill {
   height: 100%; width: 0%;
-  background: linear-gradient(90deg, var(--color-notice), var(--color-passed));
+  background: var(--accent);
   border-radius: 999px;
   transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }

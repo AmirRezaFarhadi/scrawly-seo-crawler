@@ -7,20 +7,20 @@
 import { authorizeCrawl, isFree } from '../edition.js';
 
 const STACK_META = {
-  wordpress: { icon: '🅆', color: '#21759b', label: 'WordPress' },
-  shopify: { icon: '🛍', color: '#95bf47', label: 'Shopify' },
+  wordpress: { icon: 'W', color: 'var(--color-notice)', label: 'WordPress' },
+  shopify: { icon: 'Store', color: '#95bf47', label: 'Shopify' },
   wix: { icon: '◆', color: '#0c6efc', label: 'Wix' },
   squarespace: { icon: '⬛', color: '#111111', label: 'Squarespace' },
   webflow: { icon: '▶', color: '#4353ff', label: 'Webflow' },
-  framer: { icon: '✦', color: '#0055ff', label: 'Framer' },
+  framer: { icon: '', color: '#0055ff', label: 'Framer' },
   nextjs: { icon: '▲', color: '#000000', label: 'Next.js' },
-  react: { icon: '⚛', color: '#61dafb', label: 'React' },
-  laravel: { icon: '⛑', color: '#ff2d20', label: 'Laravel' },
-  drupal: { icon: '💧', color: '#0678be', label: 'Drupal' },
+  react: { icon: 'React', color: '#61dafb', label: 'React' },
+  laravel: { icon: 'Safety', color: '#ff2d20', label: 'Laravel' },
+  drupal: { icon: 'Waterfall', color: '#0678be', label: 'Drupal' },
   joomla: { icon: 'J', color: '#f44321', label: 'Joomla' },
   magento: { icon: 'M', color: '#ee672f', label: 'Magento' },
-  ghost: { icon: '👻', color: '#15171a', label: 'Ghost' },
-  generic: { icon: '🌐', color: '#6b7280', label: 'Custom / Unknown' },
+  ghost: { icon: 'Ghost', color: '#15171a', label: 'Ghost' },
+  generic: { icon: 'Web', color: '#6b7280', label: 'Custom / Unknown' },
 };
 
 const meta = (s) => STACK_META[s] || STACK_META.generic;
@@ -66,7 +66,7 @@ export class PublicAudit {
           <div class="scrawly-wordmark pa-wordmark">
             <svg class="scrawly-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scrawly">
               <defs><linearGradient id="sgGradHero" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+                <stop stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
               <rect class="sg-tile" x="1.75" y="1.75" width="28.5" height="28.5" rx="8.5" stroke="url(#sgGradHero)" stroke-width="1.5"/>
               <path class="sg-path" d="M22 8 L11 13 L21 19 L10 24" stroke="url(#sgGradHero)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               <circle class="sg-node sg-n1" cx="22" cy="8" r="2.6"/><circle class="sg-node sg-n2" cx="11" cy="13" r="2.6"/>
@@ -80,7 +80,7 @@ export class PublicAudit {
             Free, with no sign-up and no page limits.</p>
           <form class="pa-form" autocomplete="off">
             <div class="pa-input-wrap">
-              <span class="pa-input-ico">🔍</span>
+              <span class="pa-input-ico">Search</span>
               <input class="pa-input" type="text" name="url" placeholder="yourwebsite.com" spellcheck="false" />
             </div>
             <button class="pa-go" type="submit">Analyze</button>
@@ -93,10 +93,10 @@ export class PublicAudit {
         <div class="pa-result" hidden></div>
         <div class="pa-features-head">What you get in one scan</div>
         <div class="pa-features">
-          <div class="pa-feat"><span class="pa-feat-ico">🧭</span><b>See your whole site</b><i>We find your pages and map how they link together, so the structure is clear at a glance.</i></div>
-          <div class="pa-feat"><span class="pa-feat-ico">🔍</span><b>250+ checks per page</b><i>We look at what shapes rankings: indexing, titles, links, speed, structured data and more.</i></div>
-          <div class="pa-feat"><span class="pa-feat-ico">🤖</span><b>Ready for AI search</b><i>See how AI assistants and search bots read your site, so you show up when people ask them.</i></div>
-          <div class="pa-feat"><span class="pa-feat-ico">⚡</span><b>Nothing to set up</b><i>Scrawly spots your platform and picks the right settings for you, automatically.</i></div>
+          <div class="pa-feat"><span class="pa-feat-ico">Guide</span><b>See your whole site</b><i>We find your pages and map how they link together, so the structure is clear at a glance.</i></div>
+          <div class="pa-feat"><span class="pa-feat-ico">Search</span><b>250+ checks per page</b><i>We look at what shapes rankings: indexing, titles, links, speed, structured data and more.</i></div>
+          <div class="pa-feat"><span class="pa-feat-ico">Bot</span><b>Ready for AI search</b><i>See how AI assistants and search bots read your site, so you show up when people ask them.</i></div>
+          <div class="pa-feat"><span class="pa-feat-ico">Fast</span><b>Nothing to set up</b><i>Scrawly spots your platform and picks the right settings for you, automatically.</i></div>
         </div>
       </div>`;
 
@@ -135,7 +135,7 @@ export class PublicAudit {
     const meta = [g && g.label, pages, when].filter(Boolean).join(' · ');
     const badge = g
       ? `<div class="pa-latest-score" style="--g: var(${g.v})">${latest.health_score}</div>`
-      : `<div class="pa-latest-ico">📄</div>`;
+      : `<div class="pa-latest-ico">Report</div>`;
     this.latestEl.hidden = false;
     this.latestEl.innerHTML = latest.running
       ? `<div class="pa-latest-card pa-latest-live">

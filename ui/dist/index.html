@@ -31,8 +31,8 @@
     </script>
     <!-- Design tokens FIRST - every other stylesheet consumes them. -->
     <!-- WS9: RTL logical-property overrides load last so they win. -->
-    <script type="module" crossorigin src="/assets/index-DUt1MJE3.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BBgeOYxM.css">
+    <script type="module" crossorigin src="/assets/index-aa4j1uoH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-UgNsQPW6.css">
   </head>
   <body>
     <div class="app-container">
@@ -43,17 +43,12 @@
              Clickable: opens the public audit window. -->
         <div class="nav-brand" id="nav-btn-public" title="Scrawly · Public Audit">
           <svg class="scrawly-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scrawly">
-            <defs>
-              <linearGradient id="sgGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/>
-              </linearGradient>
-            </defs>
-            <rect class="sg-tile" x="1.75" y="1.75" width="28.5" height="28.5" rx="8.5" stroke="url(#sgGrad)" stroke-width="1.5"/>
-            <path class="sg-path" d="M22 8 L11 13 L21 19 L10 24" stroke="url(#sgGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect class="sg-tile" x="1.75" y="1.75" width="28.5" height="28.5" rx="8.5" stroke="var(--accent)" stroke-width="1.5"/>
+            <path class="sg-path" d="M22 8 L11 13 L21 19 L10 24" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             <circle class="sg-node sg-n1" cx="22" cy="8" r="2.6"/>
             <circle class="sg-node sg-n2" cx="11" cy="13" r="2.6"/>
             <circle class="sg-node sg-n3" cx="21" cy="19" r="2.6"/>
-            <circle class="sg-node sg-n4" cx="10" cy="24" r="2.6"/>
+            <circle class="sg-node sg-n4" style="fill:var(--highlight)" cx="10" cy="24" r="2.6"/>
           </svg>
         </div>
         <!-- Projects -->
@@ -427,7 +422,7 @@
                     <span class="field-label">Accent color
                       <button type="button" class="help" aria-label="Help">?<span class="help-tip">Your brand color, used for headings, charts and highlights in the report.</span></button>
                     </span>
-                    <input type="color" id="set-brand-color" class="field-ctl field-ctl--sm" value="#6366f1">
+                    <input type="color" id="set-brand-color" class="field-ctl field-ctl--sm" value="var(--accent)">
                   </label>
                   <label class="field">
                     <span class="field-label">Logo URL
