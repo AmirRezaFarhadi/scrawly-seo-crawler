@@ -310,6 +310,21 @@ FAMILIES: Dict[str, Family] = {
         constraints=["Never edit WordPress core files.",
                      "Take a database/file backup before bulk content changes."],
     ),
+    "E-commerce": Family(
+        artefact="static",
+        guidance="Edit the product/category template or SEO plugin so structured "
+                 "data, canonical tags and visible commercial facts come from the "
+                 "same source of truth. Never auto-change price or stock.",
+        acceptance=[
+            "Product schema fields match the visible price, currency and availability",
+            "Variants and filtered URLs canonicalise to the intended product/category page",
+            "Out-of-stock handling follows one documented policy",
+        ],
+        verify=["curl -sS https://<domain>/<path> | grep -o 'application/ld+json'",
+                "Compare Offer.price/availability against the rendered product page"],
+        constraints=["Do not edit live prices or stock programmatically; use the "
+                     "WooCommerce Connector's safe fields only."],
+    ),
     "Analytics, tracking & config (context, mostly info)": Family(
         artefact="static",
         guidance="Fix the measurement setup so the data is trustworthy: one "

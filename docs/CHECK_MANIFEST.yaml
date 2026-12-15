@@ -1,4 +1,4 @@
-total: 254
+total: 264
 checks:
 - check_id: A01
   domain: Crawlability & Indexability
@@ -2359,5 +2359,95 @@ checks:
   why_it_matters: Duplication
   default_severity: Medium
   fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X01
+  domain: E-commerce
+  title: Product schema is incomplete
+  description: Product JSON-LD misses name, image, price, currency, availability or identifier.
+  why_it_matters: Rich results and merchant feeds need complete product data.
+  default_severity: High
+  fix_tier: AUTO
+  data_source: C
+  fix_template: null
+- check_id: X02
+  domain: E-commerce
+  title: Schema price or availability differs from the page
+  description: Product Offer price/availability does not match the visible value.
+  why_it_matters: Wrong price markup is a policy violation and erodes trust.
+  default_severity: Critical
+  fix_tier: FLAG
+  data_source: C
+  fix_template: null
+- check_id: X03
+  domain: E-commerce
+  title: Inconsistent out-of-stock handling
+  description: Out-of-stock products remain indexable or keep a live canonical instead of being consolidated.
+  why_it_matters: Thin, unavailable pages waste crawl budget and mislead shoppers.
+  default_severity: Medium
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X04
+  domain: E-commerce
+  title: Variation URL canonical is inconsistent
+  description: Product variant query parameters canonicalise to themselves instead of the parent product.
+  why_it_matters: Variants multiply duplicate product URLs.
+  default_severity: Medium
+  fix_tier: AUTO
+  data_source: C
+  fix_template: null
+- check_id: X05
+  domain: E-commerce
+  title: Faceted navigation parameter explosion
+  description: Many faceted parameters on one URL create near-infinite crawlable combinations.
+  why_it_matters: Crawl budget is consumed by filter permutations.
+  default_severity: High
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X06
+  domain: E-commerce
+  title: Category pagination canonical is wrong
+  description: Paginated category pages canonicalise to page 1 or to themselves.
+  why_it_matters: Google needs each paginated page to be its own canonical.
+  default_severity: Medium
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X07
+  domain: E-commerce
+  title: Breadcrumb markup disagrees with the page
+  description: BreadcrumbList JSON-LD is missing or does not match visible breadcrumbs.
+  why_it_matters: Inconsistent breadcrumbs confuse users and rich results.
+  default_severity: Low
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X08
+  domain: E-commerce
+  title: Review markup without visible reviews
+  description: AggregateRating or Review markup exists but no review text/rating is visible.
+  why_it_matters: Fake or hidden review markup violates search guidelines.
+  default_severity: High
+  fix_tier: FLAG
+  data_source: C
+  fix_template: null
+- check_id: X09
+  domain: E-commerce
+  title: Product feed entry is incomplete
+  description: A product feed URL is missing required merchant fields.
+  why_it_matters: Invalid feed items are rejected by shopping channels.
+  default_severity: Medium
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: X10
+  domain: E-commerce
+  title: WooCommerce safe-fix tier available
+  description: WooCommerce markers found; only connector-safe fields can be auto-fixed.
+  why_it_matters: Tells editors which product fields a guarded fix may change.
+  default_severity: Info
+  fix_tier: FLAG
   data_source: C
   fix_template: null

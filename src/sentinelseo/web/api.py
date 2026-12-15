@@ -28,6 +28,7 @@ from sentinelseo.web.routers import (
     integrations,
     public,
     reports,
+    seo,
     server,
     settings,
     wordpress,
@@ -42,7 +43,7 @@ run_migrations(engine)
 load_all_checks()
 _core._seed_profiles()
 
-for _module in (clients, crawls, settings, ai, reports, integrations, wordpress, public, agentic, server):
+for _module in (clients, crawls, settings, ai, reports, integrations, wordpress, public, agentic, server, seo):
     app.include_router(_module.router)
 
 _core._mount_static_ui(app)
