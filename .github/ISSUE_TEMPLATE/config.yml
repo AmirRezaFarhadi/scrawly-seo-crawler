@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Send a quick note from the app
+  - name: Send a quick note from the app / یادداشت سریع از برنامه
     url: https://github.com/AmirRezaFarhadi/scrawly-seo-crawler#contributing-and-feedback
-    about: Use "Send feedback" (speech-bubble icon) inside Scrawly Personal.
-  - name: Report a security issue privately
+    about: Use "Send feedback" (speech-bubble icon) inside Scrawly Personal. / از دکمه «ارسال بازخورد» در اسکراولی شخصی استفاده کنید.
+  - name: Report a security issue privately / گزارش خصوصی مشکل امنیتی
     url: https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/blob/main/SECURITY.md
-    about: Please report security problems privately instead of opening a public issue.
+    about: Please report security problems privately instead of opening a public issue. / مشکلات امنیتی را خصوصی گزارش کنید، نه در مسئله عمومی.

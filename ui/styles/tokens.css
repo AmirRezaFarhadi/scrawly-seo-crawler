@@ -54,11 +54,11 @@
      ========================================================================= */
 
   /* Surfaces & structure */
-  --bg-body: #1c1916;
-  --bg-surface: #26221e;
-  --bg-surface-2: #2e2924;   /* subtly raised (tiles, table headers) */
-  --bg-surface-hover: #3a342d;
-  --bg-inset: #15130f;   /* wells, inputs, code */
+  --bg-body: #faf7f2;
+  --bg-surface: #fffdf9;
+  --bg-surface-2: #f6f1e9;   /* subtly raised (tiles, table headers) */
+  --bg-surface-hover: #f1ebe0;
+  --bg-inset: #f1ebe0;   /* wells, inputs, code */
   /* Aliases (resolve per theme because they point at the themed tokens). */
   --bg-card:          var(--bg-surface);   /* cards, dialogs */
   --bg-input:         var(--bg-inset);
@@ -67,75 +67,74 @@
   --color-medium:     var(--color-warning);
   --color-low:        var(--color-notice);
   --color-info:       var(--text-tertiary);
-  --border-color: #3a342d;
-  --border-strong: #4a4238;
+  --border-color: #e7dfd1;
+  --border-strong: #d6cbb8;
 
   /* Text */
-  --text-primary: #f1ebe2;
-  --text-secondary: #b9ae9f;
-  --text-tertiary: #8f8579;
-  --text-inverse: #1c1916;
+  --text-primary: #2b2622;
+  --text-secondary: #5f564c;
+  --text-tertiary: #766b5f;
+  --text-inverse: #ffffff;
 
   /* Accent (brand) */
-  --accent: #4fb3a3;
-  --accent-hover: #7bc08f;
+  --accent: #1f7a6d;
+  --accent-hover: #17635a;
   --accent-contrast: #0f1f1c;
-  --accent-soft: rgba(79,179,163,0.14);
-  --accent-ring: rgba(79,179,163,0.40);
+  --accent-soft: rgba(31,122,109,0.10);
+  --accent-ring: rgba(31,122,109,0.35);
 
   /* Status (semantic) + soft backgrounds */
-  --color-critical: #ef7b6e;
-  --color-warning: #e0b04f;
-  --color-notice: #6fa8d6;
-  --color-passed: #7bc08f;
-  --critical-soft: rgba(239,123,110,0.14);
-  --warning-soft: rgba(224,176,79,0.14);
-  --notice-soft: rgba(111,168,214,0.14);
-  --passed-soft: rgba(123,192,143,0.14);
+  --color-critical: #b83a2e;
+  --color-warning: #8f6210;
+  --color-notice: #2f6f9f;
+  --color-passed: #2f7d4f;
+  --critical-soft: rgba(184,58,46,0.12);
+  --warning-soft: rgba(143,98,16,0.12);
+  --notice-soft: rgba(47,111,159,0.12);
+  --passed-soft: rgba(47,125,79,0.12);
 
   /* Primary action (kept for back-compat with existing .btn-primary) */
-  --color-primary: #f1ebe2;
-  --color-primary-hover: #b9ae9f;
+  --color-primary: #2b2622;
+  --color-primary-hover: #5f564c;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(10,8,6,0.30);
-  --shadow-md: 0 6px 16px -4px rgba(10,8,6,0.45);
-  --shadow-lg: 0 14px 32px -8px rgba(10,8,6,0.55);
+  --shadow-sm: 0 1px 2px rgba(43,38,34,0.06);
+  --shadow-md: 0 6px 16px -4px rgba(43,38,34,0.10);
+  --shadow-lg: 0 14px 32px -8px rgba(43,38,34,0.16);
   --elev-1: var(--shadow-sm);
   --elev-2: var(--shadow-md);
   --elev-3: var(--shadow-lg);
 
   /* Data-viz categorical palette (light) */
-  --chart-1: #69c5b7;   /* indigo  */
-  --chart-2: #e0785f;   /* violet  */
-  --chart-3: #e7bd5c;   /* sky     */
-  --chart-4: #6ea0c8;   /* emerald */
-  --chart-5: #a983a5;   /* amber   */
-  --chart-6: #90b56e;   /* red     */
-  --chart-7: #cda58f;   /* teal    */
-  --chart-8: #9aa9b8;   /* pink    */
-  --chart-grid: rgba(241,235,226,0.08);
-  --chart-axis: #8f8579;
-  --chart-track: #3a342d;
+  --chart-1: #1f7a6d;   /* indigo  */
+  --chart-2: #c9533a;   /* violet  */
+  --chart-3: #d9a032;   /* sky     */
+  --chart-4: #3b7ea8;   /* emerald */
+  --chart-5: #8a5a83;   /* amber   */
+  --chart-6: #6a994e;   /* red     */
+  --chart-7: #b5836a;   /* teal    */
+  --chart-8: #6b7a8a;   /* pink    */
+  --chart-grid: rgba(43,38,34,0.08);
+  --chart-axis: #766b5f;
+  --chart-track: #f1ebe0;
 
   /* =========================================================================
      TYPOGRAPHY
      ========================================================================= */
-  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
-               'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Figtree Variable', 'Figtree', 'Vazirmatn Variable', 'Vazirmatn', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
                Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   --text-xs:   11px;
   --text-sm:   12px;
-  --text-base: 13px;   /* compact enterprise body default */
-  --text-md:   14px;
+  --text-base: 14px;   /* compact enterprise body default */
+  --text-md: 14px;
   --text-lg:   16px;
   --text-xl:   20px;
   --text-2xl:  28px;
 
   --leading-tight:  1.25;
-  --leading-normal: 1.75;
+  --leading-normal: 1.6;
 
   --weight-regular:  400;
   --weight-normal:   var(--weight-regular);
@@ -159,15 +158,15 @@
   --space-6:   48px;
 
   --radius-sm:   4px;
-  --radius-md:   6px;
-  --radius-lg:   8px;
-  --radius-xl:   12px;
-  --radius-2xl:  16px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 14px;
   --radius-full: 999px;
 
-  --dur-fast: 120ms;
-  --dur-med:  200ms;
-  --dur-slow: 320ms;
+  --dur-fast: 150ms;
+  --dur-med: 180ms;
+  --dur-slow: 200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
 

@@ -43,6 +43,121 @@ const CATALOGUES = {
   },
 };
 
+// Components render many small labels from templates. This dictionary covers the
+// common ones without changing every component file. Technical terms stay Latin.
+const DYNAMIC = {
+  'Dashboard': 'داشبورد', 'Projects': 'پروژهها', 'Configuration': 'پیکربندی',
+  'Settings': 'تنظیمات', 'Public audit': 'بررسی عمومی', 'Issues': 'مسائل',
+  'Issues & Audits': 'مسائل و بررسیها', 'Site Explorer': 'کاوشگر سایت',
+  'Visualizations': 'نمودارها', 'Compare': 'مقایسه', 'Reports': 'گزارشها',
+  'Resources': 'منابع', 'Titles': 'عناوین', 'Agentic': 'عامل هوشمند',
+  'Select a Project': 'یک پروژه انتخاب کنید', 'Add site': 'اضافه کردن سایت',
+  'Add client': 'اضافه کردن سایت', 'New audit': 'بررسی جدید', 'Start audit': 'شروع بررسی',
+  'Start crawl': 'شروع خزیدن', 'Cancel': 'لغو', 'Save': 'ذخیره', 'Delete': 'حذف',
+  'Export': 'خروجی', 'Export report': 'خروجی گرفتن از گزارش', 'Download': 'دریافت',
+  'Critical': 'بحرانی', 'High': 'بالا', 'Medium': 'متوسط', 'Low': 'کم', 'Info': 'اطلاعات',
+  'Why it matters': 'چرا مهم است', 'Recommended fix': 'راهکار پیشنهادی',
+  'Affected URLs': 'نشانیهای تحت تأثیر', 'Evidence': 'شواهد', 'Tier': 'سطح',
+  'Health score': 'نمره سلامت', 'Healthy': 'سالم', 'Needs attention': 'نیاز به بررسی',
+  'Needs work': 'نیاز به اصلاح', 'Pages crawled': 'صفحات بررسیشده',
+  'Pages': 'صفحات', 'Findings': 'یافتهها', 'Issues by severity': 'مسائل بر اساس شدت',
+  'Crawl depth': 'عمق خزیدن', 'Fixability': 'قابل اصلاح بودن',
+  'Last crawled': 'آخرین بررسی', 'No data': 'دادهای وجود ندارد',
+  'No sites here yet. Add your first one.': 'هنوز سایتی اضافه نکردهاید. آدرس سایتتان را وارد کنید تا اولین بررسی شروع شود.',
+  'You have not run an audit yet. Add a site address to start.': 'هنوز بررسیای انجام ندادهاید. یک نشانی سایت وارد کنید تا شروع کنیم.',
+  'Search': 'جستجو', 'Filter': 'فیلتر', 'All': 'همه', 'Title': 'عنوان',
+  'URL': 'نشانی', 'Status': 'وضعیت', 'Canonical': 'canonical', 'Robots': 'robots.txt',
+  'Sitemap': 'sitemap', 'Schema': 'schema', 'Word count': 'تعداد کلمات',
+  'Readability': 'خوانایی', 'Response codes': 'کدهای پاسخ',
+  'Findings by category': 'یافتهها بر اساس دسته', 'Overview': 'نمای کلی',
+  'Summary': 'خلاصه', 'Priorities': 'اولویتها', 'All findings': 'همه یافتهها',
+  'AI provider': 'ارائهدهنده هوش مصنوعی', 'API key': 'کلید API',
+  'Base URL': 'نشانی پایه', 'Model': 'مدل', 'Report branding': 'برندینگزارش',
+  'Agency name': 'نام آژانس', 'Accent color': 'رنگ تأکیدی', 'Logo URL': 'نشانی لوگو',
+  'Contact line': 'خط تماس', 'Language and display': 'زبان و نمایش',
+  'Persian digits': 'اعداد فارسی', 'Jalali dates': 'تاریخ جلالی',
+  'Offline mode': 'حالت آفلاین', 'Proxy URL': 'نشانی پروکسی',
+  'Save language settings': 'ذخیره تنظیمات زبان', 'Connected': 'متصل شد',
+  'Connecting': 'در حال اتصال', 'Loading': 'در حال بارگذاری', 'Running': 'در حال اجرا',
+  'Complete': 'کامل شد', 'Failed': 'ناموفق', 'Queued': 'در صف', 'Cancelled': 'لغو شد',
+  'Suggest a title': 'پیشنهاد عنوان', 'AI draft': 'پیشنویس هوش مصنوعی',
+  'inlinks': 'لینکهای ورودی', 'outlinks': 'لینکهای خروجی', 'orphan': 'یتیم',
+  'Site': 'سایت', 'Depth': 'عمق', 'Words': 'کلمات', 'Score': 'امتیاز',
+  'Start': 'شروع', 'Retry': 'دوباره تلاش کنید', 'Close': 'بستن', 'Back': 'بازگشت',
+  'Next': 'بعدی', 'Previous': 'قبلی', 'Please wait': 'لطفاً صبر کنید',
+  'Saved.': 'ذخیره شد.', 'Could not save.': 'ذخیره نشد.',
+  'Clients': 'سایتها', 'New Client': 'سایت جدید', 'Recent audits': 'بررسیهای اخیر',
+  'Open Project': 'باز کردن پروژه', 'Run Audit': 'اجرای بررسی', 'Set up': 'راهاندازی',
+  'URL ONLY': 'فقط نشانی', 'Configuration profiles': 'پروفایلهای پیکربندی',
+  'Add a client, connect its WordPress site, then run audits and guarded fixes.':
+    'یک سایت اضافه کنید، سپس بررسیها و اصلاحهای ایمن را اجرا کنید.',
+  'App-wide connections, keys and report branding. Crawl behavior - depth, rendering, URL rules, extraction - lives in Configuration profiles.':
+    'اتصالات، کلیدها و برندینگزارش در سطح برنامه. تنظیمات خزیدن در پروفایلهای پیکربندیاند.',
+  'Powers AI fix suggestions and the floating audit analyst. Bring your own key - any Anthropic or OpenAI-compatible endpoint (OpenAI, DeepSeek, OpenRouter, GLM, Nara, custom...). Your key is stored on this computer and never shown here.':
+    'پیشنهادهای اصلاح و تحلیلگر هوش مصنوعی. کلید خودتان را وارد کنید. کلید روی همین رایانه ذخیره میشود و هرگز نمایش داده نمیشود.',
+  'This affects how the page is understood.': 'این بررسی نحوه درک صفحه را تحت تأثیر قرار میدهد.',
+  'Add a site address to start.': 'برای شروع یک نشانی سایت وارد کنید.',
+  'Audit': 'بررسی', 'Project': 'پروژه', 'Delete': 'حذف', 'Edit': 'ویرایش',
+  'Missing page title': 'عنوان صفحه وجود ندارد',
+  'Product schema is incomplete': 'schema محصول ناقص است',
+  'Review markup without visible reviews': 'نشانهگذاری بررسی بدون بررسی قابل مشاهده',
+  'Canonical uses different Persian encoding': 'canonical از کدگذاری متفاوتی استفاده میکند',
+  'Thin content (low word count / low main-content ratio)': 'محتوای کمحجم',
+  'Titles, meta and headings': 'عناوین، متا و سرفصلها', 'E-commerce': 'فروشگاهی',
+  'Canonicalization': 'یکسانسازی نشانی', 'Content quality': 'کیفیت محتوا',
+  'Content & Meta': 'محتوا و متا', 'Other': 'دیگر', 'Copy prompt': 'کپی دستورالعمل',
+  'All issues': 'همه مسائل', 'Sort': 'مرتبسازی', 'Impact': 'تأثیر', 'shown': 'نمایش',
+  'START HERE': 'از اینجا شروع کنید', 'Search findings, checks or areas': 'جستجوی یافتهها، بررسیها یا دستهها',
+  'findings across 3 areas - sorted by impact': 'یافته در ۳ دسته، مرتبشده بر اساس تأثیر',
+  'PAGES': 'صفحات',
+};
+
+const originalText = new WeakMap();
+const translatedNodes = new WeakSet();
+let translating = false;
+
+function translateDynamic(root = document) {
+  if (translating) return;
+  translating = true;
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('script, style, code, pre, [data-no-i18n], [data-i18n]')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let node = walker.nextNode();
+    while (node) {
+      const value = node.nodeValue.trim();
+      if (current === 'fa' && DYNAMIC[value] && !translatedNodes.has(node)) {
+        if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+        node.nodeValue = node.nodeValue.replace(value, DYNAMIC[value]);
+        translatedNodes.add(node);
+      } else if (current === 'en' && originalText.has(node)) {
+        node.nodeValue = originalText.get(node);
+        originalText.delete(node);
+        translatedNodes.delete(node);
+      }
+      node = walker.nextNode();
+    }
+  } finally {
+    translating = false;
+  }
+}
+
+let textObserver;
+function observeDynamicText() {
+  if (textObserver || typeof MutationObserver === 'undefined') return;
+  textObserver = new MutationObserver(() => {
+    if (current === 'fa') translateDynamic(document.body);
+  });
+  textObserver.observe(document.body, { childList: true, characterData: true, subtree: true });
+}
+
 let current = 'en';
 let strings = CATALOGUES.en;
 
@@ -69,6 +184,10 @@ export function applyLanguage(language, extra = {}) {
     const value = t(el.dataset.i18nTitle);
     if (value) el.title = value;
   });
+  if (document.body) {
+    translateDynamic(document.body);
+    observeDynamicText();
+  }
   document.dispatchEvent(new CustomEvent('scrawly:language', { detail: { language: current } }));
   return current;
 }

@@ -1,10 +1,10 @@
-## What does this change and why?
+## What changed / چه تغییری کردید
 
-## Checks
+## Why / چرا
 
-- [ ] `ruff check src tests scripts`
-- [ ] `mypy src tests --exclude '\.venv' --follow-imports=skip`
-- [ ] `PYTHONPATH=src python -m pytest tests/ -q`
-- [ ] `npm --prefix ui run build`
-- [ ] New or changed checks have a positive and a negative test
-- [ ] No network calls in unit tests, no secrets committed
+## How it was tested / چگونه آزمودید
+
+## Checklist / فهرست بررسی
+- [ ] Tests pass / آزمون‌ها موفق‌اند
+- [ ] Documentation updated where needed / مستندات در صورت نیاز به‌روز شدند
+- [ ] No secrets or binaries added / هیچ راز یا فایل باینری اضافه نشد

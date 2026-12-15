@@ -1,15 +1,15 @@
-name: Feature or check request
-description: Suggest an improvement, a new check, or a better way to explain an issue
+name: Feature or check request / پیشنهاد قابلیت
+description: Suggest an improvement, a new check, or a better way to explain an issue / بهبود، بررسی جدید یا توضیح بهتر پیشنهاد دهید
 labels: [enhancement]
 body:
   - type: textarea
     id: idea
     attributes:
-      label: What would you like Scrawly to do?
+      label: What would you like Scrawly to do? / چه می‌خواهید اسکراولی انجام دهد؟
     validations:
       required: true
   - type: textarea
     id: why
     attributes:
-      label: Why does it matter for SEO or AI search?
-      description: Links to documentation or examples are welcome.
+      label: Why does it matter for SEO or AI search? / چرا برای سئو یا جست‌وجوی هوش مصنوعی مهم است؟
+      description: Links to documentation or examples are welcome. / پیوند به مستندات یا نمونه خوش‌آمد است.
