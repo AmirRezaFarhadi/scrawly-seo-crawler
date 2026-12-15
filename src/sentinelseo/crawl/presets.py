@@ -52,6 +52,14 @@ TECH_PRESETS: Dict[str, Dict[str, Any]] = {
     "squarespace": {"label": "Squarespace", "js_render": True, "exclude": ["/config", r"\?format=", r"\?category="]},
     "wix": {"label": "Wix", "js_render": True, "exclude": ["/_partials/", r"\?lightbox="]},
     "ghost": {"label": "Ghost", "js_render": False, "exclude": ["/ghost/", "/tag/", "/author/", "/rss/"]},
+    "nuxt": {"label": "Nuxt", "js_render": True, "exclude": ["/_nuxt/", "/api/", "/__nuxt"]},
+    "astro": {"label": "Astro", "js_render": False, "exclude": ["/_astro/", "/api/"]},
+    "hugo": {"label": "Hugo", "js_render": False, "exclude": ["/tags/", "/categories/", "/index.xml"]},
+    "gatsby": {"label": "Gatsby", "js_render": True, "exclude": ["/page-data/", "/___graphql", "/static/"]},
+    "jekyll": {"label": "Jekyll", "js_render": False, "exclude": ["/feed.xml", "/sitemap.xml", "/assets/"]},
+    "eleventy": {"label": "Eleventy", "js_render": False, "exclude": ["/feed.xml", "/sitemap.xml"]},
+    "salla": {"label": "Salla", "js_render": True, "exclude": ["/cart/", "/checkout/", "/profile/", r"\?page="]},
+    "zid": {"label": "Zid", "js_render": True, "exclude": ["/cart/", "/checkout/", "/account/", r"\?page="]},
     "generic": {"label": "Generic / Custom", "js_render": False, "exclude": []},
 }
 

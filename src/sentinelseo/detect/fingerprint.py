@@ -117,6 +117,53 @@ _SIGNALS: dict[str, list[tuple[int, str, str]]] = {
         (3, _HTML, "ghost-"),
         (4, _HTML_RE, r'name="generator" content="Ghost'),
     ],
+    "nuxt": [
+        (6, _HTML_RE, r"__NUXT__"),
+        (5, _HTML, "/_nuxt/"),
+        (4, _HTML, 'id="__nuxt"'),
+        (3, _HTML, "nuxt-link"),
+        (3, _HEADER, "x-powered-by: nuxt"),
+    ],
+    "astro": [
+        (6, _HTML, "astro-island"),
+        (5, _HTML, "data-astro-"),
+        (4, _HTML, "astro-view-transitions"),
+        (4, _HTML, "/_astro/"),
+    ],
+    "hugo": [
+        (6, _GEN, "hugo"),
+        (4, _HTML_RE, r'name="generator" content="Hugo'),
+        (3, _HEADER, "x-hugo"),
+    ],
+    "gatsby": [
+        (6, _HTML, "___gatsby"),
+        (5, _HTML, "gatsby-"),
+        (4, _HTML, "/page-data/"),
+        (5, _HTML_RE, r"window\.___gatsby"),
+    ],
+    "jekyll": [
+        (6, _GEN, "jekyll"),
+        (4, _HTML_RE, r'name="generator" content="Jekyll'),
+    ],
+    "eleventy": [
+        (6, _GEN, "eleventy"),
+        (4, _HTML, "11ty"),
+        (4, _HTML_RE, r'name="generator" content="Eleventy'),
+    ],
+    "salla": [
+        (6, _HTML, "cdn.salla.sa"),
+        (5, _HTML, "salla.sa"),
+        (5, _HTML, "salla-"),
+        (4, _HTML, "salla.com"),
+        (5, _HEADER, "x-salla-"),
+    ],
+    "zid": [
+        (6, _HTML, "cdn.zid.store"),
+        (5, _HTML, "zid.store"),
+        (5, _HTML, "zid.sa"),
+        (4, _HTML, "zid-"),
+        (5, _HEADER, "x-zid-"),
+    ],
 }
 
 # Sub-category detection: only WordPress ships sub-types today; WooCommerce is the
