@@ -1,0 +1,2690 @@
+{
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Scrawly Execution Hub API",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/": {
+   "get": {
+    "operationId": "_index__get",
+    "responses": {
+     "200": {
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": " Index"
+   }
+  },
+  "/api/agentic/{crawl_id}": {
+   "get": {
+    "description": "Origin-level Agentic Web readiness report for a crawl.\n\nReturns the stored report as produced by the probe engine: overall score and\nreadiness level, per-category scores, and every probe with its request/\nresponse audit trail plus a copy-pasteable agent fix prompt. Empty (but\nwell-formed) when the crawl predates the agentic pass or it could not run.",
+    "operationId": "agentic_report_api_agentic__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Agentic Report Api Agentic  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Agentic Report"
+   }
+  },
+  "/api/agentic/{crawl_id}/rerun": {
+   "post": {
+    "description": "Re-probe the origin without re-crawling the whole site.\n\nThe agentic surface is a handful of well-known paths, so once a user has\nacted on a prompt they should be able to re-verify in seconds rather than\nsitting through another full crawl.",
+    "operationId": "agentic_rerun_api_agentic__crawl_id__rerun_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Agentic Rerun Api Agentic  Crawl Id  Rerun Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Agentic Rerun"
+   }
+  },
+  "/api/ai/chat": {
+   "post": {
+    "description": "Streaming (SSE) chat with the localized audit analyst. Body:\n{crawl_id?: int, messages: [{role, content}]}. The provider key stays\nserver-side; only assistant text deltas are streamed back.",
+    "operationId": "ai_chat_api_ai_chat_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ai Chat"
+   }
+  },
+  "/api/ai/test": {
+   "post": {
+    "description": "Verify the configured AI provider with a tiny prompt.",
+    "operationId": "ai_test_api_ai_test_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Ai Test Api Ai Test Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ai Test"
+   }
+  },
+  "/api/audit/start": {
+   "post": {
+    "operationId": "start_audit_api_audit_start_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Start Audit Api Audit Start Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start Audit"
+   }
+  },
+  "/api/audit/status/{crawl_id}": {
+   "get": {
+    "operationId": "get_audit_status_api_audit_status__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Audit Status Api Audit Status  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Audit Status"
+   }
+  },
+  "/api/auth/form/status": {
+   "get": {
+    "description": "Whether web-form login credentials are present in the environment.\nReports that they exist \u2014 never their values.",
+    "operationId": "form_auth_status_api_auth_form_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Form Auth Status Api Auth Form Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Form Auth Status"
+   }
+  },
+  "/api/backlinks/status": {
+   "get": {
+    "description": "Backlink providers, and whether the operator has connected one.\n\nScrawly ships no backlink credential: every provider (Majestic / Ahrefs /\nMoz) requires the user's own paid subscription. This reports what's wired so\nthe UI can offer a bring-your-own connection instead of a dead toggle.",
+    "operationId": "backlinks_status_api_backlinks_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Backlinks Status Api Backlinks Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Backlinks Status"
+   }
+  },
+  "/api/backlinks/test": {
+   "post": {
+    "description": "Verify a user-supplied backlink credential against the live provider.",
+    "operationId": "backlinks_test_api_backlinks_test_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Backlinks Test Api Backlinks Test Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Backlinks Test"
+   }
+  },
+  "/api/clients": {
+   "get": {
+    "operationId": "get_clients_api_clients_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Get Clients Api Clients Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Clients"
+   },
+   "post": {
+    "operationId": "add_client_api_clients_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Add Client Api Clients Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Client"
+   }
+  },
+  "/api/clients/{client_id}": {
+   "delete": {
+    "description": "Remove a client and everything under it (crawls \u2192 issues/urls/fixes).",
+    "operationId": "delete_client_api_clients__client_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Client Api Clients  Client Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Client"
+   },
+   "get": {
+    "operationId": "get_client_api_clients__client_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Client Api Clients  Client Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Client"
+   },
+   "put": {
+    "operationId": "update_client_api_clients__client_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Client Api Clients  Client Id  Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Client"
+   }
+  },
+  "/api/clients/{client_id}/detect": {
+   "post": {
+    "description": "Fingerprint a client's site and persist the detected stack. The wizard\ncalls this on connect so the matching crawl preset is applied automatically.",
+    "operationId": "detect_client_stack_api_clients__client_id__detect_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Detect Client Stack Api Clients  Client Id  Detect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Detect Client Stack"
+   }
+  },
+  "/api/clients/{client_id}/verify-file": {
+   "post": {
+    "description": "Confirm site ownership by fetching the token file the user placed at root\n(or a <meta name=\"scrawly-verify\"> tag). Universal \u2014 works on any stack.\nOn success, marks the client connected via the drop-in file method.",
+    "operationId": "verify_client_file_api_clients__client_id__verify_file_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Verify Client File Api Clients  Client Id  Verify File Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Verify Client File"
+   }
+  },
+  "/api/clients/{client_id}/verify-token": {
+   "get": {
+    "description": "Return the ownership token + the file the user should place at site root.",
+    "operationId": "get_verify_token_api_clients__client_id__verify_token_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Get Verify Token Api Clients  Client Id  Verify Token Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Verify Token"
+   }
+  },
+  "/api/clients/{client_id}/wp-test": {
+   "post": {
+    "description": "Live handshake with a client's Scrawly Connector plugin.\n\nTests the values in the request body if provided (so the wizard can verify\nbefore saving), otherwise the stored connection.",
+    "operationId": "test_client_connection_api_clients__client_id__wp_test_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "client_id",
+      "required": true,
+      "schema": {
+       "title": "Client Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Test Client Connection Api Clients  Client Id  Wp Test Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Test Client Connection"
+   }
+  },
+  "/api/compare": {
+   "get": {
+    "operationId": "compare_crawls_api_compare_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "crawl1",
+      "required": true,
+      "schema": {
+       "title": "Crawl1",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "crawl2",
+      "required": true,
+      "schema": {
+       "title": "Crawl2",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Compare Crawls Api Compare Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compare Crawls"
+   }
+  },
+  "/api/connector/download": {
+   "get": {
+    "description": "Serve the Scrawly Connector plugin zip so users can install it in one click.",
+    "operationId": "download_connector_api_connector_download_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Download Connector"
+   }
+  },
+  "/api/crawls": {
+   "get": {
+    "operationId": "get_crawls_api_crawls_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "include_public",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Include Public",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Get Crawls Api Crawls Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Crawls"
+   }
+  },
+  "/api/crawls/{crawl_id}": {
+   "delete": {
+    "description": "Delete one audit and everything it produced.\n\nSeparate from deleting a client: a user usually wants to discard a single\nbad or superseded run (a mis-configured crawl, a duplicate) while keeping\nthe site connected and its other audits intact.",
+    "operationId": "delete_crawl_api_crawls__crawl_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Crawl Api Crawls  Crawl Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Crawl"
+   }
+  },
+  "/api/dashboard/{crawl_id}": {
+   "get": {
+    "description": "Compact, chart-ready aggregation for the crawl dashboard.\n\nOne server-side call replaces the client fetching every URL row and\nrecomputing tiles/charts. Also serves as the AI assistant's context digest\n(Milestone D). All counts are derived from the persisted URL + Issue rows.",
+    "operationId": "get_dashboard_api_dashboard__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Dashboard Api Dashboard  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Dashboard"
+   }
+  },
+  "/api/detect": {
+   "get": {
+    "description": "Fingerprint a URL's tech stack and return the preset Scrawly would apply.\nRead-only reconnaissance used by both the connect wizard and public window.",
+    "operationId": "detect_endpoint_api_detect_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "url",
+      "required": true,
+      "schema": {
+       "title": "Url",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Detect Endpoint Api Detect Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Detect Endpoint"
+   }
+  },
+  "/api/edition": {
+   "get": {
+    "description": "Which edition this app runs as, plus the version for the About screen.",
+    "operationId": "get_edition_api_edition_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Edition Api Edition Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Edition"
+   }
+  },
+  "/api/embeddings/report/{crawl_id}": {
+   "get": {
+    "description": "Semantically-similar pairs + low-relevance pages from a crawl's embeddings\npass (Pattern J). Empty unless the crawl ran with embeddings enabled.",
+    "operationId": "embeddings_report_api_embeddings_report__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Embeddings Report Api Embeddings Report  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Embeddings Report"
+   }
+  },
+  "/api/embeddings/status": {
+   "get": {
+    "description": "Is an embeddings provider configured? (Never returns the key.)",
+    "operationId": "embeddings_status_api_embeddings_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Embeddings Status Api Embeddings Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Embeddings Status"
+   }
+  },
+  "/api/embeddings/test": {
+   "post": {
+    "description": "Live probe of the configured embeddings endpoint.",
+    "operationId": "embeddings_test_api_embeddings_test_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Embeddings Test Api Embeddings Test Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Embeddings Test"
+   }
+  },
+  "/api/export/{crawl_id}": {
+   "get": {
+    "description": "Developer export (FR-R3): one row per (issue, affected URL) as CSV or JSON.",
+    "operationId": "export_issues_api_export__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "required": false,
+      "schema": {
+       "default": "csv",
+       "title": "Format",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Export Issues"
+   }
+  },
+  "/api/feedback": {
+   "post": {
+    "description": "Forward an in-app improvement note to the maintainer. Relayed server-side so\nthe UI never needs cross-origin access, and nothing is sent unless the user\nclicks Send.",
+    "operationId": "send_feedback_api_feedback_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Send Feedback Api Feedback Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Send Feedback"
+   }
+  },
+  "/api/fix/agent/plan": {
+   "post": {
+    "description": "Pre-flight for the fix agent: determine mode, affected pages, and whether\na confirming decision should be asked (surfaced via the chat assistant).",
+    "operationId": "fix_agent_plan_api_fix_agent_plan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Fix Agent Plan Api Fix Agent Plan Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fix Agent Plan"
+   }
+  },
+  "/api/fix/agent/run": {
+   "post": {
+    "description": "Run the fix agent, streaming per-page progress (SSE). Body:\n{issue_id, scope: \"all\"|\"first\"|[url_ids]}.",
+    "operationId": "fix_agent_run_api_fix_agent_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fix Agent Run"
+   }
+  },
+  "/api/fix/apply": {
+   "post": {
+    "description": "Apply a guarded meta fix to a WordPress post (I2/I3 enforced).",
+    "operationId": "apply_issue_fix_api_fix_apply_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Apply Issue Fix Api Fix Apply Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Apply Issue Fix"
+   }
+  },
+  "/api/fix/revert": {
+   "post": {
+    "operationId": "revert_issue_fix_api_fix_revert_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Revert Issue Fix Api Fix Revert Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Revert Issue Fix"
+   }
+  },
+  "/api/fix/suggest": {
+   "post": {
+    "description": "Use the configured AI to generate a fix value from page context.",
+    "operationId": "fix_suggest_api_fix_suggest_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Fix Suggest Api Fix Suggest Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Fix Suggest"
+   }
+  },
+  "/api/fixes/{crawl_id}": {
+   "get": {
+    "description": "Every fix the agent has applied to this crawl's issues \u2014 surfaced on the\nFix button (Fixed state), a dashboard widget and the report.",
+    "operationId": "get_fixes_api_fixes__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Fixes Api Fixes  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Fixes"
+   }
+  },
+  "/api/google/properties": {
+   "get": {
+    "description": "GSC sites + GA4 properties the connected Google account can read.",
+    "operationId": "google_properties_api_google_properties_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Google Properties Api Google Properties Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Google Properties"
+   }
+  },
+  "/api/graph/{crawl_id}": {
+   "get": {
+    "description": "Nodes + edges for the site-architecture visualization.\n\nEdges come from each URL's persisted `internal_links` (only edges whose\ntarget is another crawled page are kept). Nodes carry status/indexability/\ndepth so the UI can colour them.",
+    "operationId": "get_graph_api_graph__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "items": {
+           "additionalProperties": true,
+           "type": "object"
+          },
+          "type": "array"
+         },
+         "title": "Response Get Graph Api Graph  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Graph"
+   }
+  },
+  "/api/issues/{crawl_id}": {
+   "get": {
+    "operationId": "get_issues_api_issues__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Get Issues Api Issues  Crawl Id  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Issues"
+   }
+  },
+  "/api/kb": {
+   "get": {
+    "description": "Inspect the prompt knowledge base (generated + hand-authored guidance).",
+    "operationId": "kb_list_api_kb_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Kb List Api Kb Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Kb List"
+   },
+   "post": {
+    "description": "Hand-author or correct guidance for a (check, stack) pair.\n\nStored with source='manual', which always wins over generated rows \u2014 so a\nbad generation is one edit away from being permanently overridden.",
+    "operationId": "kb_upsert_api_kb_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Kb Upsert Api Kb Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Kb Upsert"
+   }
+  },
+  "/api/kb/{entry_id}": {
+   "delete": {
+    "operationId": "kb_delete_api_kb__entry_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entry_id",
+      "required": true,
+      "schema": {
+       "title": "Entry Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Kb Delete Api Kb  Entry Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Kb Delete"
+   }
+  },
+  "/api/oauth/google/callback": {
+   "get": {
+    "description": "Google redirects here. Exchange the code, then tell the user to go back.",
+    "operationId": "oauth_google_callback_api_oauth_google_callback_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "code",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Code",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "state",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "State",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "error",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Error",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Oauth Google Callback"
+   }
+  },
+  "/api/oauth/google/disconnect": {
+   "post": {
+    "operationId": "oauth_google_disconnect_api_oauth_google_disconnect_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Oauth Google Disconnect Api Oauth Google Disconnect Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Oauth Google Disconnect"
+   }
+  },
+  "/api/oauth/google/start": {
+   "get": {
+    "description": "Return the Google consent URL (GSC + GA4 in one grant).",
+    "operationId": "oauth_google_start_api_oauth_google_start_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Oauth Google Start Api Oauth Google Start Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Oauth Google Start"
+   }
+  },
+  "/api/oauth/google/status": {
+   "get": {
+    "operationId": "oauth_google_status_api_oauth_google_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Oauth Google Status Api Oauth Google Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Oauth Google Status"
+   }
+  },
+  "/api/presets": {
+   "get": {
+    "description": "Tech-stack preset catalogue (labels + sub-categories) for the config UI.",
+    "operationId": "list_presets_api_presets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response List Presets Api Presets Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Presets"
+   }
+  },
+  "/api/presets/{tech}": {
+   "get": {
+    "description": "Resolve a (tech, subcategory) choice into crawl-config deltas.",
+    "operationId": "resolve_preset_api_presets__tech__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "tech",
+      "required": true,
+      "schema": {
+       "title": "Tech",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "subcategory",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Subcategory",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Resolve Preset Api Presets  Tech  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Resolve Preset"
+   }
+  },
+  "/api/profiles": {
+   "get": {
+    "operationId": "get_profiles_api_profiles_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Get Profiles Api Profiles Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Profiles"
+   },
+   "post": {
+    "operationId": "create_profile_api_profiles_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Create Profile Api Profiles Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Profile"
+   }
+  },
+  "/api/profiles/{profile_id}": {
+   "delete": {
+    "operationId": "delete_profile_api_profiles__profile_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Delete Profile Api Profiles  Profile Id  Delete",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Profile"
+   },
+   "put": {
+    "operationId": "update_profile_api_profiles__profile_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Update Profile Api Profiles  Profile Id  Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Profile"
+   }
+  },
+  "/api/profiles/{profile_id}/default": {
+   "post": {
+    "operationId": "set_default_profile_api_profiles__profile_id__default_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Set Default Profile Api Profiles  Profile Id  Default Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Set Default Profile"
+   }
+  },
+  "/api/prompt/{crawl_id}/{issue_id}": {
+   "get": {
+    "description": "Copy-pasteable agent fix prompt for one audit finding.\n\nRendered for the crawl's detected stack, so the prompt names the file the\nagent should actually edit on that platform.",
+    "operationId": "issue_fix_prompt_api_prompt__crawl_id___issue_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "path",
+      "name": "issue_id",
+      "required": true,
+      "schema": {
+       "title": "Issue Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Issue Fix Prompt Api Prompt  Crawl Id   Issue Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Issue Fix Prompt"
+   }
+  },
+  "/api/public/audit": {
+   "post": {
+    "description": "Read-only deep audit of any URL \u2014 the public-window entry point. No\nWordPress connection required (this path performs no fixes), so the per-client\naudit gate doesn't apply \u2014 but a crawl is a crawl, so the same signed\nauthorization + quota gate does.",
+    "operationId": "start_public_audit_api_public_audit_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Start Public Audit Api Public Audit Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start Public Audit"
+   }
+  },
+  "/api/public/latest": {
+   "get": {
+    "description": "The most recent public-window audit (retention keeps only one). Lets the UI\nrestore the last read-only audit after the user navigates away or restarts.\nReturns ``{\"crawl_id\": null}`` when there's none.",
+    "operationId": "public_latest_api_public_latest_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Public Latest Api Public Latest Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Public Latest"
+   }
+  },
+  "/api/report/{crawl_id}": {
+   "get": {
+    "operationId": "get_report_api_report__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Report"
+   }
+  },
+  "/api/report/{crawl_id}/pdf": {
+   "get": {
+    "description": "The same audit report as a downloadable PDF. Rendered from the report HTML\nwith the crawler's own Chromium (already installed), so it looks identical to\nthe on-screen report. The desktop app saves this via a native file dialog; a\nbrowser downloads it directly.",
+    "operationId": "get_report_pdf_api_report__crawl_id__pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Report Pdf"
+   }
+  },
+  "/api/resources/{crawl_id}": {
+   "get": {
+    "description": "CSS / JS / media sub-resources discovered + HEAD-checked during the crawl,\nwith per-type + broken (4xx/5xx/0) summaries for the Resources view.",
+    "operationId": "get_resources_api_resources__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Resources Api Resources  Crawl Id  Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Resources"
+   }
+  },
+  "/api/screenshot": {
+   "get": {
+    "description": "Render a page on demand and return a PNG (desktop or mobile preset).",
+    "operationId": "screenshot_api_screenshot_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "url",
+      "required": true,
+      "schema": {
+       "title": "Url",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "device",
+      "required": false,
+      "schema": {
+       "default": "desktop",
+       "title": "Device",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Screenshot"
+   }
+  },
+  "/api/serp/generate": {
+   "post": {
+    "description": "Read a page and write an SEO- and AI-friendly title + description for it.\nFetches the URL, extracts its content, and asks the configured AI provider for\nan optimized title and an entity-rich description, then measures the result.",
+    "operationId": "serp_generate_api_serp_generate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Serp Generate Api Serp Generate Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Serp Generate"
+   }
+  },
+  "/api/serp/preview": {
+   "post": {
+    "description": "Measure title and description text for pixel width and truncation, and flag\ndescriptions that are too thin for AI context. No crawl runs here. Accepts\nexplicit rows, or a `crawl_id` to pull the snippets from a finished audit.",
+    "operationId": "serp_preview_api_serp_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Serp Preview Api Serp Preview Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Serp Preview"
+   }
+  },
+  "/api/settings": {
+   "get": {
+    "operationId": "get_settings_api_settings_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Settings Api Settings Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Get Settings"
+   },
+   "put": {
+    "operationId": "put_settings_api_settings_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Put Settings Api Settings Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Settings"
+   }
+  },
+  "/api/spelling/status": {
+   "get": {
+    "description": "Which spelling backend is usable. `?probe=true` actually calls it, so the\nUI can show a rate-limited public API honestly instead of a dead toggle.",
+    "operationId": "spelling_status_api_spelling_status_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "probe",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Probe",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Spelling Status Api Spelling Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Spelling Status"
+   }
+  },
+  "/api/update/check": {
+   "get": {
+    "description": "Ask GitHub Releases whether a newer version exists. Read-only: nothing\nis downloaded until the user confirms through /api/update/download.",
+    "operationId": "check_for_update_api_update_check_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Check For Update Api Update Check Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Check For Update"
+   }
+  },
+  "/api/update/download": {
+   "post": {
+    "description": "Download the release asset for the pending update after explicit confirmation.",
+    "operationId": "download_update_api_update_download_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Data",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Download Update Api Update Download Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Download Update"
+   }
+  },
+  "/api/urls/{crawl_id}": {
+   "get": {
+    "operationId": "get_urls_api_urls__crawl_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "crawl_id",
+      "required": true,
+      "schema": {
+       "title": "Crawl Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Get Urls Api Urls  Crawl Id  Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Urls"
+   }
+  },
+  "/api/wp/status": {
+   "get": {
+    "description": "Handshake with the connected WordPress site (Connector plugin or REST).",
+    "operationId": "wp_status_api_wp_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Wp Status Api Wp Status Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Wp Status"
+   }
+  }
+ }
+}
