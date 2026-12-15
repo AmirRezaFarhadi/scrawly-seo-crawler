@@ -162,7 +162,7 @@ class ReportGenerator:
             "contact": (data.get("report_brand_contact") or "").strip(),
         }
 
-    def generate_html(self, crawl_id: int) -> str:
+    def generate_html(self, crawl_id: int, language: str = "en") -> str:
         db = SessionLocal()
         try:
             crawl = db.query(Crawl).filter(Crawl.id == crawl_id).first()
@@ -293,6 +293,7 @@ class ReportGenerator:
             depth_counts=depth_counts, priority=priority, by_domain=by_domain,
             domains=domains, url_by_id=url_by_id, urls=urls_sorted, fixes=fixes_out,
             agentic=(crawl.agentic_report if crawl else None) or {},
+            language=language,
         )
 
     # --------------------------------------------------------------- render --
@@ -508,8 +509,10 @@ class ReportGenerator:
             f'<a href="#{i}">{_esc(lbl)}</a>' for i, lbl in toc_items
         ) + "</div>"
 
+        lang_code = "fa" if str(d.get("language") or "en").strip().lower().startswith("fa") else "en"
+        html_lang = ' lang="fa" dir="rtl"' if lang_code == "fa" else ' lang="en"'
         return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html{html_lang}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(brand['name'])} — Technical SEO Audit · {_esc(d['client_name'])}</title>
 <style>
@@ -721,9 +724,11 @@ details[open] > .fd-sum::before {{ transform:rotate(90deg); }}
 
 </div></body></html>"""
 
-    def generate_pdf(self, crawl_id: int, output_path: str) -> None:
+    def generate_pdf(self, crawl_id: int, output_path: str, language: str = "en") -> None:
         from pathlib import Path
 
         from sentinelseo.report.pdf import html_to_pdf_sync
 
-        Path(output_path).write_bytes(html_to_pdf_sync(self.generate_html(crawl_id)))
+        Path(output_path).write_bytes(
+            html_to_pdf_sync(self.generate_html(crawl_id, language=language))
+        )

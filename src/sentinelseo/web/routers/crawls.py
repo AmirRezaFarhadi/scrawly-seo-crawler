@@ -34,9 +34,25 @@ from sentinelseo.web.core import (
     _url_template,
     active_tasks,
     api_do_audit,
+    cancel_crawl_task,
 )
 
 router = APIRouter()
+
+
+@router.post("/api/crawls/{crawl_id}/cancel")
+def cancel_crawl(crawl_id: int) -> dict[str, Any]:
+    """Ask a running crawl to stop (cooperative; persisted rows are kept)."""
+    if cancel_crawl_task(crawl_id):
+        return {"crawl_id": crawl_id, "status": "cancelling"}
+    db = SessionLocal()
+    try:
+        crawl = db.query(Crawl).filter(Crawl.id == crawl_id).first()
+        if not crawl:
+            raise HTTPException(status_code=404, detail="Crawl not found")
+        return {"crawl_id": crawl_id, "status": "not_running"}
+    finally:
+        db.close()
 
 
 @router.delete("/api/crawls/{crawl_id}")

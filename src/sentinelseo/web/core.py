@@ -207,6 +207,21 @@ def _seed_profiles() -> None:
 
 active_tasks: dict[int, dict[str, Any]] = {}
 
+
+def cancel_crawl_task(crawl_id: int) -> bool:
+    """Ask a running crawl/audit task to stop at the next checkpoint.
+
+    Cooperative: the crawler drains its queue and skips the remaining pipeline
+    stages; the DB row keeps whatever was persisted before the cancel arrived.
+    Returns False when the crawl is not currently running in this process.
+    """
+    task = active_tasks.get(crawl_id)
+    if not task or task.get("phase") in ("complete", "failed", "cancelled"):
+        return False
+    task["cancelled"] = True
+    task["status"] = "Cancelling..."
+    return True
+
 def _client_public(c: Client) -> dict[str, Any]:
     """Serialize a Client for the UI. Never returns the raw connection key —
     only whether one is set (I5-style: write credentials aren't echoed back)."""
@@ -673,6 +688,11 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
         crawler.telemetry = active_tasks[crawl_id]
 
         urls, diffs, images, sds = await crawler.crawl_site(target_url)
+        if active_tasks.get(crawl_id, {}).get("cancelled"):
+            active_tasks[crawl_id].update(
+                status="Cancelled", progress=0, phase="cancelled", active=[]
+            )
+            return
         active_tasks[crawl_id].update(phase="enrich", active=[])
 
         # Extraction-flag gates (SF Pattern B): applied to the in-memory rows so
@@ -1011,6 +1031,11 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
             config=config,
         )
 
+        if active_tasks.get(crawl_id, {}).get("cancelled"):
+            active_tasks[crawl_id].update(
+                status="Cancelled", progress=0, phase="cancelled", active=[]
+            )
+            return
         findings = await asyncio.to_thread(run_audit, site)
 
         _db_urls = db.query(URL).filter(URL.crawl_id == crawl_id).all()
@@ -1744,6 +1769,7 @@ __all__ = [
     "_url_template",
     "_verify_token",
     "active_tasks",
+    "cancel_crawl_task",
     "api_ai_config",
     "api_do_audit",
     "api_get_wp_fixer",

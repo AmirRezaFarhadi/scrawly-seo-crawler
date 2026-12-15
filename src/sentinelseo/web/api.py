@@ -57,6 +57,7 @@ Crawl = _core.Crawl
 CrawlContext = _core.CrawlContext
 Crawler = _core.Crawler
 DEFAULT_CRAWL_SETTINGS = _core.DEFAULT_CRAWL_SETTINGS
+cancel_crawl_task = _core.cancel_crawl_task
 Fix = _core.Fix
 HTMLResponse = _core.HTMLResponse
 HTTPException = _core.HTTPException
@@ -234,6 +235,7 @@ __all__ = [
     "api_get_wp_fixer",
     "app",
     "asyncio",
+    "cancel_crawl_task",
     "configure_middleware",
     "crawl_gate",
     "current_owner",

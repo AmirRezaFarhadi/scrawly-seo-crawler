@@ -1285,6 +1285,9 @@ class Crawler:
                     # queued URL is done (queue.join below).
                     while True:
                         url, depth = await queue.get()
+                        if self.telemetry.get("cancelled"):
+                            queue.task_done()
+                            continue
                         if len(all_urls) >= self.max_pages:  # crawl-budget cap: drain
                             queue.task_done()
                             continue
@@ -1338,6 +1341,8 @@ class Crawler:
                                 if not _no_discovery:
                                     links = links + self._gated_link_targets(row)
                                 for link in links:
+                                    if self.telemetry.get("cancelled"):
+                                        break
                                     # normalize → SF URL-rewriting pipeline (remove
                                     # params / regex replace / lowercase). Fragment
                                     # kept only if the fragment-ID crawl option is on.
@@ -1374,6 +1379,8 @@ class Crawler:
                 for w in workers:
                     w.cancel()
                 await asyncio.gather(*workers, return_exceptions=True)
+                if self.telemetry.get("cancelled"):
+                    return all_urls, all_diffs, all_images, all_sds
 
                 # Final step: resolve external statuses — bounded, high-concurrency,
                 # hard-timeout so a site with many slow external hosts can't stall.
