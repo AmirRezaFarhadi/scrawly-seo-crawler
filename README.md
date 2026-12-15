@@ -246,6 +246,7 @@ Scrawly Personal is maintained by Amir Reza Farhadi as a fork of Scrawly, create
 - [docs/WORDPRESS_CONNECTOR.md](docs/WORDPRESS_CONNECTOR.md): the WordPress fix plugin
 - [docs/MCP.md](docs/MCP.md): use your audits from AI assistants (MCP)
 - [docs/CLI.md](docs/CLI.md): terminal commands, baseline gating and the GitHub Action
+- [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): Windows installer and browser modes
 - [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): the full check catalogue
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
 

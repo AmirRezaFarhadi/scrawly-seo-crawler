@@ -67,6 +67,8 @@ scrawly-cli = "sentinelseo.cli:main"
 dev = [ "pytest>=8.1.1", "pytest-asyncio>=0.23.5", "respx>=0.21.1", "mypy==2.4.0", "ruff==0.16.10",]
 # Desktop GUI runtime (native window + local server).
 desktop = [ "pywebview>=5.0", "uvicorn>=0.29.0",]
+# Windows one-folder build (WS11). Inno Setup is installed separately.
+packaging-windows = [ "pyinstaller>=6.0",]
 
 [project.urls]
 Homepage = "https://github.com/AmirRezaFarhadi/scrawly-seo-crawler#readme"

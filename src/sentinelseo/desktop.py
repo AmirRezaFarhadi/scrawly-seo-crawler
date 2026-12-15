@@ -12,6 +12,7 @@ anything without the user confirming it.
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import shutil
 import socket
@@ -23,7 +24,7 @@ import time
 import urllib.request
 import webbrowser
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import structlog
 
@@ -241,6 +242,125 @@ class _DesktopApi:
         return bool(webbrowser.open(url))
 
 
+_WEBVIEW2_CLSID = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+_WEBVIEW2_INSTALLER = "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
+_WEBVIEW2_KEYS: tuple[tuple[int, str], ...] = ()  # filled lazily (winreg is Windows-only)
+
+
+def _webview2_keys() -> tuple[tuple[int, str], ...]:
+    global _WEBVIEW2_KEYS
+    if not _WEBVIEW2_KEYS:
+        # Numeric roots keep this helper importable/testable on non-Windows hosts.
+        hklm, hkcu = 0x80000002, 0x80000001
+        base = r"Microsoft\EdgeUpdate\Clients"
+        ids = (_WEBVIEW2_CLSID, "_" + _WEBVIEW2_CLSID)
+        _WEBVIEW2_KEYS = tuple(
+            (root, rf"{path}\{name}")
+            for root, path in (
+                (hklm, rf"SOFTWARE\WOW6432Node\{base}"),
+                (hklm, rf"SOFTWARE\{base}"),
+                (hkcu, rf"SOFTWARE\{base}"),
+            )
+            for name in ids
+        )
+    return _WEBVIEW2_KEYS
+
+
+def webview2_installed(
+    probe: Callable[[int, str], str | None] | None = None,
+) -> bool:
+    """Windows only: is the Edge WebView2 Evergreen Runtime installed?
+
+    `probe` exists for tests; it receives (registry root, subkey) and returns a
+    version string or None. Non-Windows platforms return True (a different
+    webview backend is used there).
+    """
+    if sys.platform != "win32":
+        return True
+
+    def _read(root: int, path: str) -> str | None:
+        try:
+            import winreg
+
+            with winreg.OpenKey(root, path) as key:
+                value, _ = winreg.QueryValueEx(key, "pv")
+                return str(value or "")
+        except (OSError, ImportError):
+            return None
+
+    check = probe or _read
+    return any(check(root, path) for root, path in _webview2_keys())
+
+
+def ensure_webview2() -> bool:
+    """Offer the WebView2 installer when Windows lacks the runtime (WS11)."""
+    if webview2_installed():
+        return True
+    print(
+        "[scrawly] This Windows installation needs the Edge WebView2 Runtime "
+        "to show the interface.\n"
+        f"  Download the Evergreen Runtime: {_WEBVIEW2_INSTALLER}\n"
+        "  Opening the download page in your browser now."
+    )
+    try:
+        webbrowser.open(_WEBVIEW2_INSTALLER)
+    except Exception:  # noqa: BLE001 - guidance is printed either way
+        pass
+    return False
+
+
+def smoke_test() -> int:
+    """Headless self-check for built Windows packages (WS11).
+
+    Starts the bundled engine, verifies the UI and API respond, renders a PDF,
+    prints a JSON summary and exits non-zero on failure. Never opens a window.
+    """
+    import json
+    import socket
+    import tempfile
+    import urllib.request
+
+    os.environ.setdefault(
+        "SCRAWLY_DB_PATH",
+        str(Path(tempfile.mkdtemp(prefix="scrawly-built-smoke-")) / "smoke.db"),
+    )
+    os.environ["SCRAWLY_AUTO_UPDATE"] = "0"
+    import uvicorn
+
+    from sentinelseo.report.pdf import html_to_pdf
+    from sentinelseo.web.api import app
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = int(s.getsockname()[1])
+    server = uvicorn.Server(
+        uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
+    )
+    threading.Thread(target=server.run, daemon=True).start()
+    base = f"http://127.0.0.1:{port}"
+    result: dict[str, Any] = {"engine": False, "interface": False, "pdf": False}
+    try:
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(f"{base}/api/edition", timeout=2) as r:  # noqa: S310
+                    edition_data = json.loads(r.read())
+                result["engine"] = bool(edition_data)
+                break
+            except OSError:
+                time.sleep(0.3)
+        with urllib.request.urlopen(base, timeout=5) as r:  # noqa: S310
+            result["interface"] = b"SCRAWLY_EDITION" in r.read()
+        pdf = asyncio.run(html_to_pdf("<h1>Scrawly</h1><p>Built app smoke test.</p>"))
+        result["pdf"] = pdf[:5] == b"%PDF-"
+    except Exception as exc:  # noqa: BLE001 - report everything through JSON
+        result["error"] = f"{type(exc).__name__}: {exc}"
+    finally:
+        server.should_exit = True
+    print(json.dumps(result, indent=2))
+    return 0 if all(result[k] for k in ("engine", "interface", "pdf")) else 1
+
+
 def main() -> None:
     # 0) Settings from the .env file in the Scrawly folder (e.g. SCRAWLY_AUTO_UPDATE,
     #    SCRAWLY_DATA_DIR), loaded first so every step below sees them. Values
@@ -248,6 +368,9 @@ def main() -> None:
     from dotenv import load_dotenv
     load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     edition.apply_desktop_defaults()
+
+    if "--smoke" in sys.argv[1:]:
+        raise SystemExit(smoke_test())
 
     # 1) Optional release check (off by default) so installs can learn about updates.
     if os.environ.get("SCRAWLY_AUTO_UPDATE", "0").lower() not in ("0", "false", "off", "no", ""):
@@ -262,6 +385,17 @@ def main() -> None:
     if edition.is_free():
         _carry_over_audits(data_dir)
     os.environ.setdefault("SCRAWLY_DB_PATH", str(data_dir / "scrawly.db"))
+
+    # WS11: frozen builds use their bundled Chromium or download one on first
+    # run into app data; on Windows, offer the WebView2 runtime installer.
+    from sentinelseo.crawl.browser import configure_browser_paths
+    configure_browser_paths(data_dir)
+    if "--install-browser" in sys.argv[1:]:
+        from sentinelseo.crawl.browser import install_chromium_sync
+
+        raise SystemExit(0 if install_chromium_sync() else 1)
+    if os.environ.get("SCRAWLY_SKIP_WEBVIEW2_CHECK", "") not in ("1", "true"):
+        ensure_webview2()
 
     # 3) Start the local backend in the background.
     try:
