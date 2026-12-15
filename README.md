@@ -43,12 +43,12 @@ Pick the file that fits your computer. Everything is on the
 
 | File | Who should pick it | Notes |
 |---|---|---|
-| `Scrawly-Personal-Setup-1.0.0.exe` | Windows users who want a normal installer | Adds Start Menu and desktop shortcuts. Unsigned, so SmartScreen may warn. |
-| `Scrawly-Personal-1.0.0-windows-portable.zip` | Windows users who prefer no installation | Extract and run `Scrawly.exe`. Good for a USB stick or a locked-down PC. |
-| `Scrawly-Personal-1.0.0.apk` | Android users | A client only. It connects to a Scrawly server running in server mode; the engine cannot run on a phone. |
+| `Scrawly-Personal-Setup-1.1.0.exe` | Windows users who want a normal installer | Adds Start Menu and desktop shortcuts. Unsigned, so SmartScreen may warn. |
+| `Scrawly-Personal-1.1.0-windows-portable.zip` | Windows users who prefer no installation | Extract and run `Scrawly.exe`. Good for a USB stick or a locked-down PC. |
+| `Scrawly-Personal-1.1.0.apk` | Android users | A client only. It connects to a Scrawly server running in server mode; the engine cannot run on a phone. |
 
 Every release also includes `SHA256SUMS.txt`. Check the hash before running a file:
-`Get-FileHash .\Scrawly-Personal-Setup-1.0.0.exe -Algorithm SHA256` on Windows, or
+`Get-FileHash .\Scrawly-Personal-Setup-1.1.0.exe -Algorithm SHA256` on Windows, or
 `sha256sum` on Linux and macOS.
 
 > The Android app is a client. It signs in to a server that runs Scrawly in server mode,
