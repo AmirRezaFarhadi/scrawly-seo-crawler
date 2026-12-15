@@ -7,7 +7,7 @@
 <h1 align="center">Scrawly Personal: the free, open-source SEO crawler and site audit tool</h1>
 
 <p align="center">
-  <a href="README.fa.md"><b>فارسی</b></a> · <a href="#download">Download</a> · <a href="#documentation">Documentation</a>
+  <a href="README.fa.md"><b>فارسی</b></a> · <a href="docs/INSTALL.md">Installation</a> · <a href="#documentation">Documentation</a>
 </p>
 
 **English** · [فارسی](README.fa.md)
@@ -36,6 +36,7 @@ by Ilias Sami, maintained by Amir Reza Farhadi and released under the MIT Licens
   <img src="site/images/scrawly-free-seo-crawler-built-for-google-and-ai-search-hero.png" width="900" alt="Scrawly Personal hero">
 </p>
 
+<!--
 ## Download
 
 Pick the file that fits your computer. Everything is on the
@@ -48,7 +49,7 @@ Pick the file that fits your computer. Everything is on the
 | `Scrawly-Personal-1.1.0.apk` | Android users | A client only. It connects to a Scrawly server running in server mode; the engine cannot run on a phone. |
 
 Every release also includes `SHA256SUMS.txt`. Check the hash before running a file:
-`Get-FileHash .\Scrawly-Personal-Setup-1.1.0.exe -Algorithm SHA256` on Windows, or
+`Get-FileHash .\\Scrawly-Personal-Setup-1.1.0.exe -Algorithm SHA256` on Windows, or
 `sha256sum` on Linux and macOS.
 
 > The Android app is a client. It signs in to a server that runs Scrawly in server mode,
@@ -57,6 +58,15 @@ Every release also includes `SHA256SUMS.txt`. Check the hash before running a fi
 
 If a build step or signing secret was missing, the Release notes say so. A debug-signed
 APK has no official signature.
+-->
+
+## Installation status
+
+Pre-built installer, portable archive and Android APK downloads are temporarily hidden
+while GitHub Actions access is under review. No official build is currently published.
+
+For the current installation and source-build instructions, see
+[docs/INSTALL.md](docs/INSTALL.md).
 
 ## What Scrawly Personal checks
 
@@ -118,7 +128,7 @@ Real screenshots of the running app, captured with Playwright in light and dark 
 
 | داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
 |---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
+| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/issues.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
 
 ## What is included
 
