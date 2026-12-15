@@ -1,0 +1,145 @@
+name: Scrawly SEO audit
+description: >-
+  Audit a built static folder offline, upload SARIF to code scanning, post a short
+  PR comment and fail the build when a new high/critical SEO finding appears.
+branding:
+  icon: search
+  color: orange
+
+inputs:
+  path:
+    description: Folder containing the built site (index.html, _redirects, robots.txt, …)
+    required: false
+    default: "."
+  base-url:
+    description: Production origin the built files map to
+    required: false
+    default: "http://localhost"
+  baseline:
+    description: Optional path to scrawly-baseline.json (only new findings fail the build)
+    required: false
+    default: ""
+  write-baseline:
+    description: Optional path to save the current findings as a new baseline
+    required: false
+    default: ""
+  fail-on:
+    description: Lowest severity that fails the build (critical|high|medium|low|info)
+    required: false
+    default: "high"
+  budget:
+    description: Maximum number of findings before exit code 3 (0 = no limit)
+    required: false
+    default: "0"
+  python-version:
+    description: Python version used to run Scrawly
+    required: false
+    default: "3.13"
+  github-token:
+    description: Token used to post the PR summary comment
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  exit-code:
+    description: "0 clean, 2 regressions, 3 budget exceeded, 1 infrastructure error"
+    value: ${{ steps.audit.outputs.exit_code }}
+  findings:
+    description: Total number of findings from the audit
+    value: ${{ steps.summary.outputs.findings }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Scrawly
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -e .
+
+    - name: Audit build folder
+      id: audit
+      shell: bash
+      run: |
+        set +e
+        BASELINE_ARG=""
+        if [ -n "${{ inputs.baseline }}" ]; then
+          BASELINE_ARG="--baseline ${{ inputs.baseline }}"
+        fi
+        WRITE_ARG=""
+        if [ -n "${{ inputs.write-baseline }}" ]; then
+          WRITE_ARG="--write-baseline ${{ inputs.write-baseline }}"
+        fi
+        python -m sentinelseo.cli audit-dir "${{ inputs.path }}" \
+          --base-url "${{ inputs.base-url }}" \
+          --format json --output scrawly-results.json \
+          --fail-on "${{ inputs.fail-on }}" --budget "${{ inputs.budget }}" \
+          $BASELINE_ARG $WRITE_ARG
+        CODE=$?
+        echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
+        echo "scrawly_exit_code=$CODE" >> "$GITHUB_ENV"
+        exit "$CODE"
+
+    - name: Build SARIF report
+      if: always() && hashFiles('scrawly-results.json') != ''
+      shell: bash
+      run: |
+        python -c "import json; from sentinelseo.ci.formats import render_sarif; from sentinelseo.ci.results import normalize_payload; d=json.load(open('scrawly-results.json', encoding='utf-8')); open('scrawly.sarif','w',encoding='utf-8').write(render_sarif(normalize_payload(d)))"
+
+    - name: Upload SARIF to code scanning
+      if: always() && hashFiles('scrawly.sarif') != ''
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: scrawly.sarif
+        category: scrawly
+
+    - name: Summarize findings
+      id: summary
+      if: always() && hashFiles('scrawly-results.json') != ''
+      shell: bash
+      run: |
+        python -c "import json; d=json.load(open('scrawly-results.json', encoding='utf-8')); print('findings=' + str(len(d.get('findings') or []))) " >> "$GITHUB_OUTPUT"
+
+    - name: Post PR comment
+      if: always() && github.event_name == 'pull_request' && hashFiles('scrawly-results.json') != ''
+      continue-on-error: true
+      uses: actions/github-script@v7
+      env:
+        EXIT_CODE: ${{ steps.audit.outputs.exit_code }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require('fs');
+          const data = JSON.parse(fs.readFileSync('scrawly-results.json', 'utf8'));
+          const counts = data.counts_by_severity || {};
+          const findings = data.findings || [];
+          const top = findings.filter(f => ['Critical','High'].includes(f.severity)).slice(0, 5);
+          const lines = [
+            '### Scrawly SEO audit',
+            '',
+            `Exit code: ${process.env.EXIT_CODE} (0 clean, 2 regressions, 3 budget exceeded)`,
+            `Pages: ${data.pages ?? 0} · Findings: ${findings.length} · New: ${data.new_count ?? 0}`,
+            `Critical: ${counts.Critical ?? 0} · High: ${counts.High ?? 0} · Medium: ${counts.Medium ?? 0}`,
+            '',
+          ];
+          if (top.length) {
+            lines.push('Top problems:');
+            for (const f of top) {
+              lines.push(`- **[${f.severity}] ${f.check_id} — ${f.title}**${f.is_new ? ' (new)' : ''}: ${(f.recommended_fix || '').slice(0, 180)}`);
+            }
+          } else {
+            lines.push('No Critical or High findings.');
+          }
+          lines.push('', 'Full results are attached as SARIF.');
+          await github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: lines.join('\n'),
+          });

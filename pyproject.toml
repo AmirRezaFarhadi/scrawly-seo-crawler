@@ -60,6 +60,7 @@ build-backend = "hatchling.build"
 # Console entry: `scrawly` launches the native desktop app (see sentinelseo.desktop).
 [project.scripts]
 scrawly = "sentinelseo.desktop:main"
+scrawly-cli = "sentinelseo.cli:main"
 
 [project.optional-dependencies]
 # Lint/type tools are pinned so CI and local checks always agree.
