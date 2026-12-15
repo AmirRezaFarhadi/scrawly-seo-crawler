@@ -13,6 +13,8 @@ def test_presets_cover_popular_providers() -> None:
         assert p in AI_PRESETS
     assert AI_PRESETS["anthropic"]["kind"] == "anthropic"
     assert AI_PRESETS["deepseek"]["kind"] == "openai"  # OpenAI-compatible
+    # Model names move quickly. Presets must never silently pick one for the user.
+    assert all(preset["model"] == "" for preset in AI_PRESETS.values())
 
 
 def test_is_configured() -> None:

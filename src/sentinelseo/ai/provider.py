@@ -49,13 +49,14 @@ def _check(resp: httpx.Response) -> None:
     raise AIProviderError(text)
 
 
-# preset name → default {kind, base_url, model}. `base_url`/`model` are editable.
+# Preset name -> default {kind, base_url, model}. The model is always left blank:
+# model names change often, so the user types the one their account supports.
 AI_PRESETS: Dict[str, Dict[str, str]] = {
-    "anthropic": {"kind": "anthropic", "base_url": "https://api.anthropic.com", "model": "claude-sonnet-5"},
-    "openai": {"kind": "openai", "base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini"},
-    "deepseek": {"kind": "openai", "base_url": "https://api.deepseek.com", "model": "deepseek-chat"},
-    "openrouter": {"kind": "openai", "base_url": "https://openrouter.ai/api/v1", "model": "openai/gpt-4o-mini"},
-    "glm": {"kind": "openai", "base_url": "https://open.bigmodel.cn/api/paas/v4", "model": "glm-4-flash"},
+    "anthropic": {"kind": "anthropic", "base_url": "https://api.anthropic.com", "model": ""},
+    "openai": {"kind": "openai", "base_url": "https://api.openai.com/v1", "model": ""},
+    "deepseek": {"kind": "openai", "base_url": "https://api.deepseek.com", "model": ""},
+    "openrouter": {"kind": "openai", "base_url": "https://openrouter.ai/api/v1", "model": ""},
+    "glm": {"kind": "openai", "base_url": "https://open.bigmodel.cn/api/paas/v4", "model": ""},
     "nara": {"kind": "openai", "base_url": "", "model": ""},
     "opencode": {"kind": "openai", "base_url": "", "model": ""},
     "custom": {"kind": "openai", "base_url": "", "model": ""},

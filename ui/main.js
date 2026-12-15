@@ -1073,23 +1073,24 @@ async function loadSettings() {
   } catch (e) { console.error(e); }
 }
 
-// AI provider presets → autofill kind/base/model on provider change.
+// Provider presets fill the endpoint only. Model names change often, so the user
+// types the model their own account supports.
 const AI_PRESETS = {
-  anthropic: { kind: 'anthropic', base: 'https://api.anthropic.com', model: 'claude-sonnet-5' },
-  openai: { kind: 'openai', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
-  deepseek: { kind: 'openai', base: 'https://api.deepseek.com', model: 'deepseek-chat' },
-  openrouter: { kind: 'openai', base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini' },
-  glm: { kind: 'openai', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
-  nara: { kind: 'openai', base: '', model: '' },
-  opencode: { kind: 'openai', base: '', model: '' },
-  custom: { kind: 'openai', base: '', model: '' },
+  anthropic: { kind: 'anthropic', base: 'https://api.anthropic.com' },
+  openai: { kind: 'openai', base: 'https://api.openai.com/v1' },
+  deepseek: { kind: 'openai', base: 'https://api.deepseek.com' },
+  openrouter: { kind: 'openai', base: 'https://openrouter.ai/api/v1' },
+  glm: { kind: 'openai', base: 'https://open.bigmodel.cn/api/paas/v4' },
+  nara: { kind: 'openai', base: '' },
+  opencode: { kind: 'openai', base: '' },
+  custom: { kind: 'openai', base: '' },
 };
 document.getElementById('set-ai-provider')?.addEventListener('change', (e) => {
   const p = AI_PRESETS[e.target.value];
   if (!p) return;
   document.getElementById('set-ai-kind').value = p.kind;
   if (p.base) document.getElementById('set-ai-base').value = p.base;
-  if (p.model) document.getElementById('set-ai-model').value = p.model;
+  document.getElementById('set-ai-model').value = '';
 });
 
 function aiPayload() {

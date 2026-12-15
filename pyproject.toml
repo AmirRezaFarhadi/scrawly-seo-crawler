@@ -97,5 +97,9 @@ ignore_missing_imports = true
 [tool.ruff.lint]
 ignore = [ "E501", "B904",]
 
+# Let a plain `pytest tests/` find the project root without an editable install.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
 [tool.hatch.build.targets.wheel]
 packages = [ "src/sentinelseo",]
