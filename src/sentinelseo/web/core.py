@@ -1650,7 +1650,7 @@ async def api_do_audit(*args: Any, **kwargs: Any) -> Any:
 
     import sentinelseo.web.api as api_mod
 
-    result = api_mod.do_audit(*args, **kwargs)
+    result: Any = api_mod.do_audit(*args, **kwargs)
     if inspect.isawaitable(result):
         return await result
     return result
