@@ -2,15 +2,6 @@
 
 All notable changes to Scrawly. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 1.0.0 - Public release (2026-12)
-
-- Published ready-to-install packages: Windows installer, Windows portable archive and Android APK.
-- Full bilingual interface in English and Persian with RTL layout, Persian digits and Jalali dates.
-- Bilingual documentation in `docs/en` and `docs/fa` with identical page names.
-- AI preset model names are empty so each user types the model their account supports.
-- Real interface screenshots in four states: English/Persian and light/dark themes.
-- `SHA256SUMS.txt` published with every Release.
-
 ## 1.1.0 — Scrawly Personal (2026-12)
 
 A full feature pass on the fork. Every item below is covered by tests where it can be.
@@ -43,6 +34,8 @@ A full feature pass on the fork. Every item below is covered by tests where it c
   a Capacitor Android client that talks to a secured server (never runs the engine).
 - **WS12 / WS-UI:** warm flat design tokens, no gradients/glow/emoji/hard-coded hex,
   Figtree + Vazirmatn fonts, WCAG contrast guard, security scan and dependency audit.
+- **Release packaging:** Windows installer, Windows portable archive and Android APK;
+  bilingual documentation and interface screenshots; `SHA256SUMS.txt` with every Release.
 
 ## 1.0.0 (2026-10)
 
