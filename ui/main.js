@@ -1,6 +1,10 @@
 import '@fontsource-variable/inter';
+// WS9: Persian font for RTL reports and interface. Loaded alongside Inter so
+// mixed Latin/Persian text renders correctly in both directions.
+import '@fontsource-variable/vazirmatn';
 import * as d3 from 'd3';
 import { createThemeToggle, initTheme } from './theme.js';
+import { initI18n, saveI18n, t } from './src/i18n.js';
 import { startApp, ownerKey, onCrawlFinished } from './edition.js';
 import { routeExternalLinks, openExternal, saveDownload } from './components/external.js';
 import { PROJECT } from './components/help-rail.js';
@@ -1350,10 +1354,47 @@ let _appBooted = false;
 function bootApp() {
   if (_appBooted) return;
   _appBooted = true;
+  initI18n();               // WS9: language + RTL before the views render
   loadClients();
   loadHome();
   loadSettings();
+  loadI18nSettings();
 }
+
+// WS9: language and display preferences are persisted by the engine API.
+async function loadI18nSettings() {
+  try {
+    const res = await fetch(`${API_BASE}/i18n`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const put = (id, value) => { const el = document.getElementById(id); if (el) el.value = value; };
+    const check = (id, value) => { const el = document.getElementById(id); if (el) el.checked = !!value; };
+    put('set-language', data.preference || 'auto');
+    check('set-persian-digits', data.persian_digits);
+    check('set-jalali-dates', data.jalali_dates);
+    check('set-offline', data.offline_mode);
+    put('set-proxy-url', data.proxy_url || '');
+  } catch (e) { console.error(e); }
+}
+
+document.getElementById('settings-btn-language-save')?.addEventListener('click', async () => {
+  const btn = document.getElementById('settings-btn-language-save');
+  if (btn) btn.disabled = true;
+  try {
+    await saveI18n({
+      language: document.getElementById('set-language')?.value || 'auto',
+      persian_digits: !!document.getElementById('set-persian-digits')?.checked,
+      jalali_dates: !!document.getElementById('set-jalali-dates')?.checked,
+      offline_mode: !!document.getElementById('set-offline')?.checked,
+      proxy_url: document.getElementById('set-proxy-url')?.value.trim() || '',
+    });
+    toast.show(t('settings.saved'), 'success');
+  } catch (e) {
+    toast.show(t('network.offline'), 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
 
 // Start the app for this edition (see edition.js).
 startApp(bootApp);

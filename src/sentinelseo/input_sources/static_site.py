@@ -434,7 +434,9 @@ def audit_directory(
     if verify_external and external_urls:
         import httpx
 
-        with httpx.Client(follow_redirects=True, timeout=5.0) as client:
+        from sentinelseo.net import httpx_kwargs
+
+        with httpx.Client(follow_redirects=True, timeout=5.0, **httpx_kwargs()) as client:
             for url in sorted(external_urls)[:max_external]:
                 try:
                     r = client.head(url)

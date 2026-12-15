@@ -83,6 +83,10 @@ def check_for_update(current: str | None = None) -> dict[str, Any] | None:
     info when it is newer than the installed version, otherwise None. Never
     downloads anything."""
     cur = current or current_version()
+    from sentinelseo.net import offline_mode
+
+    if offline_mode():
+        return None
     data = _get_json(
         f"https://api.github.com/repos/{update_repo()}/releases/latest"
     )

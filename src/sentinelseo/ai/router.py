@@ -363,7 +363,9 @@ def _is_retryable(exc: BaseException) -> bool:
 
 def _http_kwargs(provider: dict[str, Any], cfg: dict[str, Any], timeout: float) -> dict[str, Any]:
     kwargs: dict[str, Any] = {"timeout": timeout}
-    proxy = (cfg.get("proxy") or os.getenv("SCRAWLY_AI_PROXY") or "").strip()
+    from sentinelseo.net import proxy_url as _global_proxy_url
+
+    proxy = (cfg.get("proxy") or _global_proxy_url() or os.getenv("SCRAWLY_AI_PROXY") or "").strip()
     if proxy:
         kwargs["proxy"] = proxy
     return kwargs

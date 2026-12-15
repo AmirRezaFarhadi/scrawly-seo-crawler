@@ -136,6 +136,8 @@ class WordPressRestClient:
         verify: bool = True,
         client: httpx.Client | None = None,
     ) -> None:
+        from sentinelseo.net import proxy_url
+
         self.site_url = site_url.rstrip("/")
         self.username = username
         auth = (username, app_password) if username else None
@@ -145,6 +147,7 @@ class WordPressRestClient:
             timeout=timeout,
             verify=verify,
             follow_redirects=True,
+            proxy=proxy_url() or None,
             headers={"User-Agent": "ScrawlyBot/1.0", "Accept": "application/json"},
         )
 

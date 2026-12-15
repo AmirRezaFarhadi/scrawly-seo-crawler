@@ -94,7 +94,7 @@ troubleshooting: **[docs/DESKTOP.md](docs/DESKTOP.md)**.
 
 ## What Scrawly Personal checks
 
-Scrawly Personal runs **250 checks** grouped into 23 areas, and every one of them is
+Scrawly Personal runs **254 checks** grouped into 23 areas, and every one of them is
 implemented against real page or site data. Every finding comes with why it matters,
 how to fix it, and the exact pages affected.
 
@@ -115,7 +115,7 @@ how to fix it, and the exact pages affected.
 | **And more** | hreflang, XML sitemaps, security and TLS, mobile, JavaScript rendering, pagination, WordPress specifics |
 
 The full catalogue, with severity and fix tier for every check, is in
-[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) (250 checks, none deferred).
+[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) (254 checks, none deferred).
 
 <p align="center">
   <img src="site/images/scrawly-250-technical-seo-checks-impact-matrix.png" width="900" alt="Scrawly 250+ Technical SEO Checks Impact Matrix">
@@ -247,6 +247,7 @@ Scrawly Personal is maintained by Amir Reza Farhadi as a fork of Scrawly, create
 - [docs/MCP.md](docs/MCP.md): use your audits from AI assistants (MCP)
 - [docs/CLI.md](docs/CLI.md): terminal commands, baseline gating and the GitHub Action
 - [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): Windows installer and browser modes
+- [docs/I18N.md](docs/I18N.md): Persian, RTL, offline mode and proxy setup
 - [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): the full check catalogue
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
 

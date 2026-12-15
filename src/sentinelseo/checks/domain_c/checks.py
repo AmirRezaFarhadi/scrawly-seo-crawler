@@ -3,6 +3,7 @@ from typing import Optional
 from urllib.parse import urljoin, urlparse, urlsplit, urlunsplit
 
 from sentinelseo.checks.registry import CheckSpec, CrawlContext, Finding, register
+from sentinelseo.i18n.persian import is_persian, normalize_persian_url
 
 
 def norm_url(base: str, href: str) -> str:
@@ -347,3 +348,141 @@ def check_C11(ctx: CrawlContext) -> Optional[Finding]:
                 recommended_fix="Use self-referential canonicals on paginated URLs.",
             )
     return None
+
+
+# --- WS9: Persian / RTL URL handling --------------------------------------- #
+def _persian_path(url: str) -> str:
+    from urllib.parse import unquote, urlsplit
+
+    return unquote(urlsplit(url or "").path)
+
+
+@register(
+    CheckSpec(
+        check_id="C12",
+        domain="Canonicalization",
+        title="Mixed encoded and decoded Persian URL slug",
+        description="The URL mixes raw Persian letters with percent-encoded Persian in one path.",
+        why_it_matters="Two spellings of the same slug split ranking signals and break canonical agreement.",
+        default_severity="Medium",
+        fix_tier="REVIEW",
+        data_source="C",
+        fix_template=None,
+    )
+)
+def check_C12(ctx: CrawlContext) -> Optional[Finding]:
+    from urllib.parse import urlsplit
+
+    raw_path = urlsplit(ctx.url or "").path
+    decoded = _persian_path(ctx.url)
+    if not is_persian(decoded):
+        return None
+    has_encoded = "%" in raw_path and decoded != raw_path and is_persian(raw_path)
+    if not has_encoded:
+        return None
+    return Finding(
+        check_id="C12",
+        severity="Medium",
+        tier="REVIEW",
+        affected_urls=[ctx.url],
+        wp_object_map={},
+        evidence={"raw_path": raw_path, "decoded_path": decoded},
+        why_it_matters="Two spellings of the same slug split ranking signals.",
+        recommended_fix="Use one consistent percent-encoding for Persian slugs everywhere.",
+    )
+
+
+@register(
+    CheckSpec(
+        check_id="C13",
+        domain="Canonicalization",
+        title="Canonical uses different Persian encoding",
+        description="The canonical URL points to the same page but spells Persian characters differently.",
+        why_it_matters="Search engines can treat encoded and decoded forms as different URLs.",
+        default_severity="Medium",
+        fix_tier="AUTO",
+        data_source="C",
+        fix_template=None,
+    )
+)
+def check_C13(ctx: CrawlContext) -> Optional[Finding]:
+    canonical = _canon_target(ctx)
+    if not canonical or canonical == ctx.url:
+        return None
+    if normalize_persian_url(canonical) != normalize_persian_url(ctx.url):
+        return None
+    if not (is_persian(_persian_path(ctx.url)) or is_persian(_persian_path(canonical))):
+        return None
+    return Finding(
+        check_id="C13",
+        severity="Medium",
+        tier="AUTO",
+        affected_urls=[ctx.url],
+        wp_object_map={},
+        evidence={"url": ctx.url, "canonical": canonical},
+        why_it_matters="Encoded and decoded Persian URLs can be indexed as duplicates.",
+        recommended_fix="Make the canonical byte-for-byte identical to the preferred URL form.",
+    )
+
+
+@register(
+    CheckSpec(
+        check_id="C14",
+        domain="Canonicalization",
+        title="Arabic ya/kaf variant in Persian URL",
+        description="A Persian URL uses Arabic ي/ى/ك instead of Persian ی/ک.",
+        why_it_matters="Variant spellings create duplicate URLs and broken internal links.",
+        default_severity="Low",
+        fix_tier="REVIEW",
+        data_source="C",
+        fix_template=None,
+    )
+)
+def check_C14(ctx: CrawlContext) -> Optional[Finding]:
+    decoded = _persian_path(ctx.url)
+    variants = sorted(set(decoded) & set("يىك"))
+    if not variants:
+        return None
+    return Finding(
+        check_id="C14",
+        severity="Low",
+        tier="REVIEW",
+        affected_urls=[ctx.url],
+        wp_object_map={},
+        evidence={"characters": variants, "decoded_path": decoded},
+        why_it_matters="Ya/kaf variants split the same page into multiple URLs.",
+        recommended_fix="Redirect the variant to a URL using Persian ی and ک, and update internal links.",
+    )
+
+
+@register(
+    CheckSpec(
+        check_id="C15",
+        domain="Canonicalization",
+        title="Persian digits in URL",
+        description="The URL path or query contains Persian/Arabic-Indic digits.",
+        why_it_matters="Digit sets in URLs cause duplicate paths and encoding inconsistencies.",
+        default_severity="Low",
+        fix_tier="REVIEW",
+        data_source="C",
+        fix_template=None,
+    )
+)
+def check_C15(ctx: CrawlContext) -> Optional[Finding]:
+    from urllib.parse import unquote, urlsplit
+
+    parts = urlsplit(ctx.url or "")
+    decoded = unquote(parts.path) + ("?" + unquote(parts.query) if parts.query else "")
+    digits = sorted({c for c in decoded if c in "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"})
+    if not digits:
+        return None
+    return Finding(
+        check_id="C15",
+        severity="Low",
+        tier="REVIEW",
+        affected_urls=[ctx.url],
+        wp_object_map={},
+        evidence={"digits": digits},
+        why_it_matters="Mixed digit sets create duplicate URLs and messy analytics.",
+        recommended_fix="Use ASCII digits in URL slugs and redirect the old form.",
+    )

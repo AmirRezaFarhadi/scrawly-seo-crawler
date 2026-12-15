@@ -1,4 +1,4 @@
-total: 250
+total: 254
 checks:
 - check_id: A01
   domain: Crawlability & Indexability
@@ -359,6 +359,42 @@ checks:
   description: 'Detects: Paginated page 2+ canonicalized to page 1 (anti-pattern)'
   why_it_matters: Google drops component pages
   default_severity: Medium
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: C12
+  domain: Canonicalization
+  title: Mixed encoded and decoded Persian URL slug
+  description: The URL mixes raw Persian letters with percent-encoded Persian in one path.
+  why_it_matters: Two spellings of the same slug split ranking signals and break canonical agreement.
+  default_severity: Medium
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: C13
+  domain: Canonicalization
+  title: Canonical uses different Persian encoding
+  description: The canonical URL points to the same page but spells Persian characters differently.
+  why_it_matters: Search engines can treat encoded and decoded forms as different URLs.
+  default_severity: Medium
+  fix_tier: AUTO
+  data_source: C
+  fix_template: null
+- check_id: C14
+  domain: Canonicalization
+  title: Arabic ya/kaf variant in Persian URL
+  description: A Persian URL uses Arabic ي/ى/ك instead of Persian ی/ک.
+  why_it_matters: Variant spellings create duplicate URLs and broken internal links.
+  default_severity: Low
+  fix_tier: REVIEW
+  data_source: C
+  fix_template: null
+- check_id: C15
+  domain: Canonicalization
+  title: Persian digits in URL
+  description: The URL path or query contains Persian/Arabic-Indic digits.
+  why_it_matters: Digit sets in URLs cause duplicate paths and encoding inconsistencies.
+  default_severity: Low
   fix_tier: REVIEW
   data_source: C
   fix_template: null

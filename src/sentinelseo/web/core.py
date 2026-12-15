@@ -617,6 +617,17 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
     exclude_patterns = config.get("exclude_patterns", "")
     max_pages = config.get("max_pages", 500)
 
+    # WS9: offline mode skips every hosted enrichment (PageSpeed, Search Console,
+    # GA4, hosted spelling) and any update check. Local checks still run.
+    from sentinelseo import net as _net
+
+    if _net.offline_mode():
+        config = {
+            **config,
+            "psi_enrich": False, "gsc_enrich": False,
+            "ga4_enrich": False, "spelling_enrich": False,
+        }
+
     db = None
     try:
         crawler = Crawler(
@@ -772,8 +783,18 @@ async def do_audit(crawl_id: int, target_url: str, config: dict[str, Any],
             ga4_by_url = await asyncio.to_thread(_ga4)
 
         # Spelling & grammar (Pattern I) over the content-area text — opt-in.
+        # WS9: hosted LanguageTool does not support Persian well enough, so the
+        # whole feature is off for fa and the reason is surfaced in the status.
+        from sentinelseo.i18n.catalogue import resolve_language as _resolve_language
+
+        _fa_spelling_off = _resolve_language(_load_settings().get("language")) == "fa"
+        if _fa_spelling_off:
+            active_tasks[crawl_id]["spelling_error"] = (
+                "Hosted spelling is off for Persian (LanguageTool support is "
+                "insufficient); use English or another supported language."
+            )
         spelling_by_url: dict[str, list[dict[str, Any]]] = {}
-        if config.get("spelling_enrich"):
+        if config.get("spelling_enrich") and not _fa_spelling_off:
             from sentinelseo.enrichment import spelling as _sp
 
             mode = "local" if _sp.java_available() else "public"
@@ -1108,6 +1129,12 @@ DEFAULT_CRAWL_SETTINGS: dict[str, Any] = {
     "report_brand_color": "#6366f1",
     "report_brand_logo": "",
     "report_brand_contact": "",
+    # WS9: display language (auto = OS locale), number/date style and network mode.
+    "language": "auto",
+    "persian_digits": False,
+    "jalali_dates": False,
+    "offline_mode": False,
+    "proxy_url": "",
 }
 
 def _load_settings() -> dict[str, Any]:

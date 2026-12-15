@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +16,17 @@
             document.documentElement.setAttribute('data-theme', t);
           }
         } catch (e) { /* private mode / disabled storage - fall back to OS */ }
+      })();
+      // WS9 language guard: set direction before first paint (no RTL flash).
+      (function () {
+        try {
+          var lang = localStorage.getItem('scrawly-lang') || '';
+          if (lang === 'fa' || lang === 'en') {
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('data-language', lang);
+          }
+        } catch (e) { /* private mode */ }
       })();
     </script>
     <!-- Design tokens FIRST - every other stylesheet consumes them. -->
@@ -42,6 +53,8 @@
     <link rel="stylesheet" href="/components/issues-view.css">
     <link rel="stylesheet" href="/components/settings.css">
     <link rel="stylesheet" href="/components/help-rail.css">
+    <!-- WS9: RTL logical-property overrides load last so they win. -->
+    <link rel="stylesheet" href="/styles/rtl.css">
   </head>
   <body>
     <div class="app-container">
@@ -66,15 +79,15 @@
           </svg>
         </div>
         <!-- Projects -->
-        <div class="nav-icon active" title="Projects" id="nav-btn-projects">
+        <div class="nav-icon active" title="Projects" data-i18n-title="nav.projects" id="nav-btn-projects">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
         </div>
         <!-- Configuration -->
-        <div class="nav-icon" title="Configuration" id="nav-btn-config">
+        <div class="nav-icon" title="Configuration" data-i18n-title="nav.config" id="nav-btn-config">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
         </div>
         <!-- Settings -->
-        <div class="nav-icon" title="Settings" id="nav-btn-settings" style="margin-top: auto;">
+        <div class="nav-icon" title="Settings" data-i18n-title="nav.settings" id="nav-btn-settings" style="margin-top: auto;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </div>
       </nav>
@@ -88,11 +101,11 @@
             <span class="pn-project" id="active-project-name">Select a Project</span>
           </div>
           <div class="pn-tabs">
-            <div class="tab active" data-target="view-dashboard">Dashboard</div>
-            <div class="tab" data-target="view-explorer">Site Explorer</div>
+            <div class="tab active" data-target="view-dashboard" data-i18n="nav.dashboard">Dashboard</div>
+            <div class="tab" data-target="view-explorer" data-i18n="nav.explorer">Site Explorer</div>
             <div class="tab" data-target="view-resources">Resources</div>
             <div class="tab" data-target="view-serp">Titles</div>
-            <div class="tab" data-target="view-issues">Issues &amp; Audits</div>
+            <div class="tab" data-target="view-issues" data-i18n="nav.issues">Issues &amp; Audits</div>
             <div class="tab" data-target="view-agentic">Agentic</div>
             <div class="tab" data-target="view-visuals">Visualizations</div>
             <div class="tab" data-target="view-compare">Compare</div>
@@ -324,6 +337,43 @@
                 <h1>Settings</h1>
                 <p class="settings-sub">App-wide connections, keys and report branding. Crawl behavior - depth, rendering, URL rules, extraction - lives in <a href="#" id="settings-link-config">Configuration profiles</a>.</p>
               </header>
+
+              <!-- Language and display (WS9) -->
+              <div class="card settings-card" id="settings-card-language">
+                <div class="settings-card-head">
+                  <h3 data-i18n="settings.display">Language and display</h3>
+                  <span class="settings-card-desc" data-i18n="settings.display.hint">Persian is a first-class language. URLs and numbers keep their Latin direction.</span>
+                </div>
+                <div class="settings-grid">
+                  <label class="field">
+                    <span class="field-label" data-i18n="settings.language">Language</span>
+                    <select id="set-language" class="field-ctl">
+                      <option value="auto" data-i18n="settings.language.auto">Auto (system)</option>
+                      <option value="en" data-i18n="settings.language.en">English</option>
+                      <option value="fa" data-i18n="settings.language.fa">فارسی</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label" data-i18n="settings.persian_digits">Persian digits</span>
+                    <input type="checkbox" id="set-persian-digits">
+                  </label>
+                  <label class="field">
+                    <span class="field-label" data-i18n="settings.jalali_dates">Jalali dates</span>
+                    <input type="checkbox" id="set-jalali-dates">
+                  </label>
+                  <label class="field">
+                    <span class="field-label" data-i18n="settings.offline">Offline mode</span>
+                    <input type="checkbox" id="set-offline">
+                  </label>
+                  <label class="field">
+                    <span class="field-label" data-i18n="settings.proxy">Proxy URL</span>
+                    <input type="text" id="set-proxy-url" class="field-ctl" placeholder="http://127.0.0.1:8080" dir="ltr">
+                  </label>
+                </div>
+                <div class="settings-actions">
+                  <button type="button" class="btn primary" id="settings-btn-language-save" data-i18n="settings.save">Save language settings</button>
+                </div>
+              </div>
 
               <!-- AI provider -->
               <div class="card settings-card">

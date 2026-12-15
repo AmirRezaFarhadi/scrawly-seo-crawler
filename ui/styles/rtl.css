@@ -1,0 +1,79 @@
+/* WS9: RTL and Persian typography. Loaded after all component styles.
+   Layout uses logical properties so the same rules work in LTR and RTL. */
+:root[dir="rtl"] {
+  --font-sans: 'Vazirmatn Variable', 'Vazirmatn', 'Noto Sans Persian', Tahoma, sans-serif;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-sans);
+  text-align: right;
+}
+
+[dir="rtl"] .app-container {
+  flex-direction: row-reverse;
+}
+
+/* The icon rail moves to the right; use logical borders/properties everywhere. */
+[dir="rtl"] .global-nav {
+  border-right: 0;
+  border-inline-start: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .project-view,
+[dir="rtl"] .view-section,
+[dir="rtl"] .settings-page {
+  margin-inline-start: 0;
+  margin-inline-end: 0;
+}
+
+[dir="rtl"] .project-nav,
+[dir="rtl"] .settings-actions,
+[dir="rtl"] .card-head,
+[dir="rtl"] .chart-head {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] [class*="drawer"],
+[dir="rtl"] .dialog {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+/* Directional icons are mirrored; data/content icons are not. */
+[dir="rtl"] svg.arrow,
+[dir="rtl"] svg.chevron,
+[dir="rtl"] .breadcrumb-arrow,
+[dir="rtl"] [data-dir-icon] {
+  transform: scaleX(-1);
+}
+
+/* Numbers, URLs, code and mixed Latin fragments keep their natural direction. */
+[dir="rtl"] .mono,
+[dir="rtl"] code,
+[dir="rtl"] pre,
+[dir="rtl"] input[type="url"],
+[dir="rtl"] .url,
+[dir="rtl"] .address,
+[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+[dir="rtl"] bdi,
+[dir="rtl"] [dir="auto"] {
+  unicode-bidi: isolate;
+}
+
+/* Compact screens (390 px) work in both directions. */
+@media (max-width: 480px) {
+  .app-container { height: 100dvh; }
+  .global-nav { width: 54px; }
+  .global-nav .nav-icon { width: 36px; height: 36px; }
+  .project-nav { flex-wrap: wrap; gap: var(--space-1, 6px); }
+  .pn-tabs { overflow-x: auto; }
+  .settings-grid, .settings-page { grid-template-columns: 1fr !important; min-width: 0; }
+  .card, .settings-card { padding: var(--space-2, 12px); }
+  [dir="rtl"] .settings-grid > .field { text-align: right; }
+  .data-grid { overflow-x: auto; }
+}

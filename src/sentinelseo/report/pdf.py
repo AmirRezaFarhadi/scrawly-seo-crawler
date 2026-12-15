@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import asyncio
 
-from playwright.async_api import async_playwright
+import playwright.async_api as pa
 
 from sentinelseo.crawl.browser import launch_chromium
 
 
 async def html_to_pdf(html: str) -> bytes:
-    async with async_playwright() as pw:
+    # Resolve the entry point at call time so test doubles and alternate
+    # backends can replace it even when this module was imported earlier.
+    async with pa.async_playwright() as pw:
         browser = await launch_chromium(pw)
         try:
             page = await browser.new_page()
