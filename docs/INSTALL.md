@@ -1,34 +1,54 @@
-# Install and first audit
+# Install Scrawly Personal
 
 Scrawly Personal runs locally: the Python engine, the interface and your audit data
-stay on your computer. No account or sign-up is required.
+stay on your computer. No account or sign-up is required. Pre-built installer
+downloads are temporarily unavailable while GitHub Actions access is under review.
 
-## Install
+There is currently no official Windows installer, portable archive or Android APK
+published for this fork. The download section in the README is preserved in a hidden
+comment so it can be restored after a verified Release is available.
 
-One-line installers:
+## Install from source
 
-```bash
-# macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/AmirRezaFarhadi/scrawly-seo-crawler/main/install.sh | bash
-```
-
-```powershell
-# Windows (PowerShell)
-irm https://raw.githubusercontent.com/AmirRezaFarhadi/scrawly-seo-crawler/main/install.ps1 | iex
-```
-
-Or build from source (Python 3.11+, Node 20+):
+Use Python 3.11+ and Node 20+.
 
 ```bash
 git clone https://github.com/AmirRezaFarhadi/scrawly-seo-crawler.git
 cd scrawly-seo-crawler
 python -m venv .venv
-.venv/bin/pip install -e ".[dev,desktop]"
+.venv/bin/pip install -e "[dev,desktop]"
 npm --prefix ui ci && npm --prefix ui run build
 scrawly
 ```
 
-Windows uses `.venv\Scripts\pip.exe` and `.venv\Scripts\scrawly.exe`.
+On Windows PowerShell, activate the environment and use the Windows paths:
+
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+python -m pip install --upgrade pip
+pip install -e ".[dev,desktop]"
+npm --prefix ui ci
+npm --prefix ui run build
+scrawly
+```
+
+The one-line installer scripts remain in the repository for later use, but they are
+not presented as a published binary download while Actions access is restricted.
+
+## Future Release packages
+
+This section documents the filenames that will be used after a verified Release is
+published. It is not a download link today.
+
+- Windows installer: `Scrawly-Personal-Setup-1.1.0.exe`
+- Windows portable archive: `Scrawly-Personal-1.1.0-windows-portable.zip`
+- Android client: `Scrawly-Personal-1.1.0.apk`
+- Checksums: `SHA256SUMS.txt`
+
+The Android app is only a client. The Python engine cannot run on a phone, so it must
+connect to a Scrawly server running in server mode. Verify the SHA256 checksum before
+running any future package.
 
 ## First audit
 
