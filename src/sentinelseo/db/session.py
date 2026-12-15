@@ -8,7 +8,11 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 DB_PATH = os.getenv("SCRAWLY_DB_PATH", "scrawly.db")
-DATABASE_URL = f"sqlite:///{DB_PATH}"
+# WS10: SQLite is the local default; server deployments can set DATABASE_URL to
+# PostgreSQL (psycopg driver) or another SQLAlchemy URL. The migration module
+# reconciles the schema for both.
+DATABASE_URL = (os.getenv("DATABASE_URL") or "").strip() or f"sqlite:///{DB_PATH}"
+IS_POSTGRES = DATABASE_URL.startswith(("postgres://", "postgresql://"))
 
 # Base (shared) engine. Used for anonymous work (the public-audit window) and as
 # the schema template. AUTHENTICATED requests are routed to a per-workspace
@@ -37,7 +41,9 @@ def _owner_db_path(safe: str) -> str:
 
 def _maker_for(owner: str) -> Any:
     safe = _safe_owner(owner)
-    if not safe:
+    if not safe or IS_POSTGRES:
+        # Postgres server mode uses one database behind token auth; per-owner
+        # SQLite files are a desktop-mode feature.
         return _base_maker
     maker = _owner_makers.get(safe)
     if maker is None:

@@ -64,6 +64,9 @@ def is_newer(remote: str, current: str) -> bool:
 
 
 def _get_json(url: str, timeout: float = 15.0) -> dict[str, Any] | None:
+    from sentinelseo.server.security import validate_target
+
+    validate_target(url)  # WS10: refuse metadata/private targets in server mode
     req = urllib.request.Request(url, headers={
         "Accept": "application/vnd.github+json",
         "User-Agent": "scrawly-personal-updater",

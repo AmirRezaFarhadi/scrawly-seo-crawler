@@ -248,6 +248,7 @@ Scrawly Personal is maintained by Amir Reza Farhadi as a fork of Scrawly, create
 - [docs/CLI.md](docs/CLI.md): terminal commands, baseline gating and the GitHub Action
 - [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): Windows installer and browser modes
 - [docs/I18N.md](docs/I18N.md): Persian, RTL, offline mode and proxy setup
+- [docs/SERVER.md](docs/SERVER.md): remote server mode, tokens and SSRF protection
 - [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): the full check catalogue
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
 

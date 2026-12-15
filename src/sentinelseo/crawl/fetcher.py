@@ -1233,8 +1233,11 @@ class Crawler:
                 else:
                     self.telemetry["authenticated"] = False
 
+            from sentinelseo.server.security import client_kwargs as _ssrf_client_kwargs
+
             async with httpx.AsyncClient(
-                headers=headers, verify=False, max_redirects=self.max_redirects
+                headers=headers, verify=False, max_redirects=self.max_redirects,
+                **_ssrf_client_kwargs(),
             ) as client:
                 # Probe AI access matrix
                 await self.probe_ai_access(client, start_url)

@@ -410,8 +410,13 @@ def _post_provider(
     json_mode: bool = False, tools: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], tuple[int, int]]:
     kind = str(provider.get("kind") or "openai")
+    endpoint = _endpoint(provider)
+    if os.environ.get("SCRAWLY_SERVER_MODE", "").strip().lower() in ("1", "true", "yes", "on"):
+        from sentinelseo.server.security import validate_target
+
+        validate_target(endpoint)  # WS10: no private/metadata LLM endpoints in server mode
     headers = _provider_headers(provider, key)
-    url = _endpoint(provider)
+    url = endpoint
     if kind == "anthropic":
         sys_text = system + ("\n\nReturn only valid JSON." if json_mode else "")
         payload: dict[str, Any] = {

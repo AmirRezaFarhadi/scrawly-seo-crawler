@@ -435,8 +435,12 @@ def audit_directory(
         import httpx
 
         from sentinelseo.net import httpx_kwargs
+        from sentinelseo.server.security import client_kwargs as _ssrf_client_kwargs
 
-        with httpx.Client(follow_redirects=True, timeout=5.0, **httpx_kwargs()) as client:
+        with httpx.Client(
+            follow_redirects=True, timeout=5.0,
+            **httpx_kwargs(), **_ssrf_client_kwargs(),
+        ) as client:
             for url in sorted(external_urls)[:max_external]:
                 try:
                     r = client.head(url)

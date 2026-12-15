@@ -61,6 +61,51 @@ def _request_blocked(method: str, host_header: str, origin: str) -> bool:
     origin_host = (urlparse(origin).hostname or "").lower()   # "null" -> ""
     return origin_host not in allowed
 
+class _ServerAuthMiddleware:
+    """Bearer-token auth + per-token rate limit, active only in server mode."""
+
+    _PUBLIC = ("/api/server/login", "/api/edition", "/api/server/status")
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
+        if scope.get("type") == "http" and self._needs_auth(scope):
+            from sentinelseo.db.session import SessionLocal
+            from sentinelseo.server import auth
+
+            headers = dict(scope.get("headers") or [])
+            token = auth.bearer_token(headers)
+            db = SessionLocal()
+            try:
+                valid = bool(token and auth.token_record(db, token) is not None)
+            finally:
+                db.close()
+            if not valid:
+                await self._deny(send, 401, {"detail": "Bearer token required"})
+                return
+            if auth.rate_limited(token):
+                await self._deny(send, 429, {"detail": "Rate limit exceeded"})
+                return
+        await self.app(scope, receive, send)
+
+    def _needs_auth(self, scope: Any) -> bool:
+        from sentinelseo.server.security import server_mode
+
+        if not server_mode():
+            return False
+        path = str(scope.get("path") or "")
+        return path.startswith("/api/") and not any(path.startswith(p) for p in self._PUBLIC)
+
+    async def _deny(self, send: Any, status: int, body: dict[str, Any]) -> None:
+        payload = json.dumps(body).encode()
+        await send({
+            "type": "http.response.start", "status": status,
+            "headers": [(b"content-type", b"application/json")],
+        })
+        await send({"type": "http.response.body", "body": payload})
+
+
 class _LocalOnlyMiddleware:
     """Refuse requests that don't come from this machine's own app window."""
 
@@ -68,7 +113,9 @@ class _LocalOnlyMiddleware:
         self.app = app
 
     async def __call__(self, scope: Any, receive: Any, send: Any) -> None:
-        if scope.get("type") == "http":
+        from sentinelseo.server.security import server_mode
+
+        if scope.get("type") == "http" and not server_mode():
             headers = dict(scope.get("headers") or [])
             host = headers.get(b"host", b"").decode("latin-1")
             origin = headers.get(b"origin", b"").decode("latin-1")
@@ -90,4 +137,5 @@ def configure_middleware(app: Any) -> None:
     if dev_origins:
         app.add_middleware(CORSMiddleware, allow_origins=dev_origins,
                            allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
+    app.add_middleware(_ServerAuthMiddleware)
     app.add_middleware(_LocalOnlyMiddleware)   # added last = runs first

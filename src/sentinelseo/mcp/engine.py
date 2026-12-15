@@ -420,8 +420,11 @@ def audit_url(url: str) -> dict[str, Any]:
         "Accept": "text/html,application/xhtml+xml",
     }
     try:
+        from sentinelseo.server.security import client_kwargs as _ssrf_client_kwargs
+
         with httpx.Client(
-            follow_redirects=True, timeout=20.0, headers=headers, verify=False
+            follow_redirects=True, timeout=20.0, headers=headers, verify=False,
+            **_ssrf_client_kwargs(),
         ) as client:
             resp = client.get(target)
     except httpx.HTTPError as exc:
