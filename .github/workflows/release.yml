@@ -1,0 +1,145 @@
+name: release
+
+# Builds the Windows installer, the Windows portable archive and the Android APK,
+# writes SHA256SUMS.txt and publishes a single GitHub Release for a v* tag.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[desktop,packaging-windows]"
+          npm --prefix ui ci
+
+      - name: Put Inno Setup on PATH
+        shell: powershell
+        run: |
+          $inno = "C:\Program Files (x86)\Inno Setup 6"
+          if (Test-Path $inno) { echo "$inno" >> $env:GITHUB_PATH }
+
+      - name: Build app, portable zip and installer
+        shell: powershell
+        run: python scripts/build_windows.py
+
+      - name: Smoke test built app
+        shell: powershell
+        run: |
+          & ".\dist\Scrawly\Scrawly.exe" --smoke
+          if ($LASTEXITCODE -ne 0) { throw "Built app smoke test failed ($LASTEXITCODE)" }
+
+      - name: Upload Windows files
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-files
+          path: |
+            dist/installer/*.exe
+            dist/*-windows-portable.zip
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install client dependencies
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+          npm --prefix mobile ci
+
+      - name: Prepare Capacitor web assets and Android project
+        working-directory: mobile
+        run: |
+          node src/build.js
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Configure release signing from secrets
+        working-directory: mobile
+        env:
+          SCRAWLY_KEYSTORE_B64: ${{ secrets.SCRAWLY_ANDROID_KEYSTORE_B64 }}
+          SCRAWLY_KEYSTORE_PASSWORD: ${{ secrets.SCRAWLY_ANDROID_KEYSTORE_PASSWORD }}
+          SCRAWLY_KEY_ALIAS: ${{ secrets.SCRAWLY_ANDROID_KEY_ALIAS }}
+          SCRAWLY_KEY_PASSWORD: ${{ secrets.SCRAWLY_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$SCRAWLY_KEYSTORE_B64" ]; then
+            echo "$SCRAWLY_KEYSTORE_B64" | base64 -d > android/app/scrawly-release.jks
+            node src/sign_android.js
+          else
+            echo "No signing secret configured: producing an unsigned APK for testing."
+          fi
+
+      - name: Build APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release-files
+          path: mobile/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Rename files and write SHA256SUMS.txt
+        run: |
+          mkdir -p out
+          version="${GITHUB_REF_NAME#v}"
+          exe=$(find release-files -name '*.exe' | head -1)
+          zip=$(find release-files -name '*-windows-portable.zip' | head -1)
+          apk=$(find release-files -name '*.apk' | head -1)
+          cp "$exe" "out/Scrawly-Personal-Setup-${version}.exe"
+          cp "$zip" "out/Scrawly-Personal-${version}-windows-portable.zip"
+          cp "$apk" "out/Scrawly-Personal-${version}.apk"
+          cd out
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: out/*

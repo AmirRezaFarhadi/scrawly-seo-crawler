@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = "1.1.0"
 
 
 def repo_root() -> Path:
@@ -75,6 +76,18 @@ def _commands(root: Path, bundle_chromium: bool, with_installer: bool) -> list[l
     return commands
 
 
+def _portable_zip(app: Path, version: str) -> Path:
+    """Zip the one-folder app as Scrawly-Personal-<version>-windows-portable.zip."""
+    import zipfile
+
+    out = app.parent / f"Scrawly-Personal-{version}-windows-portable.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
+        for item in app.rglob("*"):
+            if item.is_file():
+                zf.write(item, item.relative_to(app.parent))
+    return out
+
+
 def _run(command: list[str], env: dict[str, str]) -> None:
     print("[build-windows] " + " ".join(command), flush=True)
     subprocess.run(command, cwd=str(ROOT), env=env, check=True)
@@ -105,7 +118,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         "browser_mode": "bundled" if args.bundle_chromium else "download-on-first-run",
     }
     if with_installer:
-        out["installer"] = str(ROOT / "dist" / "installer" / "Scrawly-Setup-1.1.0.exe")
+        out["installer"] = str(ROOT / "dist" / "installer" / f"Scrawly-Setup-{VERSION}.exe")
     if args.dry_run:
         out["dry_run"] = True
     return out
