@@ -12,3 +12,7 @@ Install `Scrawly-Personal-1.0.0.apk`. The Android app is only a client. The Pyth
 
 ## Screenshots
 Real interface screenshots are in `docs/screenshots/<language>/<theme>/`.
+
+## Build status
+
+Files are built by the `release` workflow on a v* tag. If a build or signing step did not run, the Release notes say so. The Android APK is a client only and needs a server running Scrawly in server mode.
