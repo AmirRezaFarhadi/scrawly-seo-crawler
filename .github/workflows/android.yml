@@ -1,0 +1,74 @@
+name: android-client
+
+# WS11 Android: build the Capacitor client that TALKS to a secured WS10 server.
+# The Python engine cannot run on a phone. This workflow never publishes to a
+# store and never commits a keystore: signing material comes from secrets.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install client dependencies
+        run: |
+          npm --prefix ui ci
+          npm --prefix ui run build
+          npm --prefix mobile ci
+
+      - name: Prepare Capacitor web assets and Android project
+        working-directory: mobile
+        run: |
+          node src/build.js
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Configure release signing from secrets
+        working-directory: mobile
+        env:
+          SCRAWLY_KEYSTORE_B64: ${{ secrets.SCRAWLY_ANDROID_KEYSTORE_B64 }}
+          SCRAWLY_KEYSTORE_PASSWORD: ${{ secrets.SCRAWLY_ANDROID_KEYSTORE_PASSWORD }}
+          SCRAWLY_KEY_ALIAS: ${{ secrets.SCRAWLY_ANDROID_KEY_ALIAS }}
+          SCRAWLY_KEY_PASSWORD: ${{ secrets.SCRAWLY_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$SCRAWLY_KEYSTORE_B64" ]; then
+            echo "$SCRAWLY_KEYSTORE_B64" | base64 -d > android/app/scrawly-release.jks
+            node src/sign_android.js
+          else
+            echo "No signing secret configured: producing an unsigned APK for testing."
+          fi
+
+      - name: Build APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrawly-android
+          path: mobile/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+      - name: Reminder
+        run: echo "Server mode must be secured (docs/SERVER.md) before distributing this client."

@@ -239,6 +239,15 @@ computer and the website.
 Scrawly Personal is maintained by Amir Reza Farhadi as a fork of Scrawly, created by
 [Ilias Sami](https://github.com/IliasSami). See [UPSTREAM.md](UPSTREAM.md).
 
+## Android, honestly
+
+The audit engine (Python, Playwright, lxml) **cannot run on a phone**. The Android
+project in [`mobile/`](mobile/) is a Capacitor client that connects to a **secured
+server-mode Scrawly** ([docs/SERVER.md](docs/SERVER.md)) with a bearer token: sign in,
+start a crawl, see the health score and issue list, and send a Telegram summary. It is
+not published anywhere, and the CI build only signs with secrets — no keystore is in
+this repository. Server mode must be finished and secured before distributing it.
+
 ## Documentation
 
 - [UPSTREAM.md](UPSTREAM.md): origin of this fork and how to pull upstream changes
@@ -249,6 +258,7 @@ Scrawly Personal is maintained by Amir Reza Farhadi as a fork of Scrawly, create
 - [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): Windows installer and browser modes
 - [docs/I18N.md](docs/I18N.md): Persian, RTL, offline mode and proxy setup
 - [docs/SERVER.md](docs/SERVER.md): remote server mode, tokens and SSRF protection
+- [docs/ANDROID.md](docs/ANDROID.md): the Capacitor client and its limitations
 - [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml): the full check catalogue
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release
 

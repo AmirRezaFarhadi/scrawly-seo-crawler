@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scrawly Personal — server client</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header><h1>Scrawly Personal</h1><p>Connect to your Scrawly server to audit a site.</p></header>
+
+    <section id="login" class="card">
+      <h2>Server</h2>
+      <label>Server URL <input id="server-url" type="url" inputmode="url" placeholder="https://scrawly.example:8765" dir="ltr"></label>
+      <label>Username <input id="username" autocomplete="username"></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+      <button id="btn-login">Sign in</button>
+      <p id="login-status" role="status"></p>
+    </section>
+
+    <section id="audit" class="card" hidden>
+      <h2>Start an audit</h2>
+      <label>Target URL <input id="target-url" type="url" inputmode="url" dir="ltr"></label>
+      <label>Max pages <input id="max-pages" type="number" value="50" min="1" max="2000"></label>
+      <button id="btn-audit">Start audit</button>
+      <p id="audit-status" role="status"></p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2>Latest result</h2>
+      <div class="health"><span id="health-score">–</span><small>/ 100 health</small></div>
+      <p id="result-meta"></p>
+      <h3>Issues</h3>
+      <ul id="issue-list"></ul>
+      <h3>Alerts</h3>
+      <label>Telegram bot token <input id="telegram-token" type="password" dir="ltr"></label>
+      <label>Chat id <input id="telegram-chat" dir="ltr"></label>
+      <button id="btn-alert">Send summary to Telegram</button>
+      <p id="alert-status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

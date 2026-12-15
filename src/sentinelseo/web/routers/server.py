@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException
 
 from sentinelseo.db.session import SessionLocal
 from sentinelseo.server import auth
+from sentinelseo.server.alerts import AlertError, send_telegram
 from sentinelseo.server.auth import ApiToken
 from sentinelseo.server.jobs import queue
 from sentinelseo.server.security import (
@@ -96,3 +97,21 @@ def job_status(job_id: str) -> dict[str, Any]:
 @router.get("/api/server/jobs")
 def job_list(limit: int = 50) -> dict[str, Any]:
     return {"jobs": queue.list(limit)}
+
+
+@router.post("/api/alerts/telegram")
+def send_telegram_alert(data: dict[str, Any]) -> dict[str, Any]:
+    """Send a short alert through a user-supplied Telegram bot (WS7/WS11)."""
+    from sentinelseo.net import offline_mode
+
+    if offline_mode():
+        raise HTTPException(status_code=503, detail="Alerts are disabled in offline mode.")
+    try:
+        result = send_telegram(
+            str(data.get("bot_token") or ""),
+            str(data.get("chat_id") or ""),
+            str(data.get("message") or ""),
+        )
+    except AlertError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    return {"status": "sent", "message_id": (result.get("result") or {}).get("message_id")}

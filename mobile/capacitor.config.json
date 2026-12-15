@@ -1,0 +1,14 @@
+{
+  "appId": "io.github.AmirRezaFarhadi.scrawly",
+  "appName": "Scrawly Personal",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
