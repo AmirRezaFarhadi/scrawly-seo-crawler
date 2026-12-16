@@ -1,7 +1,7 @@
 // Shared English strings for the Scrawly interface.
 //
-// The interface ships in English only: there is no second language, no RTL
-// mode and no in-app language switch. `data-i18n` elements are filled from
+// The interface ships in English only: there is no second language, no
+// right-to-left mode and no in-app language switch. `data-i18n` elements are filled from
 // this catalogue on boot so shared labels live in one place.
 const STRINGS = {
   'app.name': 'Scrawly Personal',
