@@ -5,26 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Scrawly Personal — server client</title>
   <link rel="stylesheet" href="styles.css">
-  <!-- Apply the saved language before first paint so there is no RTL flash. -->
-  <script>
-    (function () {
-      try {
-        var lang = localStorage.getItem('scrawly-lang') || 'en';
-        if (lang === 'fa' || lang === 'en') {
-          document.documentElement.setAttribute('lang', lang);
-          document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-        }
-      } catch (e) { /* private mode */ }
-    })();
-  </script>
 </head>
 <body>
   <main class="app">
     <header>
-      <div class="head-row">
-        <h1>Scrawly Personal</h1>
-        <button id="btn-lang" class="lang-toggle" type="button">فارسی</button>
-      </div>
+      <h1>Scrawly Personal</h1>
       <p data-i18n="app.sub">Connect to your Scrawly server to audit a site.</p>
     </header>
 

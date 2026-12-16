@@ -1,6 +1,5 @@
 /* Capacitor client for server-mode Scrawly. The engine never runs on the phone:
-   this app only talks to a secured WS10 server with a bearer token.
-   The interface is bilingual (English / Persian) with RTL for Persian. */
+   this app only talks to a secured WS10 server with a bearer token. */
 import { applyLanguage, t } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -111,11 +110,8 @@ $('btn-alert').addEventListener('click', async () => {
   }
 });
 
-// Language: apply the saved choice, then let the header button switch it.
-applyLanguage(localStorage.getItem('scrawly-lang') || 'en');
-$('btn-lang')?.addEventListener('click', () => {
-  applyLanguage(document.documentElement.lang === 'fa' ? 'en' : 'fa');
-});
+// Fill the static labels from the English string table.
+applyLanguage();
 
 // Restore a previous connection without storing the password.
 if (store.server && store.token) {

@@ -104,14 +104,14 @@ _PRODUCT_TYPES = {"Product", "ProductGroup", "IndividualProduct", "ProductModel"
 _REVIEW_TYPES = {"Review", "AggregateRating", "UserReview"}
 _ARTICLE_PATH_RE = re.compile(r"/(blog|news|article|articles|post|posts|magazine|guides?)/", re.I)
 _PRICE_RE = re.compile(
-    r"(\$\s?\d|\d[\d,.]*\s?(تومان|ریال|دلار|یورو|ت\b)|€\s?\d|£\s?\d|\b(irr|usd|eur|gbp)\b\s?\d|\d[\d,.]*\s?(usd|eur|gbp|irr)\b)",
+    r"(\$\s?\d|€\s?\d|£\s?\d|\b(usd|eur|gbp)\b\s?\d|\d[\d,.]*\s?(usd|eur|gbp)\b)",
     re.I,
 )
-_FAQ_HEADING_RE = re.compile(r"(\?|؟|faq|frequently asked|سوالات متداول|پرسش(‌| )?های متداول|سوال(ات)?)", re.I)
-_HOWTO_HEADING_RE = re.compile(r"(how to|how do|steps to|guide to|چگونه|نحوه|راهنمای|مراحل)", re.I)
-_QUESTION_RE = re.compile(r"(\?|؟)\s*$")
-_REVIEW_WORD_RE = re.compile(r"(review|rating|امتیاز|نظرات|دیدگاه|بررسی)", re.I)
-_RATING_RE = re.compile(r"(\d([.,]\d)?\s*(/\s*5|از\s*5|out of 5|★|stars?))", re.I)
+_FAQ_HEADING_RE = re.compile(r"(\?|faq|frequently asked)", re.I)
+_HOWTO_HEADING_RE = re.compile(r"(how to|how do|steps to|guide to)", re.I)
+_QUESTION_RE = re.compile(r"\?\s*$")
+_REVIEW_WORD_RE = re.compile(r"(review|rating)", re.I)
+_RATING_RE = re.compile(r"(\d([.,]\d)?\s*(/\s*5|out of 5|★|stars?))", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -394,13 +394,13 @@ def check_J05(ctx: CrawlContext) -> Optional[Finding]:
                 if not questions and not _FAQ_HEADING_RE.search(text):
                     reason = "faq_without_questions"
             elif ty == "Recipe":
-                if not re.search(r"(ingredient|recipe|دستور|مواد لازم|پخت)", low):
+                if not re.search(r"(ingredient|recipe)", low):
                     reason = "recipe_without_recipe_content"
             elif ty == "Event":
-                if not re.search(r"(20\d{2}|january|february|march|april|may|june|july|august|september|october|november|december|ژانویه|فوریه|مارس|آوریل|مه|ژوئن|ژوئیه|اوت|سپتامبر|اکتبر|نوامبر|دسامبر|فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)", low):
+                if not re.search(r"(20\d{2}|january|february|march|april|may|june|july|august|september|october|november|december)", low):
                     reason = "event_without_date"
             elif ty == "VideoObject":
-                has_video = bool(page_dom(ctx).css("video, iframe")) or "video" in low or "ویدیو" in low
+                has_video = bool(page_dom(ctx).css("video, iframe")) or "video" in low
                 if not has_video:
                     reason = "video_schema_without_video"
             elif ty in _ARTICLE_TYPES:
@@ -609,14 +609,14 @@ def check_J10(ctx: CrawlContext) -> Optional[Finding]:
     ]
     faq_headings = [h for h in headings if _FAQ_HEADING_RE.search(h)]
     details = len(dom.css("details"))
-    if (len(faq_headings) >= 2 or details >= 2 or any(re.search(r"faq|سوالات متداول", h, re.I) for h in headings)):
+    if (len(faq_headings) >= 2 or details >= 2 or any(re.search(r"faq", h, re.I) for h in headings)):
         if not (present & _FAQ_TYPES) and "Question" not in present:
             missing.append("FAQPage")
     howto_heading = any(_HOWTO_HEADING_RE.search(h) for h in headings)
     if howto_heading and dom.css("ol li"):
         if "HowTo" not in present:
             missing.append("HowTo")
-    if _PRICE_RE.search(text) or re.search(r"(add to cart|افزودن به سبد|خرید|buy now|جمع کل)", text, re.I):
+    if _PRICE_RE.search(text) or re.search(r"(add to cart|buy now)", text, re.I):
         if not (present & _PRODUCT_TYPES):
             missing.append("Product")
     if _REVIEW_WORD_RE.search(text) and _RATING_RE.search(text):
@@ -633,8 +633,7 @@ def check_J10(ctx: CrawlContext) -> Optional[Finding]:
 
 
 def _digits(text: str) -> str:
-    trans = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
-    return re.sub(r"\D", "", (text or "").translate(trans))
+    return re.sub(r"\D", "", text or "")
 
 
 @register(

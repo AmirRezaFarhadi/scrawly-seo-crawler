@@ -13,9 +13,8 @@
 [English](README.md) · **فارسی**
 
 **اسکراولی شخصی** یک خزنده و ابزار بررسی فنی سئو است که رایگان و متن‌باز است. روی رایانه
-شما اجرا می‌شود، به حساب کاربری نیاز ندارد و هر صفحه را برای ۲۶۴ مورد فنی سئو، GEO
-(بهینه‌سازی برای موتورهای مولد) و وب عامل‌محور بررسی می‌کند. رابط کاربری دو زبانه است:
-انگلیسی و فارسی، با چیدمان راست‌به‌چپ، ارقام فارسی، تاریخ جلالی و یکسان‌سازی متن فارسی.
+شما اجرا می‌شود، به حساب کاربری نیاز ندارد و هر صفحه را برای ۲۶۰ مورد فنی سئو، GEO
+(بهینه‌سازی برای موتورهای مولد) و وب عامل‌محور بررسی می‌کند. رابط کاربری فقط انگلیسی است.
 برای سایت‌های وردپرسی می‌تواند اصلاح‌های امن و برگشت‌پذیر هم اعمال کند.
 
 اسکراولی شخصی یک انشعاب شخصی از [Scrawly](https://github.com/IliasSami/scrawly-seo-crawler)
@@ -58,11 +57,9 @@
 فایل نصب ویندوز، نسخه قابل حمل و APK اندروید تا زمان بررسی دسترسی GitHub Actions موقتاً
 نمایش داده نمی‌شوند. در حال حاضر هیچ build رسمی برای دانلود منتشر نشده است.
 
-راهنمای فعلی نصب و ساخت از سورس در [docs/INSTALL.md](docs/INSTALL.md) قرار دارد.
-
 ## اسکراولی شخصی چه چیزهایی را بررسی می‌کند
 
-اسکراولی شخصی **۲۶۴ بررسی** را در ۲۳ دسته اجرا می‌کند و هر کدام روی داده واقعی صفحه یا
+اسکراولی شخصی **۲۶۰ بررسی** را در ۲۳ دسته اجرا می‌کند و هر کدام روی داده واقعی صفحه یا
 سایت پیاده‌سازی شده است. هر یافته می‌گوید چرا مهم است، چطور رفع می‌شود و کدام صفحات را
 تحت تأثیر قرار می‌دهد.
 
@@ -84,43 +81,29 @@
 | **و بیشتر** | hreflang، sitemap XML، امنیت و TLS، موبایل، رندر جاوااسکریپت، صفحه‌بندی، وردپرس |
 
 فهرست کامل با شدت و سطح اصلاح هر بررسی در [docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml)
-است (۲۶۴ بررسی، هیچ موردی به تعویق نیفتاده است).
+است (۲۶۰ بررسی، هیچ موردی به تعویق نیفتاده است).
 
-## زبان‌ها و تم‌ها
+## زبان و تم‌ها
 
-رابط کاربری دو زبانه است. در **تنظیمات، زبان و نمایش** زبان را انگلیسی یا فارسی انتخاب
-کنید. فارسی کل چیدمان را راست‌به‌چپ می‌کند، در صورت فعال بودن ارقام فارسی و تاریخ جلالی
-را به کار می‌برد و متن فارسی را یکسان‌سازی می‌کند (ی و ک عربی، سه نوع رقم، نیم‌فاصله،
-کشیده) تا صفحات تکراری درست تشخیص داده شوند. تصاویر همان صفحه‌ها در هر دو زبان و هر دو
-تم در `docs/screenshots/<زبان>/<تم>/` است.
+رابط کاربری برنامه فقط انگلیسی است: دکمه زبان در برنامه، رابط فارسی یا چیدمان راست‌به‌چپ
+وجود ندارد. مستندات، این راهنمای فارسی و صفحه‌های `docs/fa` به فارسی نوشته شده‌اند. تم
+روشن و تیره در دسترس است.
 
 ## تصاویر
 
 تصاویر واقعی برنامه در حال اجرا، با Playwright در تم روشن و تیره گرفته شده‌اند.
 
-### فارسی، تم روشن
+### تم روشن
 
 | داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
 |---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/light/dashboard.png) | ![مسائل](docs/screenshots/fa/light/issues.png) | ![کاوشگر](docs/screenshots/fa/light/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/light/reports.png) | ![تنظیمات](docs/screenshots/fa/light/settings.png) |
+| ![داشبورد](docs/screenshots/en/light/dashboard.png) | ![مسائل](docs/screenshots/en/light/issues.png) | ![کاوشگر](docs/screenshots/en/light/explorer.png) | ![گزارش‌ها](docs/screenshots/en/light/reports.png) | ![تنظیمات](docs/screenshots/en/light/settings.png) |
 
-### فارسی، تم تیره
+### تم تیره
 
 | داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
 |---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
-
-### English, light theme
-
-| Dashboard | Issues | Explorer | Reports | Settings |
-|---|---|---|---|---|
-| ![Dashboard](docs/screenshots/en/light/dashboard.png) | ![Issues](docs/screenshots/en/light/issues.png) | ![Explorer](docs/screenshots/en/light/explorer.png) | ![Reports](docs/screenshots/en/light/reports.png) | ![Settings](docs/screenshots/en/light/settings.png) |
-
-### English, dark theme
-
-| Dashboard | Issues | Explorer | Reports | Settings |
-|---|---|---|---|---|
-| ![Dashboard](docs/screenshots/en/dark/dashboard.png) | ![Issues](docs/screenshots/en/dark/issues.png) | ![Explorer](docs/screenshots/en/dark/explorer.png) | ![Reports](docs/screenshots/en/dark/reports.png) | ![Settings](docs/screenshots/en/dark/settings.png) |
+| ![داشبورد](docs/screenshots/en/dark/dashboard.png) | ![مسائل](docs/screenshots/en/dark/issues.png) | ![کاوشگر](docs/screenshots/en/dark/explorer.png) | ![گزارش‌ها](docs/screenshots/en/dark/reports.png) | ![تنظیمات](docs/screenshots/en/dark/settings.png) |
 
 ## چه چیزهایی همراه است
 
@@ -189,7 +172,7 @@ Releases وقتی به‌روزرسانی بخواهید (به‌روزرسان�
 - [docs/MCP.md](docs/MCP.md): استفاده از بررسی‌ها در دستیارهای هوش مصنوعی (MCP)
 - [docs/CLI.md](docs/CLI.md): دستورهای ترمینال، baseline و GitHub Action
 - [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): نصب‌کننده ویندوز و حالت‌های مرورگر
-- [docs/I18N.md](docs/I18N.md): فارسی، راست‌به‌چپ، حالت آفلاین و پروکسی
+- [docs/I18N.md](docs/I18N.md): حالت آفلاین و پروکسی
 - [docs/SERVER.md](docs/SERVER.md): حالت سرور از راه دور، توکن‌ها و محافظ SSRF
 - [docs/ANDROID.md](docs/ANDROID.md): کلاینت Capacitor و محدودیت‌هایش
 - [docs/SEO_FEATURES.md](docs/SEO_FEATURES.md): عمق GSC، مهاجرت، schema، فروشگاهی

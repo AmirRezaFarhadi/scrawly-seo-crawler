@@ -7,7 +7,7 @@ from typing import Any
 
 import httpx
 
-from sentinelseo.i18n.catalogue import network_error_message
+from sentinelseo.net import network_error_message
 from sentinelseo.server.alerts import AlertError
 
 

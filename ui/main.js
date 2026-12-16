@@ -1,14 +1,8 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
-// WS9: Persian fonts for RTL reports and interface. Estedad leads (best
-// legibility for Persian), Vazirmatn is the fallback. Both are bundled locally
-// so Persian renders identically offline. Loaded alongside Inter so mixed
-// Latin/Persian text renders correctly in both directions.
-import '@fontsource-variable/estedad';
-import '@fontsource-variable/vazirmatn';
 import * as d3 from 'd3';
 import { createThemeToggle, initTheme } from './theme.js';
-import { initI18n, saveI18n, t, createLanguageToggle } from './src/i18n.js';
+import { initI18n, t } from './src/i18n.js';
 import { startApp, ownerKey, onCrawlFinished } from './edition.js';
 import { routeExternalLinks, openExternal, saveDownload } from './components/external.js';
 import { PROJECT } from './components/help-rail.js';
@@ -157,6 +151,10 @@ function switchProjectView(targetId) {
   if (targetId === 'view-reports') {
     loadReports(currentCrawlId);
   }
+  if (targetId === 'view-issues') {
+    // Data-driven strings (titles, areas, tiers) are chosen at render time.
+    renderIssuesHub();
+  }
 }
 
 // Reports hub — a live, branded preview of the exported report + branding status.
@@ -238,7 +236,11 @@ document.getElementById('nav-btn-public').addEventListener('click', () => {
 
 document.querySelectorAll('.project-nav .tab').forEach(tab => {
   tab.addEventListener('click', (e) => {
-    switchProjectView(e.target.dataset.target);
+    // A tab may contain inner spans (for example the translated label), so read
+    // the target from the tab itself rather than from whatever was clicked.
+    const owner = e.currentTarget || tab;
+    const target = e.target.closest?.('[data-target]')?.dataset.target || owner.dataset.target;
+    if (target) switchProjectView(target);
   });
 });
 
@@ -255,21 +257,6 @@ initTheme();
     settingsBtn.style.marginTop = '0';
     toggle.style.marginTop = 'auto';
     rail.insertBefore(toggle, settingsBtn);
-  } else {
-    document.getElementById('topbar-actions')?.appendChild(toggle);
-  }
-})();
-// Language switch sits in the same rail, above the theme toggle: switching to
-// Persian (with RTL) must be one click away, not buried in Settings.
-(() => {
-  const rail = document.querySelector('.global-nav');
-  const settingsBtn = document.getElementById('nav-btn-settings');
-  const toggle = createLanguageToggle();
-  toggle.classList.add('rail-toggle');
-  if (rail && settingsBtn) {
-    const themeToggle = rail.querySelector('.theme-toggle');
-    if (themeToggle) rail.insertBefore(toggle, themeToggle);
-    else rail.insertBefore(toggle, settingsBtn);
   } else {
     document.getElementById('topbar-actions')?.appendChild(toggle);
   }
@@ -737,7 +724,9 @@ async function loadDashboard(crawlId) {
 
   // Issues by category (horizontal bars)
   bars(document.getElementById('chart-categories'), {
-    data: (d.issue_categories || []).map(c => ({ label: c.category, value: c.count })),
+    data: (d.issue_categories || []).map(c => ({
+      label: c.category, value: c.count,
+    })),
     colorVar: 'var(--chart-1)',
   });
 
@@ -1374,40 +1363,39 @@ let _appBooted = false;
 function bootApp() {
   if (_appBooted) return;
   _appBooted = true;
-  initI18n();               // WS9: language + RTL before the views render
+  initI18n();
   loadClients();
   loadHome();
   loadSettings();
-  loadI18nSettings();
+  loadNetworkSettings();
 }
 
-// WS9: language and display preferences are persisted by the engine API.
-async function loadI18nSettings() {
+// Network preferences (offline mode and proxy) are persisted by the engine API.
+async function loadNetworkSettings() {
   try {
-    const res = await fetch(`${API_BASE}/i18n`);
+    const res = await fetch(`${API_BASE}/settings`);
     if (!res.ok) return;
     const data = await res.json();
     const put = (id, value) => { const el = document.getElementById(id); if (el) el.value = value; };
     const check = (id, value) => { const el = document.getElementById(id); if (el) el.checked = !!value; };
-    put('set-language', data.preference || 'auto');
-    check('set-persian-digits', data.persian_digits);
-    check('set-jalali-dates', data.jalali_dates);
     check('set-offline', data.offline_mode);
     put('set-proxy-url', data.proxy_url || '');
   } catch (e) { console.error(e); }
 }
 
-document.getElementById('settings-btn-language-save')?.addEventListener('click', async () => {
-  const btn = document.getElementById('settings-btn-language-save');
+document.getElementById('settings-btn-network-save')?.addEventListener('click', async () => {
+  const btn = document.getElementById('settings-btn-network-save');
   if (btn) btn.disabled = true;
   try {
-    await saveI18n({
-      language: document.getElementById('set-language')?.value || 'auto',
-      persian_digits: !!document.getElementById('set-persian-digits')?.checked,
-      jalali_dates: !!document.getElementById('set-jalali-dates')?.checked,
-      offline_mode: !!document.getElementById('set-offline')?.checked,
-      proxy_url: document.getElementById('set-proxy-url')?.value.trim() || '',
+    const res = await fetch(`${API_BASE}/settings`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        offline_mode: !!document.getElementById('set-offline')?.checked,
+        proxy_url: document.getElementById('set-proxy-url')?.value.trim() || '',
+      }),
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     toast.show(t('settings.saved'), 'success');
   } catch (e) {
     toast.show(t('network.offline'), 'error');

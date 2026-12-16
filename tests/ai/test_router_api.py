@@ -31,14 +31,13 @@ def test_router_config_roundtrip_never_echoes_keys() -> None:
         ],
         "routing": {"chat": {"provider": "main", "tier": "fast", "fallback": []}},
         "limits": {"monthly_budget_usd": 5, "per_request_max_tokens": 800},
-        "language": "fa",
     }
     r = client.put("/api/ai/router/config", json=payload)
     assert r.status_code == 200
     body = r.json()
     assert "sk-ant-very-secret" not in json.dumps(body)
     assert body["providers"][0]["has_key"] is True
-    assert body["language"] == "fa"
+    assert "language" not in body
     assert "keys" not in body
     # Blank api_key on a later save preserves the stored secret.
     r2 = client.put("/api/ai/router/config", json={"providers": [

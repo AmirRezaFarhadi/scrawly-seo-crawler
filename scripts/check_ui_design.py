@@ -97,14 +97,8 @@ def check() -> list[str]:
     package = (UI / "package.json").read_text(encoding="utf-8")
     if "@fontsource-variable/figtree" not in package:
         problems.append("Figtree font package missing")
-    if "@fontsource-variable/estedad" not in package:
-        problems.append("Estedad font package missing")
-    if "@fontsource-variable/vazirmatn" not in package:
-        problems.append("Vazirmatn font package missing")
     if "@fontsource-variable/figtree" not in main_js:
         problems.append("Figtree font not imported")
-    if "@fontsource-variable/estedad" not in main_js:
-        problems.append("Estedad font not imported")
     return problems
 
 

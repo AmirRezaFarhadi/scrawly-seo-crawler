@@ -5,7 +5,7 @@ from typing import Any
 
 import httpx
 
-from sentinelseo.i18n.catalogue import network_error_message
+from sentinelseo.net import network_error_message
 
 
 class AlertError(RuntimeError):
@@ -14,7 +14,6 @@ class AlertError(RuntimeError):
 
 def send_telegram(
     bot_token: str, chat_id: str, message: str, *, timeout: float = 10.0,
-    language: str = "auto",
 ) -> dict[str, Any]:
     """Send one Markdown-safe Telegram message through the bot API."""
     if not bot_token or not chat_id or not message:
@@ -31,10 +30,10 @@ def send_telegram(
             **httpx_kwargs(), **client_kwargs(),
         )
     except httpx.HTTPError as exc:
-        raise AlertError(network_error_message("blocked", language)) from exc
+        raise AlertError(network_error_message("blocked")) from exc
     if not resp.is_success:
         kind = "auth" if resp.status_code in (401, 403) else "blocked"
-        raise AlertError(f"{network_error_message(kind, language)} (HTTP {resp.status_code})")
+        raise AlertError(f"{network_error_message(kind)} (HTTP {resp.status_code})")
     data = resp.json()
     if not isinstance(data, dict) or not data.get("ok"):
         raise AlertError("Telegram rejected the message")

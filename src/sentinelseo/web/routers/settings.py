@@ -48,54 +48,6 @@ def get_settings() -> dict[str, Any]:
     return s
 
 
-@router.get("/api/i18n")
-def get_i18n() -> dict[str, Any]:
-    """Resolved display language, RTL flag, display options and string catalogue."""
-    from sentinelseo.i18n.catalogue import catalogue, is_rtl, resolve_language
-
-    settings = _load_settings()
-    preference = str(settings.get("language") or "auto")
-    language = resolve_language(preference)
-    return {
-        "preference": preference,
-        "language": language,
-        "rtl": is_rtl(language),
-        "persian_digits": bool(settings.get("persian_digits")),
-        "jalali_dates": bool(settings.get("jalali_dates")),
-        "offline_mode": bool(settings.get("offline_mode")),
-        "proxy_url": str(settings.get("proxy_url") or ""),
-        "catalogue": catalogue(language),
-    }
-
-
-@router.put("/api/i18n")
-def put_i18n(data: dict[str, Any]) -> dict[str, Any]:
-    """Persist language and display preferences (auto follows the OS locale)."""
-    from sentinelseo.db.models import AppSettings
-    from sentinelseo.i18n.catalogue import SUPPORTED
-
-    allowed = ("language", "persian_digits", "jalali_dates", "offline_mode", "proxy_url")
-    updates = {k: data[k] for k in allowed if k in data}
-    if "language" in updates:
-        value = str(updates["language"] or "auto").strip().lower()
-        if value not in (*SUPPORTED, "auto"):
-            raise HTTPException(status_code=400, detail="Unsupported language")
-        updates["language"] = value
-    db = SessionLocal()
-    try:
-        row = db.query(AppSettings).filter(AppSettings.id == 1).first()
-        merged = {**DEFAULT_CRAWL_SETTINGS, **(dict(row.data) if row and row.data else {}), **updates}
-        if row is None:
-            db.add(AppSettings(id=1, data=merged))
-        else:
-            row.data = merged
-        db.commit()
-    finally:
-        db.close()
-    result: dict[str, Any] = get_i18n()
-    return result
-
-
 @router.put("/api/settings")
 def put_settings(data: dict[str, Any]) -> dict[str, Any]:
     from sentinelseo.db.models import AppSettings

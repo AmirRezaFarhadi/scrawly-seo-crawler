@@ -17,22 +17,10 @@
           }
         } catch (e) { /* private mode / disabled storage - fall back to OS */ }
       })();
-      // WS9 language guard: set direction before first paint (no RTL flash).
-      (function () {
-        try {
-          var lang = localStorage.getItem('scrawly-lang') || '';
-          if (lang === 'fa' || lang === 'en') {
-            document.documentElement.setAttribute('lang', lang);
-            document.documentElement.setAttribute('dir', lang === 'fa' ? 'rtl' : 'ltr');
-            document.documentElement.setAttribute('data-language', lang);
-          }
-        } catch (e) { /* private mode */ }
-      })();
     </script>
     <!-- Design tokens FIRST - every other stylesheet consumes them. -->
-    <!-- WS9: RTL logical-property overrides load last so they win. -->
-    <script type="module" crossorigin src="/assets/index-CHyXUzF4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-JmF7gYq0.css">
+    <script type="module" crossorigin src="/assets/index-CyMJFSh_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-eQW-FOuF.css">
   </head>
   <body>
     <div class="app-container">
@@ -311,29 +299,13 @@
                 <p class="settings-sub"><span data-i18n="settings.sub">App-wide connections, keys and report branding. Crawl behavior - depth, rendering, URL rules, extraction - lives in</span> <a href="#" id="settings-link-config" data-i18n="settings.config_profiles">Configuration profiles</a>.</p>
               </header>
 
-              <!-- Language and display (WS9) -->
-              <div class="card settings-card" id="settings-card-language">
+              <!-- Network -->
+              <div class="card settings-card" id="settings-card-network">
                 <div class="settings-card-head">
-                  <h3 data-i18n="settings.display">Language and display</h3>
-                  <span class="settings-card-desc" data-i18n="settings.display.hint">Persian is a first-class language. URLs and numbers keep their Latin direction.</span>
+                  <h3>Network</h3>
+                  <span class="settings-card-desc">Offline mode skips hosted services. Set a proxy URL only if this computer needs one to reach the internet.</span>
                 </div>
                 <div class="settings-grid">
-                  <label class="field">
-                    <span class="field-label" data-i18n="settings.language">Language</span>
-                    <select id="set-language" class="field-ctl">
-                      <option value="auto" data-i18n="settings.language.auto">Auto (system)</option>
-                      <option value="en" data-i18n="settings.language.en">English</option>
-                      <option value="fa" data-i18n="settings.language.fa">فارسی</option>
-                    </select>
-                  </label>
-                  <label class="field">
-                    <span class="field-label" data-i18n="settings.persian_digits">Persian digits</span>
-                    <input type="checkbox" id="set-persian-digits">
-                  </label>
-                  <label class="field">
-                    <span class="field-label" data-i18n="settings.jalali_dates">Jalali dates</span>
-                    <input type="checkbox" id="set-jalali-dates">
-                  </label>
                   <label class="field">
                     <span class="field-label" data-i18n="settings.offline">Offline mode</span>
                     <input type="checkbox" id="set-offline">
@@ -344,7 +316,7 @@
                   </label>
                 </div>
                 <div class="settings-actions">
-                  <button type="button" class="btn primary" id="settings-btn-language-save" data-i18n="settings.save">Save language settings</button>
+                  <button type="button" class="btn primary" id="settings-btn-network-save">Save network settings</button>
                 </div>
               </div>
 

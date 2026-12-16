@@ -303,7 +303,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("report", help="Export an existing crawl")
     p.add_argument("crawl_id", type=int)
-    p.add_argument("--language", default="en", choices=["en", "fa"])
+    p.add_argument("--language", default="en", choices=["en"])
     _add_report_flags(p, default="html")
     p.set_defaults(func=cmd_report)
 

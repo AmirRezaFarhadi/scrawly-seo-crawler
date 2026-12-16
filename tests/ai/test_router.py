@@ -212,20 +212,12 @@ def test_structured_output_fails_after_one_repair() -> None:
 
 
 # --- language -----------------------------------------------------------------
-def test_language_resolution_and_prompt_injection() -> None:
-    assert router.resolve_language("auto", "fa-IR") == "fa"
-    assert router.resolve_language("auto", "en-US") == "en"
-    assert router.resolve_language("fa", "en") == "fa"
-    assert "Persian" in router.with_language("sys", "fa")
-    assert "Persian" not in router.with_language("sys", "en")
-
-
 @respx.mock
-def test_complete_sends_language_instruction() -> None:
-    route = respx.post(ANTHROPIC_URL).mock(return_value=_anthropic_ok("سلام"))
+def test_complete_keeps_system_prompt_in_english() -> None:
+    route = respx.post(ANTHROPIC_URL).mock(return_value=_anthropic_ok("OK"))
     router.complete_with_meta("analysis", "sys", "hi", cfg=_cfg(), language="fa")
     body = json.loads(route.calls[0].request.content)
-    assert "Persian" in body["system"]
+    assert body["system"] == "sys"
 
 
 def test_prompt_templates_load_with_variables() -> None:

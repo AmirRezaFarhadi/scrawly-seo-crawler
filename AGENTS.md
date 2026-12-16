@@ -1,7 +1,7 @@
 # Scrawly (formerly SentinelSEO) — Agent Knowledge Base
 
 ## Project Purpose
-Scrawly is a free, open-source desktop SEO crawler (Python engine + web UI in a native window) that crawls any website, runs 264 technical SEO, GEO, and agentic-web checks, and generates client-readable reports. It serves as an MCP-orchestrated auditor and auto-fixer, bridging classic desktop crawler capabilities with modern AI-crawler access and agentic-web readiness checks. For a guarded, tiered subset of issues, it safely applies fixes to live WordPress sites via the REST API with a strict rollback mechanism.
+Scrawly is a free, open-source desktop SEO crawler (Python engine + web UI in a native window) that crawls any website, runs 260 technical SEO, GEO, and agentic-web checks, and generates client-readable reports. It serves as an MCP-orchestrated auditor and auto-fixer, bridging classic desktop crawler capabilities with modern AI-crawler access and agentic-web readiness checks. For a guarded, tiered subset of issues, it safely applies fixes to live WordPress sites via the REST API with a strict rollback mechanism.
 
 ## INVARIANTS (Do Not List)
 These are absolute, non-negotiable rules. Any agent working on this repository MUST abide by them:
@@ -43,8 +43,9 @@ The architecture is divided into the following isolated modules. Contracts and d
 7. **Report/Dashboard**: Reads data to produce the final client deliverables (PDF/HTML).
 8. **Input sources** (`input_sources/`): static folder, WordPress REST and URL/sitemap
    modes. Static-folder mode must never touch the network unless explicitly asked.
-9. **i18n** (`i18n/`, `ui/src/i18n.js`): language catalogue, Persian normalization and
-   RTL helpers. Components read `t()`/`data-i18n`; no user-facing literals in JS.
+9. **Strings** (`ui/src/i18n.js`, `mobile/src/i18n.js`): the app interface is English
+   only; `t()` looks up English strings and there is no in-app language switch. Persian
+   is kept for documentation (`README.fa.md`, `docs/fa/`) only.
 10. **Server mode** (`server/`, `web/routers/server.py`): queued jobs, token auth,
     rate limits and the SSRF guard. Every outgoing fetch in server mode must use
     `server.security` validation; desktop-local targets are an explicit opt-in.

@@ -100,7 +100,7 @@ def check_X02(ctx: CrawlContext) -> Optional[Finding]:
         if price and price not in text and price.replace(".", ",") not in text:
             mismatches.append("price")
         if availability and any(
-            marker in text for marker in ("out of stock", "ناموجود")
+            marker in text for marker in ("out of stock",)
         ) and "outofstock" not in availability:
             mismatches.append("availability")
         if mismatches:
@@ -119,7 +119,7 @@ def check_X02(ctx: CrawlContext) -> Optional[Finding]:
 ))
 def check_X03(ctx: CrawlContext) -> Optional[Finding]:
     text = _visible_text(ctx)
-    if not any(m in text for m in ("out of stock", "ناموجود")):
+    if not any(m in text for m in ("out of stock",)):
         return None
     row = ctx.url_row
     robots = str(getattr(row, "meta_robots", "") or "").lower()
@@ -226,7 +226,7 @@ def check_X08(ctx: CrawlContext) -> Optional[Finding]:
     if not ratings:
         return None
     text = _visible_text(ctx)
-    if not re.search(r"\b(review|rating|امتیاز|بررسی)\b", text):
+    if not re.search(r"\b(review|rating)\b", text):
         return _finding("X08", "High", "FLAG", ctx,
                         {"types": [n.get("@type") for n in ratings[:5]]},
                         "Review markup must reflect visible reviews.",

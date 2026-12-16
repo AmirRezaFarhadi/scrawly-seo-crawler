@@ -8,4 +8,4 @@
 
 **Why is the Android app a client only?** The Python engine and browser cannot run on a phone. The app connects to a secured server.
 
-**How many checks are there?** 264 checks. The authoritative list is `docs/CHECK_MANIFEST.yaml`.
+**How many checks are there?** 260 checks. The authoritative list is `docs/CHECK_MANIFEST.yaml`.

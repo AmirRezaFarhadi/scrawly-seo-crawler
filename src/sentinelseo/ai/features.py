@@ -202,12 +202,11 @@ def internal_link_suggestions(
 _STOP = {
     "the", "and", "for", "with", "that", "this", "from", "your", "you", "are", "was",
     "have", "has", "not", "but", "our", "its", "into", "about", "how", "what", "why",
-    "از", "به", "در", "با", "که", "این", "را", "برای", "های", "یک", "می", "شود",
 }
 
 
 def _tokens(text: str) -> set[str]:
-    words = re.findall(r"[\w\u0600-\u06FF]{2,}", (text or "").lower())
+    words = re.findall(r"[a-z0-9_]{2,}", (text or "").lower())
     return {w for w in words if w not in _STOP}
 
 

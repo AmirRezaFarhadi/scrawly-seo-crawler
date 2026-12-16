@@ -21,7 +21,7 @@ _SPONSORED_PARAM = re.compile(
 )
 _SPONSORED_UTM = re.compile(r"(affiliate|sponsored|paid|cpc|partner|ads?)", re.I)
 _SPONSORED_TEXT = re.compile(
-    r"(sponsored|advertisement|\bad\b|affiliate|paid partnership|رپورتاژ|تبلیغات|تبلیغ)",
+    r"(sponsored|advertisement|\bad\b|affiliate|paid partnership)",
     re.I,
 )
 _AFFILIATE_HOST = re.compile(r"^(affiliate|aff|partners?|go|track|clicks?|links?)\.", re.I)

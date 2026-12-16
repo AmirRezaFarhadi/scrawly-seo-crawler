@@ -11,7 +11,7 @@ The portable archive `Scrawly-Personal-1.0.0-windows-portable.zip` needs no inst
 Install `Scrawly-Personal-1.0.0.apk`. The Android app is only a client. The Python engine cannot run on a phone, so the app must connect to a Scrawly server running in server mode. If the APK was built with the debug key, the Release notes will say so.
 
 ## Screenshots
-Real interface screenshots are in `docs/screenshots/<language>/<theme>/`.
+Real interface screenshots are in `docs/screenshots/en/<theme>/`.
 
 ## Build status
 

@@ -9,7 +9,6 @@ Config shape (stored encrypted):
   "providers": [{"id", "kind", "base_url", "api_key_ref", "models": {"fast", "strong"}}],
   "routing": {task: {"provider", "tier", "fallback": [...]}},
   "limits": {"monthly_budget_usd": 0, "per_request_max_tokens": 1500},
-  "language": "auto",
   "pricing": {model_or_provider: {"input_per_1m": 0, "output_per_1m": 0}},
   "proxy": "",
   "timeouts": {task: seconds}
@@ -105,7 +104,6 @@ def default_config() -> dict[str, Any]:
         "providers": providers,
         "routing": routing,
         "limits": {"monthly_budget_usd": 0, "per_request_max_tokens": 1500},
-        "language": "auto",
         "pricing": {},
         "proxy": "",
         "timeouts": {},
@@ -194,7 +192,6 @@ def public_config(cfg: dict[str, Any] | None = None) -> dict[str, Any]:
         "providers": providers,
         "routing": c.get("routing") or {},
         "limits": c.get("limits") or {},
-        "language": c.get("language") or "auto",
         "pricing": c.get("pricing") or {},
         "proxy": c.get("proxy") or "",
         "timeouts": c.get("timeouts") or {},
@@ -283,25 +280,8 @@ def count_tokens(text: str) -> int:
 
 
 # ---------------------------------------------------------------------------
-# Language & prompts
+# Prompts
 # ---------------------------------------------------------------------------
-
-def resolve_language(language: str | None, html_lang: str | None = None) -> str:
-    lang = (language or "auto").strip().lower()
-    if lang in ("fa", "en"):
-        return lang
-    page = (html_lang or "").strip().lower()
-    if page.startswith("fa") or page.startswith("pe"):
-        return "fa"
-    return "en"
-
-
-def with_language(system: str, language: str | None) -> str:
-    lang = resolve_language(language)
-    if lang == "fa":
-        return system.rstrip() + "\n\nWrite your answer in Persian (فارسی)."
-    return system
-
 
 def load_prompt(name: str, version: str = "v1", **variables: Any) -> str:
     """Load a versioned prompt template from ai/prompts/{name}_{version}.md."""
@@ -550,8 +530,7 @@ def complete_with_meta(
 ) -> RouterResult:
     c = cfg if cfg is not None else load_config()
     check_budget(c)
-    lang = language if language is not None else str(c.get("language") or "auto")
-    sys_text = with_language(system, lang)
+    sys_text = system
     messages = _messages_for(prompt)
     limit = _max_tokens_for(c, max_tokens)
     ordered, primary_id, tier = _route_order(c, task)
@@ -725,8 +704,7 @@ def stream(
     provider answered is available via last_stream_trace()."""
     c = cfg if cfg is not None else load_config()
     check_budget(c)
-    lang = language if language is not None else str(c.get("language") or "auto")
-    sys_text = with_language(system, lang)
+    sys_text = system
     limit = _max_tokens_for(c, max_tokens)
     ordered, primary_id, _tier = _route_order(c, task)
     if not ordered:
@@ -967,7 +945,7 @@ def complete_with_tools(
     ready, model, key = _provider_ready(prov, c)
     if not ready:
         raise RouterError(redact(f"Provider '{pid}' is not configured for tool calling.", c))
-    sys_text = with_language(system, language if language is not None else str(c.get("language") or "auto"))
+    sys_text = system
     limit = _max_tokens_for(c, max_tokens)
     timeout = _timeout_for(c, task)
     history: list[dict[str, Any]] = [dict(m) for m in messages]

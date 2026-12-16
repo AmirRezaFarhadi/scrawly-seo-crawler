@@ -102,7 +102,7 @@ export class Drawer {
         <dt>X-Robots-Tag</dt><dd>${esc(d.x_robots || ' - ')}</dd>
         <dt>H1</dt><dd>${esc(Array.isArray(d.h1) ? d.h1.join(' | ') : (d.h1 || ' - '))}</dd>
         <dt>Word count</dt><dd>${d.word_count ?? ' - '}</dd>
-        <dt>Readability</dt><dd>${d.readability == null ? ' - ' : d.readability + (document.documentElement.lang === 'fa' ? ' (تقریبی)' : ' (approximate)')}</dd>
+        <dt>Readability</dt><dd>${d.readability == null ? ' - ' : d.readability + ' (approximate)'}</dd>
         <dt>Text / Code</dt><dd>${d.text_to_code == null ? ' - ' : Math.round(d.text_to_code * 100) + '%'}</dd>
         <dt>Forms</dt><dd>${d.forms_count ?? 0}</dd>
         <dt>Schema (JSON-LD)</dt><dd>${schemaTypes.length ? esc(schemaTypes.join(', ')) : ' - '}</dd>

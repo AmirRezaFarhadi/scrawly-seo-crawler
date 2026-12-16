@@ -866,11 +866,11 @@ def get_redirect_chains(crawl_id: int, limit: int = 50) -> dict[str, Any]:
 # --------------------------------------------------------------------------- #
 # AI, comparison and reports
 # --------------------------------------------------------------------------- #
-def ai_fix_plan(crawl_id: int, language: str = "auto") -> dict[str, Any]:
+def ai_fix_plan(crawl_id: int, language: str = "en") -> dict[str, Any]:
     from sentinelseo.ai.features import fix_plan_for_crawl
 
     _ensure_db()
-    return fix_plan_for_crawl(int(crawl_id), language=language)
+    return fix_plan_for_crawl(int(crawl_id))
 
 
 def compare_crawls(crawl_id_a: int, crawl_id_b: int) -> dict[str, Any]:
@@ -879,11 +879,13 @@ def compare_crawls(crawl_id_a: int, crawl_id_b: int) -> dict[str, Any]:
 
 
 def export_report(crawl_id: int, fmt: str = "html", language: str = "en") -> dict[str, Any]:
+    """Reports are written in English. The ``language`` argument is kept for
+    backwards compatibility and ignored."""
     cid = int(crawl_id)
     kind = (fmt or "html").strip().lower()
     if kind not in ("html", "pdf"):
         raise ValueError("format must be 'html' or 'pdf'")
-    lang = "fa" if (language or "en").strip().lower().startswith("fa") else "en"
+    lang = "en"
     _ensure_db()
     out_dir = Path(
         os.environ.get("SCRAWLY_MCP_EXPORT_DIR") or tempfile.gettempdir()
@@ -892,12 +894,12 @@ def export_report(crawl_id: int, fmt: str = "html", language: str = "en") -> dic
     generator = ReportGenerator()
     if kind == "pdf":
         path = out_dir / f"scrawly_report_{cid}_{lang}.pdf"
-        generator.generate_pdf(cid, str(path), language=lang)
+        generator.generate_pdf(cid, str(path))
         return {
             "status": "generated", "format": "pdf", "language": lang,
             "path": str(path), "bytes": path.stat().st_size,
         }
-    html = generator.generate_html(cid, language=lang)
+    html = generator.generate_html(cid)
     path = out_dir / f"scrawly_report_{cid}_{lang}.html"
     path.write_text(html, encoding="utf-8")
     return {

@@ -1,9 +1,7 @@
 """Shared network policy: explicit proxy and offline mode (WS9).
 
 Every outgoing call should use :func:`httpx_kwargs` (or the equivalent proxy
-setting) and skip hosted services when :func:`offline_mode` is on. Error text
-comes from the i18n catalogue so 'blocked/unreachable' and 'wrong key' are
-distinguishable in every language.
+setting) and skip hosted services when :func:`offline_mode` is on.
 """
 from __future__ import annotations
 
@@ -54,10 +52,15 @@ def proxy_environ(settings: dict[str, Any] | None = None) -> dict[str, str]:
     }
 
 
-def describe_network_error(exc: BaseException, language: str = "auto") -> str:
-    """Classify auth failures separately from blocked/unreachable services."""
-    from sentinelseo.i18n.catalogue import network_error_message
+def network_error_message(kind: str) -> str:
+    """Clear distinction between 'blocked/unreachable' and 'wrong key'."""
+    if kind in ("auth", "401", "403", "bad_key"):
+        return "The service answered that the key is invalid or lacks permission."
+    return "Could not reach the service (blocked or unreachable)."
 
+
+def describe_network_error(exc: BaseException) -> str:
+    """Classify auth failures separately from blocked/unreachable services."""
     text = str(exc).lower()
     auth = any(marker in text for marker in ("401", "403", "unauthorized", "invalid api key", "permission"))
-    return network_error_message("auth" if auth else "blocked", language)
+    return network_error_message("auth" if auth else "blocked")

@@ -71,5 +71,5 @@ See [CLI.md](CLI.md) for `crawl`, `audit-dir`, `audit-wp`, `report`, `diff` and
 
 - [MCP.md](MCP.md) — Claude Desktop, Claude Code, Cursor and streamable HTTP
 - [SERVER.md](SERVER.md) — remote server mode, tokens and SSRF protection
-- [I18N.md](I18N.md) — Persian/RTL, offline mode and proxy
+- [I18N.md](I18N.md) — offline mode and proxy
 - [WINDOWS_BUILD.md](WINDOWS_BUILD.md) and [ANDROID.md](ANDROID.md) — packages

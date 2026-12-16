@@ -24,52 +24,6 @@ _SEV_COLORS = {
 }
 
 
-_PERSIAN_REPORT_LABELS = {
-    "Technical SEO Audit": "گزارش بررسی فنی سئو",
-    "Health score": "نمره سلامت", "Executive summary": "خلاصه اجرایی",
-    "Severity distribution": "توزیع شدت مسائل", "Response codes": "کدهای پاسخ",
-    "Crawl depth": "عمق خزیدن", "Findings by category": "مسائل بر اساس دسته",
-    "Page inventory": "فهرست صفحات", "Summary": "خلاصه", "Overview": "نمای کلی",
-    "Priorities": "اولویتها", "All findings": "همه مسائل",
-    "Agentic readiness": "آمادگی عامل هوشمند", "Fixed by agent": "رفعشده توسط عامل",
-    "No data": "دادهای وجود ندارد", "Category": "دسته", "Score": "امتیاز",
-    "Issue": "مسئله", "Field": "فیلد", "Page": "صفحه", "New value": "مقدار جدید",
-    "Status": "وضعیت", "Index": "نمایه", "Depth": "عمق", "Words": "کلمات",
-    "Title": "عنوان", "URL": "نشانی", "Critical": "بحرانی", "High": "بالا",
-    "Medium": "متوسط", "Low": "کم", "Info": "اطلاعات", "Report by": "گزارش توسط",
-}
-
-
-def _localize_persian_report(html: str) -> str:
-    """Translate report labels and set Persian font/RTL for HTML and PDF."""
-    import re
-
-    from sentinelseo.i18n.persian import persian_digits
-
-    for english, persian in sorted(_PERSIAN_REPORT_LABELS.items(), key=lambda kv: -len(kv[0])):
-        html = re.sub(rf"\b{re.escape(english)}\b", persian, html)
-    # Keep CSS untouched when converting visible digits to Persian forms.
-    styles = re.findall(r"<style[^>]*>.*?</style>", html, re.S)
-    for i, block in enumerate(styles):
-        html = html.replace(block, f"@@SCRAWLY_STYLE_{i}@@", 1)
-
-    def _digits(match: re.Match[str]) -> str:
-        text = match.group(1)
-        if "http" in text or "/" in text or "@" in text:
-            return match.group(0)
-        return ">" + persian_digits(text) + "<"
-
-    html = re.sub(r">([^<]+)<", _digits, html)
-    for i, block in enumerate(styles):
-        html = html.replace(f"@@SCRAWLY_STYLE_{i}@@", block, 1)
-    font_css = (
-        "<style>body,table,h1,h2,h3,.section-title,.viz-h{font-family:'Estedad Variable',"
-        "'Estedad','Vazirmatn Variable','Vazirmatn','Noto Sans Persian',Tahoma,sans-serif!important}"
-        "bdi,.mono,pre,code,a[href^='http']{direction:ltr;unicode-bidi:isolate}</style>"
-    )
-    return html.replace("</head>", font_css + "</head>", 1)
-
-
 def _esc(s: Any) -> str:
     return html.escape(str(s if s is not None else ""))
 
@@ -209,6 +163,8 @@ class ReportGenerator:
         }
 
     def generate_html(self, crawl_id: int, language: str = "en") -> str:
+        """Render the report in English. ``language`` is kept for backwards
+        compatibility and ignored."""
         db = SessionLocal()
         try:
             crawl = db.query(Crawl).filter(Crawl.id == crawl_id).first()
@@ -339,7 +295,6 @@ class ReportGenerator:
             depth_counts=depth_counts, priority=priority, by_domain=by_domain,
             domains=domains, url_by_id=url_by_id, urls=urls_sorted, fixes=fixes_out,
             agentic=(crawl.agentic_report if crawl else None) or {},
-            language=language,
         )
 
     # --------------------------------------------------------------- render --
@@ -555,10 +510,8 @@ class ReportGenerator:
             f'<a href="#{i}">{_esc(lbl)}</a>' for i, lbl in toc_items
         ) + "</div>"
 
-        lang_code = "fa" if str(d.get("language") or "en").strip().lower().startswith("fa") else "en"
-        html_lang = ' lang="fa" dir="rtl"' if lang_code == "fa" else ' lang="en"'
         html = f"""<!doctype html>
-<html{html_lang}><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_esc(brand['name'])} — Technical SEO Audit · {_esc(d['client_name'])}</title>
 <style>
@@ -769,8 +722,6 @@ details[open] > .fd-sum::before {{ transform:rotate(90deg); }}
   </div>
 
 </div></body></html>"""
-        if lang_code == "fa":
-            html = _localize_persian_report(html)
         return html
 
     def generate_pdf(self, crawl_id: int, output_path: str, language: str = "en") -> None:
@@ -779,5 +730,5 @@ details[open] > .fd-sum::before {{ transform:rotate(90deg); }}
         from sentinelseo.report.pdf import html_to_pdf_sync
 
         Path(output_path).write_bytes(
-            html_to_pdf_sync(self.generate_html(crawl_id, language=language))
+            html_to_pdf_sync(self.generate_html(crawl_id))
         )

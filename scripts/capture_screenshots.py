@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture real UI screenshots in both themes and both languages (WS-UI).
+"""Capture real UI screenshots in both themes (WS-UI).
 
 Starts the local engine with a seeded audit, then drives the built interface in
 headless Edge (or Chrome). No images are generated or edited by hand.
@@ -65,7 +65,7 @@ def _seed(db_path: Path) -> None:
             ("D01", "High", "AUTO", "Add a descriptive title tag.",
              ["https://example.test/about"]),
             ("X01", "High", "AUTO", "Add the missing Product/Offer properties.", []),
-            ("C13", "Medium", "AUTO", "Make the canonical byte-for-byte identical.", []),
+            ("C04", "Medium", "AUTO", "Point the canonical at the final URL.", []),
             ("X08", "High", "FLAG", "Remove the markup or show real reviews.", []),
             ("E04", "Medium", "REVIEW", "Expand the main content.", []),
         ]
@@ -77,16 +77,6 @@ def _seed(db_path: Path) -> None:
                 recommended_fix=fix,
             ))
         db.commit()
-
-
-def _set_language(base: str, language: str) -> None:
-    req = urllib.request.Request(
-        base + "/api/i18n", method="PUT",
-        headers={"Content-Type": "application/json"},
-        data=("{\"language\": \"" + language + "\"}").encode(),
-    )
-    with urllib.request.urlopen(req, timeout=5) as resp:
-        resp.read()
 
 
 def _wait_for(base: str) -> None:
@@ -129,17 +119,17 @@ def capture() -> list[str]:
         ("dashboard", '[data-target="view-dashboard"]'),
         ("issues", '[data-target="view-issues"]'),
         ("explorer", '[data-target="view-explorer"]'),
-        ("settings", "#nav-btn-settings"),
         ("reports", '[data-target="view-reports"]'),
+        # Settings lives in the global rail, not the project top bar, so it is
+        # captured LAST: clicking it hides the project nav, which would leave
+        # any remaining project tab unclickable.
+        ("settings", "#nav-btn-settings"),
     ]
     OUT.mkdir(parents=True, exist_ok=True)
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=str(browser_path), headless=True)
-            for lang in ("en", "fa"):
-                _set_language(base, lang)
-                print(f"language={lang}", flush=True)
-                for theme in ("light", "dark"):
+            for theme in ("light", "dark"):
                     print(f"  theme={theme}", flush=True)
                     context = browser.new_context(viewport={"width": 1280, "height": 900},
                                                   device_scale_factor=1,
@@ -162,13 +152,11 @@ def capture() -> list[str]:
                         " localStorage.getItem('scrawly-theme')]"
                     ), flush=True)
                     opened = False
-                    for label in ("Open Project", "باز کردن پروژه"):
-                        try:
-                            page.get_by_text(label, exact=True).first.click(timeout=2000)
-                            opened = True
-                            break
-                        except Exception:
-                            continue
+                    try:
+                        page.get_by_text("Open Project", exact=True).first.click(timeout=2000)
+                        opened = True
+                    except Exception:
+                        pass
                     page.wait_for_timeout(500)
                     print(f"    project opened: {opened}", flush=True)
                     for name, selector in screens:
@@ -178,7 +166,7 @@ def capture() -> list[str]:
                             page.wait_for_timeout(350)
                         except Exception as exc:
                             print(f"      click skipped: {type(exc).__name__}", flush=True)
-                        target = OUT / lang / theme / f"{name}.png"
+                        target = OUT / "en" / theme / f"{name}.png"
                         target.parent.mkdir(parents=True, exist_ok=True)
                         page.screenshot(path=str(target), full_page=False, timeout=10000)
                         shots.append(str(target.relative_to(ROOT)))

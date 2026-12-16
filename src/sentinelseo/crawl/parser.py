@@ -7,13 +7,6 @@ from urllib.parse import urljoin
 from datasketch import MinHash  # type: ignore
 from selectolax.lexbor import LexborHTMLParser
 
-from sentinelseo.i18n.persian import (
-    is_persian,
-    normalize_persian,
-    persian_readability,
-    persian_word_count,
-)
-
 from .models import (
     ImageRef,
     LinkRef,
@@ -372,16 +365,10 @@ def parse_html(
     if _area is not None:
         text_content = _area
 
-    # WS9: Persian pages use a canonical text form for hashes, shingles and
-    # readability: Arabic ya/kaf, all digit sets, ZWNJ and tatweel unify, so
-    # "می‌شود" and "میشود" (or ١٢٣ and ۱۲۳ and 123) land in the same cluster.
-    persian_page = is_persian(text_content)
-    canonical_text = normalize_persian(text_content) if persian_page else text_content
+    word_count = len(text_content.split())
+    content_hash = get_md5(text_content)
 
-    word_count = persian_word_count(canonical_text) if persian_page else len(text_content.split())
-    content_hash = get_md5(canonical_text)
-
-    mh = get_minhash(canonical_text)
+    mh = get_minhash(text_content)
     near_dup_cluster = "".join([hex(x)[2:].zfill(8) for x in mh.hashvalues[:4]])
 
     x_robots = headers.get("x-robots-tag") if headers else None
@@ -425,12 +412,7 @@ def parse_html(
     text_bytes = len(full_text.encode("utf-8"))
 
     # M4 extraction depth: readability, text-to-code ratio, form count.
-    # Persian readability is an approximation tuned for Persian; never reuse an
-    # English syllable formula for it.
-    readability = (
-        persian_readability(canonical_text) if persian_page
-        else flesch_reading_ease(text_content)
-    )
+    readability = flesch_reading_ease(text_content)
     text_to_code = round(text_bytes / html_bytes, 4) if html_bytes else 0.0
     forms_count = len(tree.css("form"))
 

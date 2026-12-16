@@ -113,9 +113,9 @@ refused unless `SCRAWLY_MCP_TOKEN` is set. Prefer TLS (reverse proxy) for remote
 | `get_orphans(crawl_id)` | Crawled 200 pages with no internal inlinks |
 | `get_duplicates(crawl_id)` | Exact and near-duplicate content clusters |
 | `get_redirect_chains(crawl_id)` | Redirects with hop counts and final targets |
-| `ai_fix_plan(crawl_id, language)` | Ranked fix plan through the AI router (needs a configured provider) |
+| `ai_fix_plan(crawl_id, language)` | Ranked fix plan in English through the AI router (needs a configured provider); `language` is accepted for compatibility and ignored |
 | `compare_crawls(a, b)` / `diff_crawls(a, b)` | Resolved / new / persisting findings between two audits |
-| `export_report(crawl_id, format, language)` | Write HTML or PDF to disk; `language="fa"` gives RTL layout. Returns `path` |
+| `export_report(crawl_id, format, language)` | Write an English HTML or PDF to disk; `language` is accepted for compatibility and ignored. Returns `path` |
 | `list_crawls`, `get_issues`, `get_page_detail` | Legacy convenience access to stored audits |
 | `check_ai_access`, `run_lighthouse` | AI crawler allow/block matrix; PageSpeed data (needs `PAGESPEED_API_KEY`) |
 | `propose_fix`, `apply_fix`, `create_redirect`, `revert` | WordPress fix workflow (write tools, see Safety) |

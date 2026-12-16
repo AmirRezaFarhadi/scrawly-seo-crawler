@@ -24,7 +24,7 @@ _IMPORTANT_DIR_NAMES = {
     "shop", "store", "category", "categories", "collections", "services",
     "service", "about", "contact", "faq", "docs", "wiki", "portfolio",
     "courses", "course", "tutorials", "guides", "resources", "media", "images",
-    "uploads", "pricing", "team", "mag", "وبلاگ", "محصولات", "خدمات", "درباره",
+    "uploads", "pricing", "team", "mag",
 }
 _ASSET_PROBES = (
     "/wp-content/themes/a/style.css", "/wp-includes/js/app.js",

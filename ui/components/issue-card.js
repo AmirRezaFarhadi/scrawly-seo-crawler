@@ -11,7 +11,9 @@ const FIX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
  * @param {boolean} canFix  auto-fix is only offered on connected WordPress sites
  * @param {number} fixedCount  fixes already applied by the agent for this issue
  */
-export function createIssueCard(issue, canFix = false, fixedCount = 0) {
+export function createIssueCard(rawIssue, canFix = false, fixedCount = 0) {
+  const issue = rawIssue;
+  const tierLabel = (tier) => TIER_LABEL[tier] || tier || '';
   const card = document.createElement('div');
   card.className = `card issue-card`;
   card.style.borderLeft = `4px solid var(--color-${issue.severity.toLowerCase()})`;
@@ -39,7 +41,7 @@ export function createIssueCard(issue, canFix = false, fixedCount = 0) {
         ${issue.recommended_fix ? `<p class="text-sm" style="margin-bottom: var(--space-1); color: var(--text-secondary);"><strong>Fix:</strong> ${_esc(issue.recommended_fix)}</p>` : ''}
         ${ev ? `<p class="text-sm mono" style="margin-bottom: var(--space-1); color: var(--text-secondary); font-size: 11px;">Evidence: ${ev}</p>` : ''}
         <div class="flex gap-2" style="align-items:center;">
-          <span class="badge badge-tier">${_esc(TIER_LABEL[issue.tier] || issue.tier || '')}</span>
+          <span class="badge badge-tier">${_esc(tierLabel(issue.tier))}</span>
           <span class="text-sm" style="color: var(--text-secondary); font-weight: 500;">Affected URLs: ${issue.affected_url_ids?.length || 0}</span>
         </div>
       </div>

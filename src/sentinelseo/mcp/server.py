@@ -403,13 +403,13 @@ def get_redirect_chains(crawl_id: int, limit: int = 50) -> Dict[str, Any]:
 # AI, comparison, reports
 # --------------------------------------------------------------------------- #
 @mcp.tool()
-def ai_fix_plan(crawl_id: int, language: str = "auto") -> Dict[str, Any]:
+def ai_fix_plan(crawl_id: int, language: str = "en") -> Dict[str, Any]:
     """Ranked, prioritized fix plan for a crawl generated through the AI router.
 
-    Requires a configured AI provider (AI settings / router config). `language`
-    is "auto" (match site), "en" or "fa". Returns the router's structured plan
-    (priorities, actions, expected impact) or {"error": ...} with a hint when AI
-    is not configured or the budget is exhausted.
+    Requires a configured AI provider (AI settings / router config). Answers are
+    written in English. Returns the router's structured plan (priorities,
+    actions, expected impact) or {"error": ...} with a hint when AI is not
+    configured or the budget is exhausted.
     """
     from sentinelseo.ai.router import BudgetExceeded, RouterError
 
@@ -444,10 +444,11 @@ def diff_crawls(crawl_id_a: int, crawl_id_b: int) -> Dict[str, Any]:
 def export_report(crawl_id: int, format: str = "html", language: str = "en") -> Dict[str, Any]:
     """Write a full HTML or PDF audit report to disk and return its path.
 
-    `format` is "html" or "pdf"; `language` is "en" or "fa" (Persian report uses
-    RTL layout). Returns {status, format, language, path, bytes}. Share the path
-    with the user; the file is in the system temp folder under scrawly_reports
-    (override with SCRAWLY_MCP_EXPORT_DIR).
+    `format` is "html" or "pdf"; the report is written in English (`language`
+    is accepted for backwards compatibility and ignored). Returns {status,
+    format, language, path, bytes}. Share the path with the user; the file is in
+    the system temp folder under scrawly_reports (override with
+    SCRAWLY_MCP_EXPORT_DIR).
     """
     return engine.export_report(crawl_id, fmt=format, language=language)
 

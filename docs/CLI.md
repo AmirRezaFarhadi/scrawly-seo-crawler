@@ -17,7 +17,7 @@ The GUI entry point remains `scrawly`. The CLI is headless and never opens a win
 | `crawl URL [--max-pages N] [--render-js] [--profile NAME] [--timeout S]` | Full site audit; starts in-process, waits for completion, emits results |
 | `audit-dir PATH [--base-url URL] [--verify-external]` | Offline audit of a built static folder |
 | `audit-wp SITE_URL [--username U] [--app-password P] [--no-products]` | REST-only WordPress audit with meta drift |
-| `report CRAWL_ID [--format html\|pdf\|json\|markdown\|sarif\|junit] [--language en\|fa]` | Export an existing crawl (HTML/PDF go to a file) |
+| `report CRAWL_ID [--format html\|pdf\|json\|markdown\|sarif\|junit] [--language en]` | Export an existing crawl (HTML/PDF go to a file) |
 | `diff A B` | Compare a baseline crawl A with a newer crawl B |
 | `serve [--host H] [--port P]` | Run the local engine HTTP API (default `127.0.0.1:8765`) |
 

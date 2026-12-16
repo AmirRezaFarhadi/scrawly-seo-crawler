@@ -24,24 +24,21 @@ A full feature pass on the fork. Every item below is covered by tests where it c
 - **WS7:** Search Console depth, redirect-map validation, schema generator/validator,
   internal-link suggestions, Telegram/Slack/webhook/email alerts and llms.txt.
 - **WS8:** ten e-commerce checks X01–X10 (schema, stock, variants, facets, feeds).
-- **WS9:** Persian/RTL interface with a bundled Vazirmatn font, normalization and
-  Persian-aware duplicates/readability/URL checks, four new checks C12–C15, offline
-  mode, proxy support and distinct blocked-vs-bad-key errors. Total: 264 checks.
+- **WS9:** offline mode, proxy support and distinct blocked-vs-bad-key errors. Total:
+  260 checks.
 - **WS10:** `DATABASE_URL` (SQLite default, PostgreSQL ready), bounded job queue,
   API tokens with Argon2 login and rate limits, and an SSRF guard that rejects
   metadata/private targets and re-checks redirects.
 - **WS11:** Windows one-folder build and Inno installer with two browser modes, plus
   a Capacitor Android client that talks to a secured server (never runs the engine).
 - **WS12 / WS-UI:** warm flat design tokens, no gradients/glow/emoji/hard-coded hex,
-  Figtree + Estedad (Vazirmatn fallback) fonts, WCAG contrast guard, security scan and
-  dependency audit.
-- **Bilingual interface:** globe button in the navigation rail switches English and
-  Persian in one click; the whole interface (dashboard, issues, explorer, reports,
-  settings, Android client) is translated, RTL puts the navigation rail on the right,
-  and Persian renders with the bundled Estedad typeface. `scripts/check_ui_design.py`
-  guards the font and the RTL rules.
+  Figtree font, WCAG contrast guard, security scan and dependency audit.
+- **English-only interface:** the app has no in-app language switch. Earlier Persian
+  and RTL support (interface, reports, AI prompts, Persian URL checks C12–C15 and the
+  mobile language toggle) was removed; documentation and screenshots in `docs/fa`
+  remain in Persian.
 - **Release packaging:** Windows installer, Windows portable archive and Android APK;
-  bilingual documentation and interface screenshots; `SHA256SUMS.txt` with every Release.
+  English and Persian documentation; `SHA256SUMS.txt` with every Release.
 
 ## 1.0.0 (2026-10)
 

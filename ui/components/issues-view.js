@@ -56,22 +56,28 @@ export class IssuesView {
     return [...seen.entries()].sort((a, b) => b[1] - a[1]);
   }
 
+  _view(i) {
+    return i;
+  }
+
   _visible() {
     const q = this.query.trim().toLowerCase();
-    let out = this.issues.filter(i =>
-      (this.category === 'all' || i.category === this.category) &&
-      (!this.sevFilter.size || this.sevFilter.has(i.severity)) &&
+    const rows = this.issues.map(i => ({ orig: i, view: this._view(i) }));
+    let out = rows.filter(({ orig, view }) =>
+      (this.category === 'all' || orig.category === this.category) &&
+      (!this.sevFilter.size || this.sevFilter.has(orig.severity)) &&
       (!q ||
-        (i.title || '').toLowerCase().includes(q) ||
-        (i.why_it_matters || '').toLowerCase().includes(q) ||
-        (i.domain || '').toLowerCase().includes(q) ||
-        (i.check_id || '').toLowerCase().includes(q))
+        (view.title || '').toLowerCase().includes(q) ||
+        (view.why_it_matters || '').toLowerCase().includes(q) ||
+        (view.domain || '').toLowerCase().includes(q) ||
+        (orig.title || '').toLowerCase().includes(q) ||
+        (orig.check_id || '').toLowerCase().includes(q))
     );
     const by = {
-      impact: (a, b) => impactOf(b) - impactOf(a),
-      pages: (a, b) => b.affected_url_ids.length - a.affected_url_ids.length,
-      severity: (a, b) => (SEV_RANK[b.severity] || 0) - (SEV_RANK[a.severity] || 0),
-      title: (a, b) => (a.title || '').localeCompare(b.title || ''),
+      impact: (a, b) => impactOf(b.view) - impactOf(a.view),
+      pages: (a, b) => b.view.affected_url_ids.length - a.view.affected_url_ids.length,
+      severity: (a, b) => (SEV_RANK[b.view.severity] || 0) - (SEV_RANK[a.view.severity] || 0),
+      title: (a, b) => (a.view.title || '').localeCompare(b.view.title || ''),
     }[this.sort];
     return out.sort(by);
   }
@@ -92,7 +98,8 @@ export class IssuesView {
       '</span>';
   }
 
-  _row(i) {
+  _row(row) {
+    const i = row.view || row;
     const n = i.affected_url_ids.length;
     const fixed = this.hooks.fixedCount ? this.hooks.fixedCount(i) : 0;
     const isOpen = this.open.has(i.id);
@@ -152,16 +159,16 @@ export class IssuesView {
     const cats = this.categories;
 
     // Triage: the three highest-impact findings, as direct jump targets.
-    const top = [...this.issues].sort((a, b) => impactOf(b) - impactOf(a)).slice(0, 3);
+    const top = [...this.issues].map(i => this._view(i)).sort((a, b) => impactOf(b) - impactOf(a)).slice(0, 3);
 
     const groups = [];
-    for (const i of visible) {
-      const key = i.domain || 'Other';
+    for (const row of visible) {
+      const key = row.view.domain || 'Other';
       let g = groups.find(x => x.key === key);
       if (!g) groups.push(g = { key, rows: [] });
-      g.rows.push(i);
+      g.rows.push(row);
     }
-    groups.sort((a, b) => impactOf(b.rows[0]) - impactOf(a.rows[0]));
+    groups.sort((a, b) => impactOf(b.rows[0].view) - impactOf(a.rows[0].view));
 
     this.el.innerHTML = `
       <div class="iss">

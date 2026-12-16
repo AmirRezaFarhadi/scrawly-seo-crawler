@@ -15,15 +15,14 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-6366f1"></a>
   <img alt="Windows, Android and server" src="https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20server-6366f1">
-  <img alt="264 SEO checks" src="https://img.shields.io/badge/checks-264-a855f7">
+  <img alt="260 SEO checks" src="https://img.shields.io/badge/checks-260-a855f7">
   <a href="https://github.com/AmirRezaFarhadi/scrawly-seo-crawler/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/AmirRezaFarhadi/scrawly-seo-crawler?color=a855f7"></a>
 </p>
 
 **Scrawly Personal** is a free, open-source SEO crawler and technical site audit tool. It
-runs locally, needs no account, and checks every page for 264 technical SEO, GEO
-(Generative Engine Optimization) and agentic-web issues. The interface works in English
-and Persian, with right-to-left layout, Persian digits, Jalali dates and a Persian text
-normalizer. For WordPress sites it can also apply safe, reversible fixes.
+runs locally, needs no account, and checks every page for 260 technical SEO, GEO
+(Generative Engine Optimization) and agentic-web issues. The interface is in English.
+For WordPress sites it can also apply safe, reversible fixes.
 
 Scrawly Personal is a personal fork of [Scrawly](https://github.com/IliasSami/scrawly-seo-crawler)
 by Ilias Sami, maintained by Amir Reza Farhadi and released under the MIT License. See
@@ -70,7 +69,7 @@ For the current installation and source-build instructions, see
 
 ## What Scrawly Personal checks
 
-Scrawly Personal runs **264 checks** grouped into 23 areas, and every one of them is
+Scrawly Personal runs **260 checks** grouped into 23 areas, and every one of them is
 implemented against real page or site data. Every finding comes with why it matters,
 how to fix it, and the exact pages affected.
 
@@ -92,46 +91,29 @@ how to fix it, and the exact pages affected.
 | **And more** | hreflang, XML sitemaps, security and TLS, mobile, JavaScript rendering, pagination, WordPress specifics |
 
 The full catalogue, with severity and fix tier for every check, is in
-[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) (264 checks, none deferred).
+[docs/CHECK_MANIFEST.yaml](docs/CHECK_MANIFEST.yaml) (260 checks, none deferred).
 
-## Languages and themes
+## Language and themes
 
-The interface is bilingual. The globe button in the navigation rail switches between
-English and Persian in one click; Settings, Language and display keeps the same switch
-next to the digits and Jalali date options. Persian switches the whole layout to
-right-to-left, renders with the bundled Estedad typeface (Vazirmatn as fallback, both
-shipped inside the app so it works offline), uses Persian digits and Jalali dates where
-enabled, and normalizes Persian text (Arabic yeh and kaf, three digit sets, half-space,
-tatweel) so duplicate pages are detected correctly. The same screens in both languages
-and both themes are in `docs/screenshots/<language>/<theme>/`.
+The app interface is English only: there is no in-app language switch, Persian UI or
+right-to-left layout. The documentation, the Persian README and the pages under
+`docs/fa` are written in Persian. Light and dark themes are available.
 
 ## Screenshots
 
 Real screenshots of the running app, captured with Playwright in light and dark themes.
 
-### English, light theme
+### Light theme
 
 | Dashboard | Issues | Explorer | Reports | Settings |
 |---|---|---|---|---|
 | ![Dashboard](docs/screenshots/en/light/dashboard.png) | ![Issues](docs/screenshots/en/light/issues.png) | ![Explorer](docs/screenshots/en/light/explorer.png) | ![Reports](docs/screenshots/en/light/reports.png) | ![Settings](docs/screenshots/en/light/settings.png) |
 
-### English, dark theme
+### Dark theme
 
 | Dashboard | Issues | Explorer | Reports | Settings |
 |---|---|---|---|---|
 | ![Dashboard](docs/screenshots/en/dark/dashboard.png) | ![Issues](docs/screenshots/en/dark/issues.png) | ![Explorer](docs/screenshots/en/dark/explorer.png) | ![Reports](docs/screenshots/en/dark/reports.png) | ![Settings](docs/screenshots/en/dark/settings.png) |
-
-### Persian, light theme
-
-| داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
-|---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/light/dashboard.png) | ![مسائل](docs/screenshots/fa/light/issues.png) | ![کاوشگر](docs/screenshots/fa/light/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/light/reports.png) | ![تنظیمات](docs/screenshots/fa/light/settings.png) |
-
-### Persian, dark theme
-
-| داشبورد | مسائل | کاوشگر | گزارش‌ها | تنظیمات |
-|---|---|---|---|---|
-| ![داشبورد](docs/screenshots/fa/dark/dashboard.png) | ![مسائل](docs/screenshots/fa/dark/issues.png) | ![کاوشگر](docs/screenshots/fa/dark/explorer.png) | ![گزارش‌ها](docs/screenshots/fa/dark/reports.png) | ![تنظیمات](docs/screenshots/fa/dark/settings.png) |
 
 ## What is included
 
@@ -201,7 +183,7 @@ English and Persian pages live in `docs/en` and `docs/fa` with the same page nam
 - [docs/MCP.md](docs/MCP.md): use your audits from AI assistants (MCP)
 - [docs/CLI.md](docs/CLI.md): terminal commands, baseline gating and the GitHub Action
 - [docs/WINDOWS_BUILD.md](docs/WINDOWS_BUILD.md): Windows installer and browser modes
-- [docs/I18N.md](docs/I18N.md): Persian, RTL, offline mode and proxy setup
+- [docs/I18N.md](docs/I18N.md): offline mode and proxy setup
 - [docs/SERVER.md](docs/SERVER.md): remote server mode, tokens and SSRF protection
 - [docs/ANDROID.md](docs/ANDROID.md): the Capacitor client and its limitations
 - [docs/SEO_FEATURES.md](docs/SEO_FEATURES.md): GSC depth, migrations, schema, e-commerce
