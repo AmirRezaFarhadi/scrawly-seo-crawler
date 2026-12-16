@@ -211,11 +211,11 @@ def test_structured_output_fails_after_one_repair() -> None:
         router.complete_json("analysis", "sys", "question", schema, cfg=_cfg())
 
 
-# --- language -----------------------------------------------------------------
+# --- compatibility arguments ---------------------------------------------------
 @respx.mock
-def test_complete_keeps_system_prompt_in_english() -> None:
+def test_complete_ignores_language_argument() -> None:
     route = respx.post(ANTHROPIC_URL).mock(return_value=_anthropic_ok("OK"))
-    router.complete_with_meta("analysis", "sys", "hi", cfg=_cfg(), language="fa")
+    router.complete_with_meta("analysis", "sys", "hi", cfg=_cfg(), language="ignored")
     body = json.loads(route.calls[0].request.content)
     assert body["system"] == "sys"
 
